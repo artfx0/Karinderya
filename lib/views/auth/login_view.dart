@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../controllers/karinderya_controller.dart';
 import '../../models/seed_data.dart';
 import '../../theme/app_theme.dart';
+import '../widgets/social_login_buttons.dart';
 
 class LoginView extends StatefulWidget {
   final KarinderyaController controller;
@@ -15,11 +15,7 @@ class LoginView extends StatefulWidget {
   State<LoginView> createState() => _LoginViewState();
 }
 
-class _LoginViewState extends State<LoginView>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _steamController;
-  late Animation<double> _steamAnimation;
-
+class _LoginViewState extends State<LoginView> {
   final TextEditingController _emailController = TextEditingController(
     text: SeedData.demoStaffEmail,
   );
@@ -33,37 +29,10 @@ class _LoginViewState extends State<LoginView>
   String? _authError;
 
   @override
-  void initState() {
-    super.initState();
-    _steamController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    )..repeat(reverse: true);
-
-    _steamAnimation = Tween<double>(begin: -5.0, end: 5.0).animate(
-      CurvedAnimation(parent: _steamController, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
   void dispose() {
-    _steamController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
-  }
-
-  String _getTimeGreeting() {
-    final hour = DateTime.now().hour;
-    if (hour < 11) {
-      return 'Magandang umaga!';
-    } else if (hour < 13) {
-      return 'Magandang tanghali!';
-    } else if (hour < 18) {
-      return 'Magandang hapon!';
-    } else {
-      return 'Magandang gabi!';
-    }
   }
 
   void _handleLogin() {
@@ -72,9 +41,9 @@ class _LoginViewState extends State<LoginView>
 
     setState(() {
       _emailError = email.isEmpty || !email.contains('@')
-          ? 'Paki-check po ang email address.'
+          ? 'Please enter a valid email address.'
           : null;
-      _passwordError = password.isEmpty ? 'Ilagay po ang password.' : null;
+      _passwordError = password.isEmpty ? 'Please enter your password.' : null;
       _authError = null;
     });
 
@@ -83,29 +52,21 @@ class _LoginViewState extends State<LoginView>
     final success = widget.controller.loginWithCredentials(email, password);
     if (!success) {
       setState(() {
-        _authError = 'Maling email o password. Paki-subukan muli.';
+        _authError = 'Invalid email or password. Please try again.';
       });
     }
   }
 
-  void _showForgotPasswordSheet() {
+  void _handleSocialLogin(String provider) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) {
         return Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: widget.controller.kitchenMode
-                ? Colors.white
-                : AppColors.paperCard,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            border: Border.all(
-              color: widget.controller.kitchenMode
-                  ? AppColors.kitchenBorder
-                  : AppColors.line,
-              width: widget.controller.kitchenMode ? 2.5 : 1.0,
-            ),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -114,45 +75,162 @@ class _LoginViewState extends State<LoginView>
                 width: 44,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: AppColors.line,
+                  color: const Color(0xFFE0E0E0),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
               const SizedBox(height: 20),
               Text(
-                'Nakalimutan ang Password?',
-                style: GoogleFonts.fredoka(
-                  fontSize: 22,
+                'Sign In with $provider',
+                style: GoogleFonts.inter(
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkBrown,
+                  color: const Color(0xFF1A1A1A),
                 ),
               ),
               const SizedBox(height: 12),
               Text(
-                'Ask your owner to reset it, po. Sila po ang may hawak ng admin access sa accounts.',
+                'This Karinderiya POS system is configured for local staff and owner accounts. Choose a demo role to quick-fill credentials:',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
-                  fontSize: 15,
-                  color: AppColors.mutedBrown,
-                  height: 1.4,
+                  fontSize: 14,
+                  color: const Color(0xFF6E6E73),
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(
+                          color: Color(0xFFE63906),
+                          width: 1.5,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _emailController.text = SeedData.demoStaffEmail;
+                          _passwordController.text = SeedData.demoStaffPassword;
+                          _emailError = null;
+                          _passwordError = null;
+                          _authError = null;
+                        });
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        'Staff Demo',
+                        style: GoogleFonts.inter(
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFFE63906),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFE63906),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _emailController.text = SeedData.demoOwnerEmail;
+                          _passwordController.text = SeedData.demoOwnerPassword;
+                          _emailError = null;
+                          _passwordError = null;
+                          _authError = null;
+                        });
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        'Owner Demo',
+                        style: GoogleFonts.inter(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showForgotPasswordSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 44,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE0E0E0),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Forgot your Password?',
+                style: GoogleFonts.inter(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1A1A1A),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Please contact the store owner (Aling Nena) to reset your staff credentials and retrieve temporary access.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: const Color(0xFF6E6E73),
+                  height: 1.45,
                 ),
               ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: const Color(0xFFE63906),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(25),
                     ),
                   ),
                   onPressed: () => Navigator.pop(context),
                   child: Text(
-                    'Naiintindihan ko',
+                    'Got it',
                     style: GoogleFonts.inter(
-                      fontSize: 16,
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -172,18 +250,10 @@ class _LoginViewState extends State<LoginView>
       backgroundColor: Colors.transparent,
       builder: (context) {
         return Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: widget.controller.kitchenMode
-                ? Colors.white
-                : AppColors.paperCard,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            border: Border.all(
-              color: widget.controller.kitchenMode
-                  ? AppColors.kitchenBorder
-                  : AppColors.line,
-              width: widget.controller.kitchenMode ? 2.5 : 1.0,
-            ),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -192,45 +262,191 @@ class _LoginViewState extends State<LoginView>
                 width: 44,
                 height: 5,
                 decoration: BoxDecoration(
-                  color: AppColors.line,
+                  color: const Color(0xFFE0E0E0),
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
               const SizedBox(height: 20),
               Text(
-                'Kailangan ng Account?',
-                style: GoogleFonts.fredoka(
-                  fontSize: 22,
+                'Need an Account?',
+                style: GoogleFonts.inter(
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.darkBrown,
+                  color: const Color(0xFF1A1A1A),
                 ),
               ),
               const SizedBox(height: 12),
               Text(
-                'Ask your owner for an invite. Sila po ang magdaragdag ng inyong account sa Staff list.',
+                'Staff accounts are registered directly by the store owner through the Owner Staff Management dashboard.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
-                  fontSize: 15,
-                  color: AppColors.mutedBrown,
-                  height: 1.4,
+                  fontSize: 14,
+                  color: const Color(0xFF6E6E73),
+                  height: 1.45,
                 ),
               ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: const Color(0xFFE63906),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(25),
                     ),
                   ),
                   onPressed: () => Navigator.pop(context),
                   child: Text(
-                    'Sige po',
+                    'Understood',
                     style: GoogleFonts.inter(
-                      fontSize: 16,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showTermsSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 44,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE0E0E0),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Terms of Use',
+                style: GoogleFonts.inter(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1A1A1A),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'By accessing this Karinderiya terminal, you agree to maintain accurate sales records, safeguard cash drawer integrity, and record customer transactions responsibly.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: const Color(0xFF6E6E73),
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE63906),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(
+                    'Close',
+                    style: GoogleFonts.inter(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showPrivacySheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 44,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE0E0E0),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Privacy Policy',
+                style: GoogleFonts.inter(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF1A1A1A),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Karinderiya POS values staff and customer privacy. Customer contact info and utang ledgers are stored securely on this device and are only accessible by authorized store personnel.',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: const Color(0xFF6E6E73),
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFE63906),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                  ),
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(
+                    'Close',
+                    style: GoogleFonts.inter(
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -246,476 +462,430 @@ class _LoginViewState extends State<LoginView>
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    const brandHeaderOrange = Color(0xFFDC3701);
+    final topPadding = MediaQuery.of(context).padding.top;
     final isKitchen = widget.controller.kitchenMode;
 
     return Scaffold(
-      backgroundColor: isKitchen ? AppColors.kitchenBg : AppColors.warmCream,
-      body: SafeArea(
-        top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  // Hero Header Section
-                  Stack(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.fromLTRB(20, 48, 20, 40),
-                        decoration: BoxDecoration(
-                          color: isKitchen
-                              ? AppColors.kitchenBorder
-                              : AppColors.brandOrange,
-                          boxShadow: isKitchen
-                              ? null
-                              : [
-                                  BoxShadow(
-                                    color: AppColors.brandOrange.withValues(
-                                      alpha: 0.3,
-                                    ),
-                                    blurRadius: 16,
-                                    offset: const Offset(0, 6),
-                                  ),
-                                ],
-                        ),
-                        child: Column(
-                          children: [
-                            // Top Bar with Brand & Kitchen Mode Toggle
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Karinderya',
-                                  style: GoogleFonts.fredoka(
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.warmCream,
-                                  ),
-                                ),
-                                IconButton.filledTonal(
-                                  onPressed: () =>
-                                      widget.controller.toggleKitchenMode(),
-                                  style: IconButton.styleFrom(
-                                    backgroundColor: Colors.white.withValues(
-                                      alpha: 0.25,
-                                    ),
-                                    foregroundColor: Colors.white,
-                                    minimumSize: const Size(48, 48),
-                                  ),
-                                  icon: Icon(
-                                    isKitchen
-                                        ? Icons.wb_sunny
-                                        : Icons.wb_sunny_outlined,
-                                    color: Colors.white,
-                                  ),
-                                  tooltip: 'Kitchen Mode',
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
+      backgroundColor: isKitchen ? AppColors.kitchenBg : Colors.white,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Top Illustrated Banner Section
+                Stack(
+                  children: [
+                    Container(
+                      color: isKitchen
+                          ? AppColors.kitchenBorder
+                          : brandHeaderOrange,
+                      width: double.infinity,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          // Safe Area Top Orange Extension
+                          SizedBox(height: topPadding > 0 ? topPadding : 12),
+                          // High-Resolution Food Feast Banner Asset with High Quality Filtering
+                          Image.asset(
+                            'assets/food_banner.png',
+                            width: double.infinity,
+                            fit: BoxFit.fitWidth,
+                            filterQuality: FilterQuality.medium,
+                          ),
+                        ],
+                      ),
+                    ),
 
-                            // Floating Food Art
-                            AnimatedBuilder(
-                              animation: _steamController,
-                              builder: (context, child) {
-                                return Transform.translate(
-                                  offset: Offset(
-                                    0,
-                                    reduceMotion ? 0 : _steamAnimation.value,
+                    // Subtle Kitchen Mode Toggle in top right
+                    Positioned(
+                      top: topPadding > 0 ? topPadding + 6 : 14,
+                      right: 12,
+                      child: IconButton(
+                        icon: Icon(
+                          widget.controller.kitchenMode
+                              ? Icons.wb_sunny
+                              : Icons.wb_sunny_outlined,
+                          color: Colors.white.withValues(alpha: 0.85),
+                          size: 20,
+                        ),
+                        tooltip: 'Toggle Kitchen Mode',
+                        onPressed: () => widget.controller.toggleKitchenMode(),
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Form & Content Area
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 14),
+
+                      // "Sign In" Bold Heading
+                      Text(
+                        'Sign In',
+                        style: GoogleFonts.inter(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w800,
+                          color: isKitchen
+                              ? AppColors.kitchenText
+                              : const Color(0xFF1A1A1A),
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+
+                      // Auth Error Banner (if incorrect credentials)
+                      if (_authError != null) ...[
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: AppColors.chiliRed.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppColors.chiliRed.withValues(alpha: 0.3),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.error_outline,
+                                color: AppColors.chiliRed,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  _authError!,
+                                  style: GoogleFonts.inter(
+                                    color: AppColors.chiliRed,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
                                   ),
-                                  child: child,
-                                );
-                              },
-                              child: Container(
-                                height: 130,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
                                 ),
-                                child: SvgPicture.asset(
-                                  'assets/hero-art.svg',
-                                  fit: BoxFit.contain,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+
+                      // Email Field
+                      TextField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        style: GoogleFonts.inter(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: isKitchen
+                              ? AppColors.kitchenText
+                              : const Color(0xFF1A1A1A),
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'Email',
+                          hintStyle: GoogleFonts.inter(
+                            fontSize: 15,
+                            color: const Color(0xFF9E9E9E),
+                          ),
+                          filled: true,
+                          fillColor: isKitchen
+                              ? Colors.white
+                              : const Color(0xFFFFFFFF),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 16,
+                          ),
+                          suffixIcon: const Padding(
+                            padding: EdgeInsets.only(right: 14),
+                            child: Icon(
+                              Icons.mail_outline_rounded,
+                              color: Color(0xFF757575),
+                              size: 22,
+                            ),
+                          ),
+                          suffixIconConstraints: const BoxConstraints(
+                            minWidth: 40,
+                            minHeight: 24,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(
+                              color: isKitchen
+                                  ? AppColors.kitchenBorder
+                                  : const Color(0xFFD6D6D6),
+                              width: isKitchen ? 2.0 : 1.2,
+                            ),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(
+                              color: isKitchen
+                                  ? AppColors.kitchenBorder
+                                  : const Color(0xFFD6D6D6),
+                              width: isKitchen ? 2.0 : 1.2,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: const BorderSide(
+                              color: Color(0xFFE63906),
+                              width: 2.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (_emailError != null) ...[
+                        const SizedBox(height: 6),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 4),
+                          child: Text(
+                            _emailError!,
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.chiliRed,
+                            ),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 14),
+
+                      // Password Field
+                      TextField(
+                        controller: _passwordController,
+                        obscureText: _obscurePassword,
+                        style: GoogleFonts.inter(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: isKitchen
+                              ? AppColors.kitchenText
+                              : const Color(0xFF1A1A1A),
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'Password',
+                          hintStyle: GoogleFonts.inter(
+                            fontSize: 15,
+                            color: const Color(0xFF9E9E9E),
+                          ),
+                          filled: true,
+                          fillColor: isKitchen
+                              ? Colors.white
+                              : const Color(0xFFFFFFFF),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 16,
+                          ),
+                          suffixIcon: IconButton(
+                            padding: const EdgeInsets.only(right: 10),
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.lock_outline_rounded
+                                  : Icons.lock_open_rounded,
+                              color: const Color(0xFF757575),
+                              size: 22,
+                            ),
+                            tooltip: _obscurePassword
+                                ? 'Show password'
+                                : 'Hide password',
+                            onPressed: () {
+                              setState(() {
+                                _obscurePassword = !_obscurePassword;
+                              });
+                            },
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(
+                              color: isKitchen
+                                  ? AppColors.kitchenBorder
+                                  : const Color(0xFFD6D6D6),
+                              width: isKitchen ? 2.0 : 1.2,
+                            ),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide(
+                              color: isKitchen
+                                  ? AppColors.kitchenBorder
+                                  : const Color(0xFFD6D6D6),
+                              width: isKitchen ? 2.0 : 1.2,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: const BorderSide(
+                              color: Color(0xFFE63906),
+                              width: 2.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (_passwordError != null) ...[
+                        const SizedBox(height: 6),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 4),
+                          child: Text(
+                            _passwordError!,
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.chiliRed,
+                            ),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 8),
+
+                      // "Forgot your Password?" Link
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: GestureDetector(
+                          onTap: _showForgotPasswordSheet,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Text(
+                              'Forgot your Password?',
+                              style: GoogleFonts.inter(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w500,
+                                color: const Color(0xFF8E8E93),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+
+                      // "Continue" Button
+                      SizedBox(
+                        width: double.infinity,
+                        height: 54,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFE63906),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(27),
+                            ),
+                          ),
+                          onPressed: _handleLogin,
+                          child: Text(
+                            'Continue',
+                            style: GoogleFonts.inter(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+
+                      // Disclaimer: "By login, you agree to Karinderiya's Terms of Use and Privacy Policy"
+                      Center(
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              "By login, you agree to Karinderiya's ",
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                color: const Color(0xFF6E6E73),
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: _showTermsSheet,
+                              child: Text(
+                                'Terms of Use',
+                                style: GoogleFonts.inter(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFF1A1A1A),
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              ' and ',
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                color: const Color(0xFF6E6E73),
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: _showPrivacySheet,
+                              child: Text(
+                                'Privacy Policy',
+                                style: GoogleFonts.inter(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: const Color(0xFF1A1A1A),
+                                  decoration: TextDecoration.underline,
                                 ),
                               ),
                             ),
                           ],
                         ),
                       ),
+                      const SizedBox(height: 22),
 
-                      // Wavy Cream Divider
-                      Positioned(
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        child: ClipPath(
-                          clipper: _WaveClipper(),
-                          child: Container(
-                            height: 24,
-                            color: isKitchen
-                                ? AppColors.kitchenBg
-                                : AppColors.warmCream,
+                      // Social Login Icons (Facebook, Google, Apple)
+                      SocialLoginRow(
+                        onFacebookTap: () => _handleSocialLogin('Facebook'),
+                        onGoogleTap: () => _handleSocialLogin('Google'),
+                        onAppleTap: () => _handleSocialLogin('Apple'),
+                      ),
+                      const SizedBox(height: 30),
+
+                      // Footer: "You don't have an account? Sign Up!"
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                "You don't have an account? ",
+                                style: GoogleFonts.inter(
+                                  fontSize: 13.5,
+                                  color: const Color(0xFF6E6E73),
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: _showSignUpSheet,
+                                child: Text(
+                                  'Sign Up!',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color(0xFFE63906),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
+                      const SizedBox(height: 24),
                     ],
                   ),
-
-                  // Greeting & Subtitle
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 16,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _getTimeGreeting(),
-                          style: GoogleFonts.fredoka(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : AppColors.darkBrown,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          "Mag-login upang simulan ang POS at pagtitinda.",
-                          style: GoogleFonts.inter(
-                            fontSize: 15,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : AppColors.mutedBrown,
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-
-                        // Auth Error Banner (if incorrect credentials)
-                        if (_authError != null) ...[
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: AppColors.chiliRed.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: AppColors.chiliRed.withValues(
-                                  alpha: 0.3,
-                                ),
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  Icons.error_outline,
-                                  color: AppColors.chiliRed,
-                                  size: 20,
-                                ),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: Text(
-                                    _authError!,
-                                    style: GoogleFonts.inter(
-                                      color: AppColors.chiliRed,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                        ],
-
-                        // Email Field
-                        Text(
-                          'Email Address',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : AppColors.darkBrown,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        TextField(
-                          controller: _emailController,
-                          keyboardType: TextInputType.emailAddress,
-                          style: GoogleFonts.inter(
-                            fontSize: 15,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : AppColors.darkBrown,
-                          ),
-                          decoration: InputDecoration(
-                            filled: true,
-                            fillColor: isKitchen
-                                ? Colors.white
-                                : AppColors.paperCard,
-                            hintText: 'halimbawa@karinderya.ph',
-                            prefixIcon: const Icon(
-                              Icons.email_outlined,
-                              color: AppColors.mutedBrown,
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 16,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                color: isKitchen
-                                    ? AppColors.kitchenBorder
-                                    : AppColors.line,
-                                width: isKitchen ? 2 : 1,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                color: isKitchen
-                                    ? AppColors.kitchenBorder
-                                    : AppColors.line,
-                                width: isKitchen ? 2 : 1,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: const BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (_emailError != null) ...[
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.error_outline,
-                                size: 16,
-                                color: AppColors.chiliRed,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                _emailError!,
-                                style: GoogleFonts.inter(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.chiliRed,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                        const SizedBox(height: 16),
-
-                        // Password Field
-                        Text(
-                          'Password',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : AppColors.darkBrown,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        TextField(
-                          controller: _passwordController,
-                          obscureText: _obscurePassword,
-                          style: GoogleFonts.inter(
-                            fontSize: 15,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : AppColors.darkBrown,
-                          ),
-                          decoration: InputDecoration(
-                            filled: true,
-                            fillColor: isKitchen
-                                ? Colors.white
-                                : AppColors.paperCard,
-                            hintText: '••••••••',
-                            prefixIcon: const Icon(
-                              Icons.lock_outline,
-                              color: AppColors.mutedBrown,
-                            ),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                                color: AppColors.mutedBrown,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 16,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                color: isKitchen
-                                    ? AppColors.kitchenBorder
-                                    : AppColors.line,
-                                width: isKitchen ? 2 : 1,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                color: isKitchen
-                                    ? AppColors.kitchenBorder
-                                    : AppColors.line,
-                                width: isKitchen ? 2 : 1,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: const BorderSide(
-                                color: AppColors.primary,
-                                width: 2,
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (_passwordError != null) ...[
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.error_outline,
-                                size: 16,
-                                color: AppColors.chiliRed,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                _passwordError!,
-                                style: GoogleFonts.inter(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.chiliRed,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                        const SizedBox(height: 8),
-
-                        // Forgot Password Link
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: _showForgotPasswordSheet,
-                            child: Text(
-                              'Forgot password?',
-                              style: GoogleFonts.inter(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-
-                        // Primary Login / Continue Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 56,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              elevation: isKitchen ? 0 : 2,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(28),
-                              ),
-                            ),
-                            onPressed: _handleLogin,
-                            child: Text(
-                              'Magpatuloy / Log in',
-                              style: GoogleFonts.inter(
-                                fontSize: 17,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-
-                        // Sign Up Link
-                        Center(
-                          child: TextButton(
-                            onPressed: _showSignUpSheet,
-                            child: RichText(
-                              text: TextSpan(
-                                text: 'Walang account? ',
-                                style: GoogleFonts.inter(
-                                  fontSize: 14,
-                                  color: AppColors.mutedBrown,
-                                ),
-                                children: [
-                                  TextSpan(
-                                    text: 'Mag-sign up',
-                                    style: GoogleFonts.inter(
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
-}
-
-class _WaveClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final path = Path();
-    path.moveTo(0, size.height);
-    path.lineTo(0, size.height * 0.4);
-    path.quadraticBezierTo(
-      size.width * 0.25,
-      0,
-      size.width * 0.5,
-      size.height * 0.4,
-    );
-    path.quadraticBezierTo(
-      size.width * 0.75,
-      size.height * 0.8,
-      size.width,
-      size.height * 0.3,
-    );
-    path.lineTo(size.width, size.height);
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
