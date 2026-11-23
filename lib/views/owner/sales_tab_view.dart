@@ -33,11 +33,15 @@ class _SalesTabViewState extends State<SalesTabView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: widget.controller.kitchenMode ? Colors.white : AppColors.paperCard,
+        backgroundColor: widget.controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'I-set ang Daily Sales Goal',
-          style: GoogleFonts.fredoka(fontSize: 20, fontWeight: FontWeight.bold),
+          style: GoogleFonts.fredoka(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
+          ),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -45,7 +49,10 @@ class _SalesTabViewState extends State<SalesTabView> {
           children: [
             Text(
               'Target na benta sa araw na ito:',
-              style: GoogleFonts.inter(fontSize: 14, color: AppColors.mutedBrown),
+              style: GoogleFonts.inter(
+                fontSize: 14,
+                color: widget.controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+              ),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -838,11 +845,21 @@ class _SalesTabViewState extends State<SalesTabView> {
                     controller: _cashCountController,
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setState(() {}),
+                    style: GoogleFonts.inter(
+                      color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Ilagay ang aktwal na nabilang na cash...',
+                      hintStyle: GoogleFonts.inter(
+                        color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                      ),
                       prefixText: '₱ ',
+                      prefixStyle: GoogleFonts.inter(
+                        color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                        fontWeight: FontWeight.bold,
+                      ),
                       filled: true,
-                      fillColor: isKitchen ? Colors.white : AppColors.warmCream,
+                      fillColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                     ),
                   ),

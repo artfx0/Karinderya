@@ -47,9 +47,9 @@ void main() {
       expect(find.widgetWithText(ElevatedButton, 'Sign in'), findsOneWidget);
       expect(find.byIcon(Icons.arrow_forward_rounded), findsOneWidget);
 
-      // 6. Verify "New shop? Create an account" link
-      expect(find.textContaining('New shop?'), findsOneWidget);
-      expect(find.textContaining('Create an account'), findsOneWidget);
+      // 6. Verify "New shop? Create an account" link is removed as requested
+      expect(find.textContaining('New shop?'), findsNothing);
+      expect(find.textContaining('Create an account'), findsNothing);
 
       // 7. Verify Terms of Use and Privacy Policy links
       expect(find.text('Terms of Use'), findsOneWidget);
@@ -186,7 +186,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('Create an account opens sign up modal bottom sheet', (WidgetTester tester) async {
+    testWidgets('Dark mode button toggles dark mode styling on login page', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(412, 915);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -195,6 +195,7 @@ void main() {
       });
 
       final controller = KarinderyaController();
+      expect(controller.kitchenMode, isFalse);
 
       await tester.pumpWidget(
         MaterialApp(
@@ -203,17 +204,16 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final createAccountFinder = find.textContaining('Create an account');
-      await tester.ensureVisible(createAccountFinder);
-      await tester.tap(createAccountFinder);
+      // Light mode shows sun outlined icon
+      expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+
+      // Tap dark mode toggle
+      await tester.tap(find.byIcon(Icons.wb_sunny_outlined));
       await tester.pumpAndSettle();
 
-      expect(find.text('Create an Account'), findsOneWidget);
-      expect(find.text('Understood'), findsOneWidget);
-
-      // Dismiss
-      await tester.tap(find.text('Understood'));
-      await tester.pumpAndSettle();
+      // Dark mode active
+      expect(controller.kitchenMode, isTrue);
+      expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
     });
 
     testWidgets('Valid credentials login transitions screen state', (WidgetTester tester) async {

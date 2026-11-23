@@ -180,11 +180,11 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                       width: double.infinity,
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: isKitchen ? Colors.grey.shade100 : AppColors.paperCard,
+                        color: isKitchen ? const Color(0xFF1E1E20) : AppColors.paperCard,
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                          width: isKitchen ? 2.5 : 1.5,
+                          color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                          width: 1.5,
                         ),
                         boxShadow: [
                           BoxShadow(

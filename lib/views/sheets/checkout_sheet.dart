@@ -108,9 +108,9 @@ class CheckoutSheet extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                color: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.line),
+                border: Border.all(color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line),
               ),
               child: Column(
                 children: [

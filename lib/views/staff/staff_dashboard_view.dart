@@ -101,29 +101,30 @@ class StaffDashboardView extends StatelessWidget {
                 height: 60,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
-                  color: isKitchen ? AppColors.kitchenSurface : const Color(0xFFFFF3DE),
+                  color: isKitchen ? const Color(0xFF1E1E20) : const Color(0xFFFFF3DE),
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
                     color: isKitchen
-                        ? AppColors.kitchenBorder
+                        ? const Color(0xFF2E2E32)
                         : Colors.white.withValues(alpha: 0.9),
-                    width: isKitchen ? 2.0 : 1.5,
+                    width: 1.5,
                   ),
-                  boxShadow: isKitchen
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: const Color(0xFFD93600).withValues(alpha: 0.16),
-                            blurRadius: 22,
-                            spreadRadius: 2,
-                            offset: const Offset(0, 6),
-                          ),
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            blurRadius: 10,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
+                  boxShadow: [
+                    BoxShadow(
+                      color: isKitchen
+                          ? Colors.black.withValues(alpha: 0.35)
+                          : const Color(0xFFD93600).withValues(alpha: 0.16),
+                      blurRadius: isKitchen ? 16 : 22,
+                      spreadRadius: isKitchen ? 1 : 2,
+                      offset: const Offset(0, 6),
+                    ),
+                    if (!isKitchen)
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 2),
+                      ),
+                  ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -191,8 +192,8 @@ class StaffDashboardView extends StatelessWidget {
     required bool isKitchen,
     int? badgeCount,
   }) {
-    final activeBg = isKitchen ? AppColors.kitchenBorder : const Color(0xFFD93600);
-    final inactiveIconColor = isKitchen ? AppColors.kitchenText : const Color(0xFF2C1E14);
+    const activeBg = Color(0xFFD93600);
+    final inactiveIconColor = isKitchen ? const Color(0xFFB0B0B5) : const Color(0xFF2C1E14);
 
     return InkWell(
       onTap: onTap,

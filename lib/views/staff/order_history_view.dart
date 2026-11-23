@@ -220,24 +220,35 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                 // Search Bar
                 TextField(
                   onChanged: (val) => setState(() => _searchFilter = val),
+                  style: GoogleFonts.inter(
+                    fontSize: 13,
+                    color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                  ),
                   decoration: InputDecoration(
                     hintText: 'Maghanap ng Order #, Customer, o Ulam...',
-                    hintStyle: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
-                    prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.mutedBrown),
+                    hintStyle: GoogleFonts.inter(
+                      fontSize: 13,
+                      color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                    ),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      size: 20,
+                      color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                    ),
                     isDense: true,
                     filled: true,
-                    fillColor: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                    fillColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide(
-                        color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
+                        color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
                       ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide(
-                        color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
+                        color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
                       ),
                     ),
                   ),
@@ -557,7 +568,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
       ),
       selected: isSelected,
       selectedColor: AppColors.primary,
-      backgroundColor: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+      backgroundColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
       side: BorderSide(
         color: isSelected
             ? AppColors.primary

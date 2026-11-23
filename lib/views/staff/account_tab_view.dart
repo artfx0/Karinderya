@@ -13,26 +13,32 @@ class AccountTabView extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: controller.kitchenMode ? Colors.white : AppColors.paperCard,
+        backgroundColor: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Mag-log out?',
           style: GoogleFonts.fredoka(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkBrown,
+            color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
           ),
         ),
         content: Text(
           'Mabubura ang anumang hindi pa nakumpletong order sa cart at babalik sa login screen.',
-          style: GoogleFonts.inter(fontSize: 14, color: AppColors.mutedBrown),
+          style: GoogleFonts.inter(
+            fontSize: 14,
+            color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: AppColors.darkBrown),
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.w600,
+                color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
+              ),
             ),
           ),
           ElevatedButton(

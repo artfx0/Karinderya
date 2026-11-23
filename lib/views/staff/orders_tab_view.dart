@@ -57,11 +57,11 @@ class OrdersTabView extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: isKitchen ? Colors.grey.shade100 : Colors.white,
+              color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
               borderRadius: BorderRadius.circular(24),
               border: Border.all(
-                color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                width: isKitchen ? 2 : 1,
+                color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                width: isKitchen ? 1.5 : 1.0,
               ),
             ),
             child: Row(
@@ -231,7 +231,10 @@ class OrdersTabView extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const Divider(color: AppColors.line, height: 16),
+                                    Divider(
+                                      color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                                      height: 16,
+                                    ),
 
                                     // Footer: Total & Status Action Button
                                     Row(
@@ -242,7 +245,10 @@ class OrdersTabView extends StatelessWidget {
                                           children: [
                                             Text(
                                               'Total (${order.totalItemCount} piraso):',
-                                              style: GoogleFonts.inter(fontSize: 11, color: AppColors.mutedBrown),
+                                              style: GoogleFonts.inter(
+                                                fontSize: 11,
+                                                color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                                              ),
                                             ),
                                             Text(
                                               '₱${order.total.toStringAsFixed(0)}',
@@ -347,7 +353,9 @@ class OrdersTabView extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.white.withValues(alpha: 0.3) : AppColors.line,
+                  color: isSelected
+                      ? Colors.white.withValues(alpha: 0.3)
+                      : (isKitchen ? const Color(0xFF2E2E32) : AppColors.line),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -355,7 +363,9 @@ class OrdersTabView extends StatelessWidget {
                   style: GoogleFonts.fredoka(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: isSelected ? Colors.white : AppColors.darkBrown,
+                    color: isSelected
+                        ? Colors.white
+                        : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
                   ),
                 ),
               ),

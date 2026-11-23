@@ -4,6 +4,17 @@ import '../../controllers/karinderya_controller.dart';
 import '../../models/customer.dart';
 import '../../theme/app_theme.dart';
 
+class _AboveNavBarFabLocation extends FloatingActionButtonLocation {
+  const _AboveNavBarFabLocation();
+
+  @override
+  Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry) {
+    final double fabX = FloatingActionButtonLocation.endFloat.getOffset(scaffoldGeometry).dx;
+    final double fabY = FloatingActionButtonLocation.endFloat.getOffset(scaffoldGeometry).dy - 72;
+    return Offset(fabX, fabY);
+  }
+}
+
 class OwnerUtangTabView extends StatefulWidget {
   final KarinderyaController controller;
 
@@ -49,11 +60,11 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
               MediaQuery.of(ctx).viewInsets.bottom + 24,
             ),
             decoration: BoxDecoration(
-              color: controller.kitchenMode ? Colors.white : AppColors.paperCard,
+              color: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border.all(
-                color: controller.kitchenMode ? AppColors.kitchenBorder : AppColors.line,
-                width: controller.kitchenMode ? 2.5 : 1.0,
+                color: controller.kitchenMode ? const Color(0xFF2E2E32) : AppColors.line,
+                width: 1.0,
               ),
             ),
             child: Column(
@@ -180,11 +191,15 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
       builder: (dialogCtx) => StatefulBuilder(
         builder: (dialogCtx, setModalState) {
           return AlertDialog(
-            backgroundColor: controller.kitchenMode ? Colors.white : AppColors.paperCard,
+            backgroundColor: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Text(
               'Mag-record ng Bayad',
-              style: GoogleFonts.fredoka(fontSize: 22, fontWeight: FontWeight.bold),
+              style: GoogleFonts.fredoka(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
+              ),
             ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -192,13 +207,20 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
               children: [
                 Text(
                   'Suki: ${customer.name}',
-                  style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.inter(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
+                  ),
                 ),
                 if (customer.contactInfo.isNotEmpty) ...[
                   const SizedBox(height: 2),
                   Text(
                     customer.contactInfo,
-                    style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 4),
@@ -295,6 +317,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
+      floatingActionButtonLocation: const _AboveNavBarFabLocation(),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,

@@ -25,11 +25,13 @@ class AppColors {
   static const Color categorySoup = Color(0xFF1F7A3F);
   static const Color categoryDrinks = Color(0xFF0277BD);
 
-  // Kitchen Mode Overrides
-  static const Color kitchenBg = Color(0xFFFFFFFF);
-  static const Color kitchenSurface = Color(0xFFFFFFFF);
-  static const Color kitchenBorder = Color(0xFF21150F);
-  static const Color kitchenText = Color(0xFF1A0E08);
+  // Dark Mode Overrides (formerly Kitchen Mode)
+  static const Color kitchenBg = Color(0xFF121212);
+  static const Color kitchenSurface = Color(0xFF1E1E1E);
+  static const Color kitchenBorder = Color(0xFF2E2E32);
+  static const Color kitchenText = Color(0xFFF5F5F5);
+  static const Color darkInput = Color(0xFF262626);
+  static const Color darkMuted = Color(0xFFA8A29E);
 }
 
 class AppTheme {
@@ -42,14 +44,23 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       scaffoldBackgroundColor: bgColor,
-      colorScheme: ColorScheme.light(
-        primary: AppColors.primary,
-        onPrimary: Colors.white,
-        secondary: AppColors.brandOrange,
-        surface: cardColor,
-        onSurface: textColor,
-        error: AppColors.chiliRed,
-      ),
+      colorScheme: kitchenMode
+          ? ColorScheme.dark(
+              primary: AppColors.primary,
+              onPrimary: Colors.white,
+              secondary: AppColors.brandOrange,
+              surface: cardColor,
+              onSurface: textColor,
+              error: AppColors.chiliRed,
+            )
+          : ColorScheme.light(
+              primary: AppColors.primary,
+              onPrimary: Colors.white,
+              secondary: AppColors.brandOrange,
+              surface: cardColor,
+              onSurface: textColor,
+              error: AppColors.chiliRed,
+            ),
       cardTheme: CardThemeData(
         color: cardColor,
         elevation: kitchenMode ? 0 : 2,

@@ -15,26 +15,32 @@ class CartSheet extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: controller.kitchenMode ? Colors.white : AppColors.paperCard,
+        backgroundColor: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Itapon ang kasalukuyang order?',
           style: GoogleFonts.fredoka(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkBrown,
+            color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
           ),
         ),
         content: Text(
           'Mawawala ang lahat ng nilagay na pagkain sa order na ito.',
-          style: GoogleFonts.inter(fontSize: 14, color: AppColors.mutedBrown),
+          style: GoogleFonts.inter(
+            fontSize: 14,
+            color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Huwag itapon',
-              style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: AppColors.darkBrown),
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.w600,
+                color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
+              ),
             ),
           ),
           ElevatedButton(
@@ -227,9 +233,11 @@ class CartSheet extends StatelessWidget {
                           // 48px Stepper Buttons
                           Container(
                             decoration: BoxDecoration(
-                              color: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                              color: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                               borderRadius: BorderRadius.circular(24),
-                              border: Border.all(color: AppColors.line),
+                              border: Border.all(
+                                color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                              ),
                             ),
                             child: Row(
                               children: [
@@ -296,11 +304,11 @@ class CartSheet extends StatelessWidget {
             Container(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
               decoration: BoxDecoration(
-                color: isKitchen ? Colors.white : AppColors.warmCream,
+                color: isKitchen ? const Color(0xFF1E1E20) : AppColors.warmCream,
                 border: Border(
                   top: BorderSide(
-                    color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                    width: isKitchen ? 2 : 1,
+                    color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                    width: 1.0,
                   ),
                 ),
               ),

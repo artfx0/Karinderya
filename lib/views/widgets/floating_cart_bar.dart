@@ -77,7 +77,7 @@ class _FloatingCartBarState extends State<FloatingCartBar> with SingleTickerProv
           child: ScaleTransition(
             scale: reduceMotion ? const AlwaysStoppedAnimation(1.0) : _scaleAnimation,
             child: Material(
-              color: isKitchen ? AppColors.kitchenBorder : AppColors.primary,
+              color: const Color(0xFFD93600),
               borderRadius: BorderRadius.circular(20),
               elevation: isKitchen ? 0 : 8,
               shadowColor: AppColors.primary.withValues(alpha: 0.35),

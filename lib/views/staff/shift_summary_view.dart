@@ -50,26 +50,32 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: widget.controller.kitchenMode ? Colors.white : AppColors.paperCard,
+        backgroundColor: widget.controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'I-end ang kasalukuyang shift?',
           style: GoogleFonts.fredoka(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: AppColors.darkBrown,
+            color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
           ),
         ),
         content: Text(
           'Mase-save ang reconciliation ng iyong cash drawer para sa araw na ito at mai-print ang Z-read report.',
-          style: GoogleFonts.inter(fontSize: 14, color: AppColors.mutedBrown),
+          style: GoogleFonts.inter(
+            fontSize: 14,
+            color: widget.controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: AppColors.darkBrown),
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.w600,
+                color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
+              ),
             ),
           ),
           ElevatedButton(
@@ -394,17 +400,22 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                     controller: _countedCashController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     onChanged: _onCountedCashChanged,
+                    style: GoogleFonts.fredoka(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                    ),
                     decoration: InputDecoration(
                       prefixText: '₱ ',
                       prefixStyle: GoogleFonts.fredoka(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.darkBrown,
+                        color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
                       ),
                       hintText: '0.00',
                       isDense: true,
                       filled: true,
-                      fillColor: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                      fillColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),

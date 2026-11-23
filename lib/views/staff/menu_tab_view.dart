@@ -41,15 +41,15 @@ class _MenuTabViewState extends State<MenuTabView> {
   String _getCategoryTitle(DishCategory category) {
     switch (category) {
       case DishCategory.all:
-        return 'All dishes';
+        return 'All';
       case DishCategory.ulam:
         return 'Ulam';
       case DishCategory.rice:
-        return 'Rice & sides';
+        return 'Rice';
       case DishCategory.soup:
         return 'Soup';
       case DishCategory.drinks:
-        return 'Drinks';
+        return 'Drink';
     }
   }
 
@@ -64,28 +64,44 @@ class _MenuTabViewState extends State<MenuTabView> {
       color: AppColors.primary,
       child: CustomScrollView(
         slivers: [
-          // Search & Filter Header
+          // Search & Filter Header matching Reference Image 3
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Search Input
+                  // Full Pill Search Bar: "Search ulam, kanin, or inumin..."
                   TextField(
                     controller: _searchController,
                     onChanged: (val) => controller.setSearchQuery(val),
                     style: GoogleFonts.inter(
                       fontSize: 15,
-                      color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                      fontWeight: FontWeight.w500,
+                      color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
                     ),
                     decoration: InputDecoration(
-                      hintText: 'Maghanap ng ulam, kanin, o inumin...',
-                      hintStyle: GoogleFonts.inter(color: AppColors.mutedBrown),
-                      prefixIcon: const Icon(Icons.search, color: AppColors.mutedBrown),
+                      hintText: 'Search ulam, kanin, or inumin...',
+                      hintStyle: GoogleFonts.inter(
+                        fontSize: 14.5,
+                        color: isKitchen ? const Color(0xFF757575) : const Color(0xFF94A3B8),
+                        fontWeight: FontWeight.w400,
+                      ),
+                      prefixIcon: Padding(
+                        padding: const EdgeInsets.only(left: 14, right: 10),
+                        child: Icon(
+                          Icons.search_rounded,
+                          color: isKitchen ? const Color(0xFFA0A0A5) : const Color(0xFF64748B),
+                          size: 22,
+                        ),
+                      ),
+                      prefixIconConstraints: const BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 22,
+                      ),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.clear, color: AppColors.mutedBrown),
+                              icon: Icon(Icons.clear, color: isKitchen ? const Color(0xFFA0A0A5) : const Color(0xFF64748B)),
                               onPressed: () {
                                 _searchController.clear();
                                 controller.setSearchQuery('');
@@ -93,27 +109,34 @@ class _MenuTabViewState extends State<MenuTabView> {
                             )
                           : null,
                       filled: true,
-                      fillColor: isKitchen ? Colors.white : AppColors.paperCard,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      fillColor: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(28),
                         borderSide: BorderSide(
-                          color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                          width: isKitchen ? 2 : 1,
+                          color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFE2E8F0),
+                          width: 1.2,
                         ),
                       ),
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(28),
                         borderSide: BorderSide(
-                          color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                          width: isKitchen ? 2 : 1,
+                          color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFE2E8F0),
+                          width: 1.2,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(28),
+                        borderSide: const BorderSide(
+                          color: Color(0xFFD93600),
+                          width: 1.8,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
 
-                  // Category Filter Chips
+                  // Horizontal Scrolling Category Filter Pills
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
@@ -123,25 +146,27 @@ class _MenuTabViewState extends State<MenuTabView> {
                           padding: const EdgeInsets.only(right: 8),
                           child: FilterChip(
                             label: Text(_getCategoryTitle(cat)),
+                            showCheckmark: false,
                             selected: isSelected,
                             onSelected: (_) => controller.setSelectedCategory(cat),
-                            backgroundColor: isKitchen ? Colors.white : AppColors.paperCard,
-                            selectedColor: AppColors.primary,
+                            backgroundColor: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
+                            selectedColor: const Color(0xFFD93600),
+                            labelPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
                             labelStyle: GoogleFonts.inter(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 13.5,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                               color: isSelected
                                   ? Colors.white
-                                  : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
+                                  : (isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17)),
                             ),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              side: BorderSide(
-                                color: isSelected
-                                    ? AppColors.primary
-                                    : (isKitchen ? AppColors.kitchenBorder : AppColors.line),
-                                width: isKitchen ? 2 : 1,
-                              ),
+                              borderRadius: BorderRadius.circular(22),
+                              side: isSelected
+                                  ? BorderSide.none
+                                  : BorderSide(
+                                      color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFE2E8F0),
+                                      width: 1.2,
+                                    ),
                             ),
                           ),
                         );
@@ -150,35 +175,26 @@ class _MenuTabViewState extends State<MenuTabView> {
                   ),
                   const SizedBox(height: 16),
 
-                  // "Today's Menu" Title & Count
+                  // "Today's Menu" Title & "6 dishes" Count
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Expanded(
-                        child: Text(
-                          "Today's Menu",
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.fredoka(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                          ),
+                      Text(
+                        "Today's Menu",
+                        style: GoogleFonts.inter(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                          letterSpacing: -0.3,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          '${dishes.length} ${dishes.length == 1 ? "dish" : "dishes"}',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
+                      Text(
+                        '${dishes.length} ${dishes.length == 1 ? "dish" : "dishes"}',
+                        style: GoogleFonts.inter(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF64748B),
                         ),
                       ),
                     ],
@@ -252,7 +268,7 @@ class _MenuTabViewState extends State<MenuTabView> {
                       crossAxisCount: crossAxisCount,
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
-                      childAspectRatio: 0.68,
+                      childAspectRatio: 0.66,
                     ),
                     delegate: SliverChildBuilderDelegate(
                       (context, index) {

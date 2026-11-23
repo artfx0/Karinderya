@@ -158,15 +158,19 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
-              color: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+              color: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: isKitchen ? AppColors.kitchenBorder : AppColors.line),
+              border: Border.all(color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line),
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<String>(
                 value: _selectedReason,
                 isExpanded: true,
-                icon: const Icon(Icons.arrow_drop_down, color: AppColors.darkBrown),
+                dropdownColor: isKitchen ? const Color(0xFF262628) : AppColors.paperCard,
+                icon: Icon(
+                  Icons.arrow_drop_down,
+                  color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                ),
                 items: _voidReasons.map((reason) {
                   return DropdownMenuItem(
                     value: reason,
@@ -287,13 +291,13 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
       margin: const EdgeInsets.symmetric(horizontal: 4),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: widget.controller.kitchenMode ? Colors.white : AppColors.warmCream,
-          foregroundColor: AppColors.darkBrown,
+          backgroundColor: widget.controller.kitchenMode ? const Color(0xFF262628) : AppColors.warmCream,
+          foregroundColor: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: BorderSide(
-              color: widget.controller.kitchenMode ? AppColors.kitchenBorder : AppColors.line,
+              color: widget.controller.kitchenMode ? const Color(0xFF2E2E32) : AppColors.line,
             ),
           ),
           padding: EdgeInsets.zero,

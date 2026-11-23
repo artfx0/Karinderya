@@ -249,23 +249,30 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
               style: GoogleFonts.courierPrime(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
-                color: AppColors.darkBrown,
+                color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
               ),
               decoration: InputDecoration(
                 hintText: 'Halimbawa: 1024 8829 3910',
-                hintStyle: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                hintStyle: GoogleFonts.inter(
+                  fontSize: 13,
+                  color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                ),
                 prefixIcon: Icon(Icons.receipt, color: brandColor, size: 20),
                 isDense: true,
                 filled: true,
-                fillColor: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                fillColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide(color: isKitchen ? AppColors.kitchenBorder : AppColors.line),
+                  borderSide: BorderSide(
+                    color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                  ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide(color: isKitchen ? AppColors.kitchenBorder : AppColors.line),
+                  borderSide: BorderSide(
+                    color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                  ),
                 ),
               ),
             ),

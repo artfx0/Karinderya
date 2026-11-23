@@ -3,41 +3,14 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../controllers/karinderya_controller.dart';
 import '../../models/app_state.dart';
+import '../widgets/salakot_mascot_widget.dart';
 
-class SplashView extends StatefulWidget {
+class SplashView extends StatelessWidget {
   final KarinderyaController controller;
 
   const SplashView({super.key, required this.controller});
 
-  @override
-  State<SplashView> createState() => _SplashViewState();
-}
-
-class _SplashViewState extends State<SplashView>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _floatController;
-  late Animation<double> _floatAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _floatController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    )..repeat(reverse: true);
-
-    _floatAnimation = Tween<double>(begin: -6.0, end: 6.0).animate(
-      CurvedAnimation(parent: _floatController, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _floatController.dispose();
-    super.dispose();
-  }
-
-  void _showSignUpSheet() {
+  void _showSignUpSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -84,7 +57,7 @@ class _SplashViewState extends State<SplashView>
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFE63906),
+                    backgroundColor: const Color(0xFFD93600),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -111,171 +84,125 @@ class _SplashViewState extends State<SplashView>
 
   @override
   Widget build(BuildContext context) {
-    const brandOrange = Color(0xFFF43D00);
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
-    final topPadding = MediaQuery.of(context).padding.top;
     final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final topPadding = MediaQuery.of(context).padding.top;
 
     return Scaffold(
-      backgroundColor: brandOrange,
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
-          child: Column(
-            children: [
-              // Top Orange Section: Brand Title and Food Art
-              Expanded(
-                flex: 6,
-                child: Stack(
-                  alignment: Alignment.center,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.0, 0.40, 0.65, 0.85, 1.0],
+            colors: [
+              Color(0xFFD63300), // Vibrant rich orange at the top
+              Color(0xFFE24810),
+              Color(0xFFFA9056), // Warm peach blend
+              Color(0xFFFDEEE0), // Soft cream transition
+              Color(0xFFFAF6F0), // Clean ivory/cream bottom
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 28),
+                child: Column(
                   children: [
-                    Column(
-                      children: [
-                        SizedBox(height: topPadding + 16),
-                        // "Karinderiya" Header Title
-                        Text(
-                          'Karinderiya',
-                          style: GoogleFonts.fredoka(
-                            fontSize: 38,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFFFFE8D6),
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        const Spacer(),
-                        // Animated Hero Food Illustration
-                        AnimatedBuilder(
-                          animation: _floatController,
-                          builder: (context, child) {
-                            return Transform.translate(
-                              offset: Offset(
-                                0,
-                                reduceMotion ? 0 : _floatAnimation.value,
-                              ),
-                              child: child,
-                            );
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Image.asset(
-                              'assets/welcome_food_art.png',
-                              fit: BoxFit.contain,
-                              filterQuality: FilterQuality.medium,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                      ],
+                    SizedBox(height: topPadding > 0 ? 12 : 24),
+                    const Spacer(flex: 3),
+
+                    // Salakot Mascot & Concentric Ripple Circles & Brand Title
+                    const SalakotMascotWidget(
+                      mascotSize: 130,
+                      showBrandTitle: true,
+                      titleFontSize: 42,
                     ),
+
+                    const Spacer(flex: 4),
+
+                    // Subtitle: "Orders, payments, and daily sales in one place."
+                    Text(
+                      'Orders, payments, and daily sales in one place.',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFF6E5D50),
+                        letterSpacing: -0.1,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+
+                    // Primary Button: "Sign in"
+                    SizedBox(
+                      height: 54,
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFD93600),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(27),
+                          ),
+                          shadowColor: const Color(0xFFD93600).withValues(alpha: 0.35),
+                        ),
+                        onPressed: () {
+                          controller.setScreen(ScreenState.login);
+                        },
+                        child: Text(
+                          'Sign in',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+
+                    // Secondary Button: "Create an account"
+                    SizedBox(
+                      height: 54,
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          backgroundColor: const Color(0xFFFAF6F0).withValues(alpha: 0.85),
+                          side: const BorderSide(
+                            color: Color(0xFFD93600),
+                            width: 1.4,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(27),
+                          ),
+                        ),
+                        onPressed: () => _showSignUpSheet(context),
+                        child: Text(
+                          'Create an account',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFFD93600),
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: bottomPadding > 0 ? bottomPadding + 8 : 28),
                   ],
                 ),
               ),
-
-              // Bottom White Section with Organic Wave Top
-              Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  ClipPath(
-                    clipper: _WelcomeWaveClipper(),
-                    child: Container(
-                      width: double.infinity,
-                      color: Colors.white,
-                      padding: EdgeInsets.fromLTRB(28, 48, 28, bottomPadding + 24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            'Food for You!',
-                            textAlign: TextAlign.left,
-                            style: GoogleFonts.inter(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w800,
-                              color: const Color(0xFF1A1A1A),
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                          const SizedBox(height: 28),
-
-                          // Login Button
-                          SizedBox(
-                            height: 54,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFE63906),
-                                foregroundColor: Colors.white,
-                                elevation: 0,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(27),
-                                ),
-                              ),
-                              onPressed: () {
-                                widget.controller.setScreen(ScreenState.login);
-                              },
-                              child: Text(
-                                'Login',
-                                style: GoogleFonts.inter(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 0.3,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-
-                          // Sign Up Button
-                          SizedBox(
-                            height: 54,
-                            child: OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                side: const BorderSide(
-                                  color: Color(0xFFE63906),
-                                  width: 1.6,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(27),
-                                ),
-                              ),
-                              onPressed: _showSignUpSheet,
-                              child: Text(
-                                'Sign Up',
-                                style: GoogleFonts.inter(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: const Color(0xFFE63906),
-                                  letterSpacing: 0.3,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
-}
-
-class _WelcomeWaveClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final path = Path();
-    path.moveTo(0, 24);
-    path.quadraticBezierTo(size.width * 0.15, 0, size.width * 0.35, 14);
-    path.quadraticBezierTo(size.width * 0.65, 32, size.width, 10);
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }

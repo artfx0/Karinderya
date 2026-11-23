@@ -130,10 +130,12 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
               hintText: 'Maghanap ng suki...',
               prefixIcon: const Icon(Icons.search),
               filled: true,
-              fillColor: isKitchen ? Colors.white : AppColors.warmCream,
+              fillColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide(color: AppColors.line),
+                borderSide: BorderSide(
+                  color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                ),
               ),
             ),
           ),
@@ -164,9 +166,11 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.warmCream,
+                color: isKitchen ? const Color(0xFF1E1E20) : AppColors.warmCream,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.line),
+                border: Border.all(
+                  color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                ),
               ),
               child: Column(
                 children: [
@@ -175,7 +179,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
                     decoration: InputDecoration(
                       hintText: 'Buong pangalan ng bagong suki...',
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: isKitchen ? const Color(0xFF262628) : Colors.white,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                   ),

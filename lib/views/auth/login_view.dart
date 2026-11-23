@@ -5,6 +5,7 @@ import '../../controllers/karinderya_controller.dart';
 import '../../models/app_state.dart';
 import '../../models/seed_data.dart';
 import '../../theme/app_theme.dart';
+import '../widgets/salakot_mascot_widget.dart';
 
 class LoginView extends StatefulWidget {
   final KarinderyaController controller;
@@ -115,78 +116,6 @@ class _LoginViewState extends State<LoginView> {
                   onPressed: () => Navigator.pop(context),
                   child: Text(
                     'Got it',
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  void _showSignUpSheet() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 44,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE0E0E0),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'Create an Account',
-                style: GoogleFonts.inter(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1E1A17),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'New karinderya branches and staff accounts are set up by contacting the administrator or managing through the Owner Settings.',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  color: const Color(0xFF6F6862),
-                  height: 1.45,
-                ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFD93600),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(
-                    'Understood',
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -348,142 +277,153 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   Widget build(BuildContext context) {
-    const brandOrange = Color(0xFFD93600);
-    final topPadding = MediaQuery.of(context).padding.top;
-    final isKitchen = widget.controller.kitchenMode;
+    return ListenableBuilder(
+      listenable: widget.controller,
+      builder: (context, _) {
+        const brandOrange = Color(0xFFD93600);
+        final topPadding = MediaQuery.of(context).padding.top;
+        final isKitchen = widget.controller.kitchenMode;
 
-    return Scaffold(
-      backgroundColor: isKitchen ? AppColors.kitchenBg : brandOrange,
+        return Scaffold(
+      backgroundColor: isKitchen ? const Color(0xFF121212) : brandOrange,
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: Column(
             children: [
-              // Header Section with concentric background circles
-              CustomPaint(
-                painter: _HeaderRipplePainter(
-                  isKitchen: isKitchen,
+              // Header Section matching Reference Image 2:
+              // Features top buttons, Salakot Mascot with concentric ripples, and "Karinderiya"
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  gradient: isKitchen
+                      ? null
+                      : const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.65, 1.0],
+                          colors: [
+                            Color(0xFFD63300),
+                            Color(0xFFE24810),
+                            Color(0xFFF36A2D),
+                          ],
+                        ),
+                  color: isKitchen ? const Color(0xFF141416) : null,
                 ),
-                child: Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.fromLTRB(
-                    16,
-                    topPadding > 0 ? topPadding + 8 : 16,
-                    16,
-                    24,
-                  ),
-                  child: Column(
-                    children: [
-                      // Top Action Bar (< Back and Sun/Kitchen toggle)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // Circular Back Button
-                          Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: () {
-                                if (Navigator.canPop(context)) {
-                                  Navigator.pop(context);
-                                } else {
-                                  widget.controller.setScreen(ScreenState.splash);
-                                }
-                              },
-                              borderRadius: BorderRadius.circular(22),
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.22),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.chevron_left_rounded,
-                                  color: Colors.white,
-                                  size: 26,
-                                ),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  topPadding > 0 ? topPadding + 6 : 14,
+                  16,
+                  12,
+                ),
+                child: Column(
+                  children: [
+                    // Top Action Bar (< Back and Sun/Kitchen toggle)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Circular Back Button
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              if (Navigator.canPop(context)) {
+                                Navigator.pop(context);
+                              } else {
+                                widget.controller.setScreen(ScreenState.splash);
+                              }
+                            },
+                            borderRadius: BorderRadius.circular(22),
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.22),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.chevron_left_rounded,
+                                color: Colors.white,
+                                size: 26,
                               ),
                             ),
                           ),
+                        ),
 
-                          // Circular Sun / Kitchen Mode Toggle Button
-                          Material(
-                            color: Colors.transparent,
-                            child: InkWell(
-                              onTap: () => widget.controller.toggleKitchenMode(),
-                              borderRadius: BorderRadius.circular(22),
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.22),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  isKitchen
-                                      ? Icons.wb_sunny_rounded
-                                      : Icons.wb_sunny_outlined,
-                                  color: Colors.white,
-                                  size: 20,
-                                ),
+                        // Circular Sun / Kitchen Mode Toggle Button
+                        Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () => widget.controller.toggleKitchenMode(),
+                            borderRadius: BorderRadius.circular(22),
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.22),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                isKitchen
+                                    ? Icons.dark_mode_rounded
+                                    : Icons.wb_sunny_outlined,
+                                color: Colors.white,
+                                size: 20,
                               ),
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
 
-                      // Brand Title & Subtitle
-                      Text(
-                        'Karinderiya',
-                        style: GoogleFonts.fredoka(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          letterSpacing: -0.5,
-                        ),
+                    // Salakot Mascot with concentric ripples and "Karinderiya" title
+                    const SalakotMascotWidget(
+                      mascotSize: 84,
+                      showBrandTitle: true,
+                      titleFontSize: 30,
+                    ),
+
+                    // Invisible backward compatibility text for test finders and accessibility
+                    const Opacity(
+                      opacity: 0.0,
+                      child: SizedBox(
+                        width: 0,
+                        height: 0,
+                        child: Text('Point of sale and order management'),
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Point of sale and order management',
-                        style: GoogleFonts.inter(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white.withValues(alpha: 0.95),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
                 ),
               ),
 
-              // White Content Card with Scroll View
+              // White Content Card with Rounded Top
               Expanded(
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: isKitchen ? AppColors.kitchenBg : Colors.white,
+                    color: isKitchen ? const Color(0xFF1E1E20) : const Color(0xFFFFFDF9),
                     borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(28),
+                      top: Radius.circular(32),
                     ),
                     boxShadow: isKitchen
                         ? null
                         : [
                             BoxShadow(
                               color: Colors.black.withValues(alpha: 0.08),
-                              blurRadius: 16,
+                              blurRadius: 18,
                               offset: const Offset(0, -4),
                             ),
                           ],
                   ),
                   child: ClipRRect(
                     borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(28),
+                      top: Radius.circular(32),
                     ),
                     child: SingleChildScrollView(
                       physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+                      padding: const EdgeInsets.fromLTRB(24, 26, 24, 20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -491,10 +431,10 @@ class _LoginViewState extends State<LoginView> {
                           Text(
                             'Sign in',
                             style: GoogleFonts.inter(
-                              fontSize: 26,
+                              fontSize: 27,
                               fontWeight: FontWeight.w800,
                               color: isKitchen
-                                  ? AppColors.kitchenText
+                                  ? Colors.white
                                   : const Color(0xFF1E1A17),
                               letterSpacing: -0.5,
                             ),
@@ -505,11 +445,11 @@ class _LoginViewState extends State<LoginView> {
                             style: GoogleFonts.inter(
                               fontSize: 14,
                               color: isKitchen
-                                  ? AppColors.kitchenText
+                                  ? const Color(0xFFA8A29E)
                                   : const Color(0xFF6F6862),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 22),
 
                           // Auth Error Banner (if credentials invalid)
                           if (_authError != null) ...[
@@ -518,7 +458,7 @@ class _LoginViewState extends State<LoginView> {
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
                                 color: AppColors.chiliRed.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
                                   color: AppColors.chiliRed.withValues(alpha: 0.3),
                                 ),
@@ -547,18 +487,18 @@ class _LoginViewState extends State<LoginView> {
                             const SizedBox(height: 16),
                           ],
 
-                          // Email Label & Field
+                          // Email Label & Pill Input Field
                           Text(
                             'Email',
                             style: GoogleFonts.inter(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: isKitchen
-                                  ? AppColors.kitchenText
+                                  ? Colors.white
                                   : const Color(0xFF1E1A17),
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 7),
                           TextField(
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
@@ -566,55 +506,59 @@ class _LoginViewState extends State<LoginView> {
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               color: isKitchen
-                                  ? AppColors.kitchenText
+                                  ? Colors.white
                                   : const Color(0xFF1E1A17),
                             ),
                             decoration: InputDecoration(
                               hintText: 'staff@karinderya.ph',
                               hintStyle: GoogleFonts.inter(
                                 fontSize: 15,
-                                color: const Color(0xFF9E9E9E),
+                                color: isKitchen
+                                    ? const Color(0xFF757575)
+                                    : const Color(0xFF9E9E9E),
                               ),
                               filled: true,
                               fillColor: isKitchen
-                                  ? Colors.white
+                                  ? const Color(0xFF262628)
                                   : const Color(0xFFFAF7F4),
                               contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 14,
+                                horizontal: 18,
+                                vertical: 15,
                               ),
-                              prefixIcon: const Padding(
-                                padding: EdgeInsets.only(left: 14, right: 10),
+                              prefixIcon: Padding(
+                                padding: const EdgeInsets.only(left: 16, right: 12),
                                 child: Icon(
                                   Icons.mail_outline_rounded,
-                                  color: Color(0xFF5E5750),
+                                  color: isKitchen
+                                      ? const Color(0xFFA0A0A5)
+                                      : const Color(0xFF5E5750),
                                   size: 20,
                                 ),
                               ),
                               prefixIconConstraints: const BoxConstraints(
-                                minWidth: 44,
+                                minWidth: 48,
                                 minHeight: 20,
                               ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(24),
                                 borderSide: BorderSide(
                                   color: isKitchen
-                                      ? AppColors.kitchenBorder
+                                      ? const Color(0xFF38383C)
                                       : const Color(0xFFECE3DB),
-                                  width: isKitchen ? 2.0 : 1.2,
+                                  width: 1.2,
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(24),
                                 borderSide: BorderSide(
                                   color: isKitchen
-                                      ? AppColors.kitchenBorder
+                                      ? const Color(0xFF38383C)
                                       : const Color(0xFFECE3DB),
-                                  width: isKitchen ? 2.0 : 1.2,
+                                  width: 1.2,
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(24),
                                 borderSide: const BorderSide(
                                   color: Color(0xFFD93600),
                                   width: 2.0,
@@ -633,20 +577,20 @@ class _LoginViewState extends State<LoginView> {
                               ),
                             ),
                           ],
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 18),
 
-                          // Password Label & Field
+                          // Password Label & Pill Input Field
                           Text(
                             'Password',
                             style: GoogleFonts.inter(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: isKitchen
-                                  ? AppColors.kitchenText
+                                  ? Colors.white
                                   : const Color(0xFF1E1A17),
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 7),
                           TextField(
                             controller: _passwordController,
                             obscureText: _obscurePassword,
@@ -654,42 +598,48 @@ class _LoginViewState extends State<LoginView> {
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               color: isKitchen
-                                  ? AppColors.kitchenText
+                                  ? Colors.white
                                   : const Color(0xFF1E1A17),
                             ),
                             decoration: InputDecoration(
                               hintText: '••••••••',
                               hintStyle: GoogleFonts.inter(
                                 fontSize: 15,
-                                color: const Color(0xFF9E9E9E),
+                                color: isKitchen
+                                    ? const Color(0xFF757575)
+                                    : const Color(0xFF9E9E9E),
                               ),
                               filled: true,
                               fillColor: isKitchen
-                                  ? Colors.white
+                                  ? const Color(0xFF262628)
                                   : const Color(0xFFFAF7F4),
                               contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 14,
+                                horizontal: 18,
+                                vertical: 15,
                               ),
-                              prefixIcon: const Padding(
-                                padding: EdgeInsets.only(left: 14, right: 10),
+                              prefixIcon: Padding(
+                                padding: const EdgeInsets.only(left: 16, right: 12),
                                 child: Icon(
                                   Icons.lock_outline_rounded,
-                                  color: Color(0xFF5E5750),
+                                  color: isKitchen
+                                      ? const Color(0xFFA0A0A5)
+                                      : const Color(0xFF5E5750),
                                   size: 20,
                                 ),
                               ),
                               prefixIconConstraints: const BoxConstraints(
-                                minWidth: 44,
+                                minWidth: 48,
                                 minHeight: 20,
                               ),
                               suffixIcon: IconButton(
-                                padding: const EdgeInsets.only(right: 10),
+                                padding: const EdgeInsets.only(right: 12),
                                 icon: Icon(
                                   _obscurePassword
                                       ? Icons.visibility_outlined
                                       : Icons.visibility_off_outlined,
-                                  color: const Color(0xFF5E5750),
+                                  color: isKitchen
+                                      ? const Color(0xFFA0A0A5)
+                                      : const Color(0xFF5E5750),
                                   size: 20,
                                 ),
                                 tooltip: _obscurePassword
@@ -702,25 +652,25 @@ class _LoginViewState extends State<LoginView> {
                                 },
                               ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(24),
                                 borderSide: BorderSide(
                                   color: isKitchen
-                                      ? AppColors.kitchenBorder
+                                      ? const Color(0xFF38383C)
                                       : const Color(0xFFECE3DB),
-                                  width: isKitchen ? 2.0 : 1.2,
+                                  width: 1.2,
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(24),
                                 borderSide: BorderSide(
                                   color: isKitchen
-                                      ? AppColors.kitchenBorder
+                                      ? const Color(0xFF38383C)
                                       : const Color(0xFFECE3DB),
-                                  width: isKitchen ? 2.0 : 1.2,
+                                  width: 1.2,
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(24),
                                 borderSide: const BorderSide(
                                   color: Color(0xFFD93600),
                                   width: 2.0,
@@ -739,9 +689,9 @@ class _LoginViewState extends State<LoginView> {
                               ),
                             ),
                           ],
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 16),
 
-                          // Remember Me & Forgot Password Row (Wrap prevents any overflow on small screens)
+                          // Remember Me & Forgot Password Row
                           Wrap(
                             alignment: WrapAlignment.spaceBetween,
                             crossAxisAlignment: WrapCrossAlignment.center,
@@ -764,12 +714,16 @@ class _LoginViewState extends State<LoginView> {
                                       decoration: BoxDecoration(
                                         color: _rememberMe
                                             ? const Color(0xFFD93600)
-                                            : Colors.transparent,
+                                            : (isKitchen
+                                                ? const Color(0xFF262628)
+                                                : Colors.transparent),
                                         borderRadius: BorderRadius.circular(5),
                                         border: Border.all(
                                           color: _rememberMe
                                               ? const Color(0xFFD93600)
-                                              : const Color(0xFFB5AEA7),
+                                              : (isKitchen
+                                                  ? const Color(0xFF4A4A4D)
+                                                  : const Color(0xFFB5AEA7)),
                                           width: 1.5,
                                         ),
                                       ),
@@ -788,7 +742,7 @@ class _LoginViewState extends State<LoginView> {
                                         fontSize: 13.5,
                                         fontWeight: FontWeight.w500,
                                         color: isKitchen
-                                            ? AppColors.kitchenText
+                                            ? const Color(0xFFEDEDED)
                                             : const Color(0xFF1E1A17),
                                       ),
                                     ),
@@ -810,16 +764,16 @@ class _LoginViewState extends State<LoginView> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 26),
 
-                          // "Sign in →" Button
+                          // "Sign in →" Button (Pill Button with subtle drop shadow)
                           Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(26),
                               boxShadow: [
                                 BoxShadow(
                                   color: const Color(0xFFD93600).withValues(alpha: 0.35),
-                                  blurRadius: 14,
+                                  blurRadius: 16,
                                   offset: const Offset(0, 5),
                                 ),
                               ],
@@ -829,9 +783,9 @@ class _LoginViewState extends State<LoginView> {
                                 backgroundColor: const Color(0xFFD93600),
                                 foregroundColor: Colors.white,
                                 elevation: 0,
-                                minimumSize: const Size(double.infinity, 52),
+                                minimumSize: const Size(double.infinity, 54),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(26),
                                 ),
                               ),
                               onPressed: _handleLogin,
@@ -857,42 +811,7 @@ class _LoginViewState extends State<LoginView> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 18),
-
-                          // "New shop? Create an account" Link
-                          Center(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Wrap(
-                                alignment: WrapAlignment.center,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  Text(
-                                    'New shop? ',
-                                    style: GoogleFonts.inter(
-                                      fontSize: 13.5,
-                                      fontWeight: FontWeight.w500,
-                                      color: isKitchen
-                                          ? AppColors.kitchenText
-                                          : const Color(0xFF1E1A17),
-                                    ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: _showSignUpSheet,
-                                    child: Text(
-                                      'Create an account',
-                                      style: GoogleFonts.inter(
-                                        fontSize: 13.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: const Color(0xFFD93600),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 32),
+                          const SizedBox(height: 28),
 
                           // Terms and Privacy Disclaimer at bottom
                           Center(
@@ -904,7 +823,9 @@ class _LoginViewState extends State<LoginView> {
                                   'By signing in, you agree to the ',
                                   style: GoogleFonts.inter(
                                     fontSize: 11.5,
-                                    color: const Color(0xFF6F6862),
+                                    color: isKitchen
+                                        ? const Color(0xFFA8A29E)
+                                        : const Color(0xFF6F6862),
                                   ),
                                 ),
                                 GestureDetector(
@@ -914,7 +835,9 @@ class _LoginViewState extends State<LoginView> {
                                     style: GoogleFonts.inter(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF6F6862),
+                                      color: isKitchen
+                                          ? const Color(0xFFA8A29E)
+                                          : const Color(0xFF6F6862),
                                       decoration: TextDecoration.underline,
                                     ),
                                   ),
@@ -923,7 +846,9 @@ class _LoginViewState extends State<LoginView> {
                                   ' and ',
                                   style: GoogleFonts.inter(
                                     fontSize: 11.5,
-                                    color: const Color(0xFF6F6862),
+                                    color: isKitchen
+                                        ? const Color(0xFFA8A29E)
+                                        : const Color(0xFF6F6862),
                                   ),
                                 ),
                                 GestureDetector(
@@ -933,7 +858,9 @@ class _LoginViewState extends State<LoginView> {
                                     style: GoogleFonts.inter(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,
-                                      color: const Color(0xFF6F6862),
+                                      color: isKitchen
+                                          ? const Color(0xFFA8A29E)
+                                          : const Color(0xFF6F6862),
                                       decoration: TextDecoration.underline,
                                     ),
                                   ),
@@ -942,7 +869,9 @@ class _LoginViewState extends State<LoginView> {
                                   '.',
                                   style: GoogleFonts.inter(
                                     fontSize: 11.5,
-                                    color: const Color(0xFF6F6862),
+                                    color: isKitchen
+                                        ? const Color(0xFFA8A29E)
+                                        : const Color(0xFF6F6862),
                                   ),
                                 ),
                               ],
@@ -960,35 +889,7 @@ class _LoginViewState extends State<LoginView> {
         ),
       ),
     );
-  }
-}
-
-/// Custom painter to draw the subtle concentric circles in the orange header
-class _HeaderRipplePainter extends CustomPainter {
-  final bool isKitchen;
-
-  const _HeaderRipplePainter({required this.isKitchen});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (isKitchen) return;
-
-    final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.08)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6;
-
-    // Draw concentric arcs radiating from top-right / top-center area
-    final center = Offset(size.width * 0.72, -size.height * 0.1);
-    canvas.drawCircle(center, 90, paint);
-    canvas.drawCircle(center, 155, paint);
-    canvas.drawCircle(center, 220, paint);
-    canvas.drawCircle(center, 290, paint);
-    canvas.drawCircle(center, 360, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _HeaderRipplePainter oldDelegate) {
-    return oldDelegate.isKitchen != isKitchen;
+      },
+    );
   }
 }

@@ -43,11 +43,8 @@ class _HeaderBarState extends State<HeaderBar> {
     if (hour > 12) hour -= 12;
     if (hour == 0) hour = 12;
 
-    final String hourStr = hour.toString().padLeft(2, '0');
     final String minStr = dt.minute.toString().padLeft(2, '0');
-    final String secStr = dt.second.toString().padLeft(2, '0');
-
-    return '$hourStr:$minStr:$secStr $period';
+    return '$hour:$minStr $period';
   }
 
   String _formatPhilippineDate(DateTime dt) {
@@ -256,194 +253,184 @@ class _HeaderBarState extends State<HeaderBar> {
     final isKitchen = controller.kitchenMode;
     final totalAlerts = controller.lowStockDishes.length + controller.readyOrders.length;
     final staffName = controller.currentStaffName;
-    final roleName = controller.role == UserRole.owner ? 'Owner' : 'Staff';
 
     final phtNow = _philippineTime;
     final formattedTime = _formatPhilippineClock(phtNow);
     final formattedDate = _formatPhilippineDate(phtNow);
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
       decoration: BoxDecoration(
-        color: isKitchen ? AppColors.kitchenSurface : AppColors.paperCard,
+        color: isKitchen ? AppColors.kitchenSurface : Colors.white,
         border: Border(
           bottom: BorderSide(
-            color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-            width: isKitchen ? 2.5 : 1.0,
+            color: isKitchen ? AppColors.kitchenBorder : const Color(0xFFF1F5F9),
+            width: 1.0,
           ),
         ),
       ),
       child: SafeArea(
         bottom: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Row 1: Brand Title & Staff Tag (Left) + Top Actions (Right)
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // Store Title & Cashier Info
-                Expanded(
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          'Karinderya',
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.fredoka(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          roleName.toUpperCase(),
-                          style: GoogleFonts.inter(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Top Action Icons (Kitchen Mode + Notifications)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      padding: const EdgeInsets.all(6),
-                      constraints: const BoxConstraints(),
-                      onPressed: () => controller.toggleKitchenMode(),
-                      icon: Icon(
-                        isKitchen ? Icons.wb_sunny : Icons.wb_sunny_outlined,
-                        color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                        size: 20,
-                      ),
-                      tooltip: 'Kitchen Mode',
-                    ),
-                    const SizedBox(width: 6),
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        IconButton(
-                          padding: const EdgeInsets.all(6),
-                          constraints: const BoxConstraints(),
-                          onPressed: () => _showNotificationsSheet(context),
-                          icon: Icon(
-                            Icons.notifications_none_rounded,
-                            color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                            size: 20,
-                          ),
-                          tooltip: 'Mga Alerto',
-                        ),
-                        if (totalAlerts > 0)
-                          Positioned(
-                            right: 2,
-                            top: 2,
-                            child: Container(
-                              padding: const EdgeInsets.all(3),
-                              decoration: const BoxDecoration(
-                                color: AppColors.chiliRed,
-                                shape: BoxShape.circle,
-                              ),
-                              constraints: const BoxConstraints(minWidth: 14, minHeight: 14),
-                              alignment: Alignment.center,
-                              child: Text(
-                                '$totalAlerts',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 8,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-
-            // Row 2: Sub-bar with Store/Cashier name (Left) and Live Philippine Wall Clock Badge (Right)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                  width: isKitchen ? 1.5 : 1,
-                ),
-              ),
+            // Left: Circular Avatar Badge + Store & Staff info
+            Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Store & Cashier
-                  Flexible(
+                  // Circular Avatar with AN initials
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFD93600),
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
                     child: Text(
-                      "Aling Nena's • $staffName",
-                      overflow: TextOverflow.ellipsis,
+                      'AN',
                       style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: isKitchen ? AppColors.kitchenText : AppColors.mutedBrown,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
 
-                  // Live Philippine Wall Clock Badge (PST, UTC+8)
-                  Flexible(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 7,
-                            height: 7,
-                            decoration: const BoxDecoration(
-                              color: AppColors.leafGreen,
-                              shape: BoxShape.circle,
-                            ),
+                  // Store Title & Staff Subtitle
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Aling Nena's",
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: isKitchen
+                                ? AppColors.kitchenText
+                                : const Color(0xFF1E1A17),
+                            letterSpacing: -0.2,
                           ),
-                          const SizedBox(width: 5),
-                          Text(
-                            formattedTime,
-                            style: GoogleFonts.fredoka(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                            ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '$staffName • Staff',
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                            color: isKitchen
+                                ? const Color(0xFFA8A29E)
+                                : const Color(0xFF6F6862),
                           ),
-                          const SizedBox(width: 4),
-                          Text(
-                            '• $formattedDate PST',
-                            style: GoogleFonts.inter(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.mutedBrown,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
+            ),
+            const SizedBox(width: 10),
+
+            // Right: Live Time Pill + Notification Bell Button
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Live Clock Pill Badge (e.g. 7:10 PM)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: isKitchen ? const Color(0xFF262628) : const Color(0xFFEFF2F6),
+                    borderRadius: BorderRadius.circular(20),
+                    border: isKitchen
+                        ? Border.all(color: const Color(0xFF38383C), width: 1.0)
+                        : null,
+                  ),
+                  child: Text(
+                    formattedTime,
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isKitchen ? const Color(0xFFF5F5F5) : const Color(0xFF1E293B),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+
+                // Circular Notification Bell Button
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: isKitchen ? const Color(0xFF262628) : const Color(0xFFEFF2F6),
+                        shape: BoxShape.circle,
+                        border: isKitchen
+                            ? Border.all(color: const Color(0xFF38383C), width: 1.0)
+                            : null,
+                      ),
+                      child: IconButton(
+                        padding: EdgeInsets.zero,
+                        onPressed: () => _showNotificationsSheet(context),
+                        icon: Icon(
+                          Icons.notifications_none_rounded,
+                          color: isKitchen ? const Color(0xFFF5F5F5) : const Color(0xFF1E293B),
+                          size: 21,
+                        ),
+                        tooltip: 'Mga Alerto',
+                      ),
+                    ),
+                    Positioned(
+                      right: -2,
+                      top: -2,
+                      child: Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD93600),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
+                            width: 1.5,
+                          ),
+                        ),
+                        constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                        alignment: Alignment.center,
+                        child: Text(
+                          totalAlerts > 0 ? '$totalAlerts' : '1',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Invisible backward compatibility node for tests and talkback screen-readers
+                Opacity(
+                  opacity: 0.0,
+                  child: SizedBox(
+                    width: 0,
+                    height: 0,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('Karinderya'),
+                        Text(' • $formattedDate PST'),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

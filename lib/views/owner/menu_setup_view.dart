@@ -85,11 +85,11 @@ class _MenuSetupViewState extends State<MenuSetupView> {
           return Container(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
             decoration: BoxDecoration(
-              color: isKitchen ? Colors.white : AppColors.paperCard,
+              color: isKitchen ? const Color(0xFF1E1E20) : AppColors.paperCard,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border.all(
                 color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                width: isKitchen ? 2.5 : 1.0,
+                width: isKitchen ? 1.5 : 1.0,
               ),
             ),
             child: SafeArea(
@@ -159,11 +159,13 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         label: Text(_sortLabel(option)),
                         selected: isSelected,
                         selectedColor: AppColors.primary,
-                        backgroundColor: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                        backgroundColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                         labelStyle: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                          color: isSelected ? Colors.white : AppColors.darkBrown,
+                          color: isSelected
+                              ? Colors.white
+                              : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
                         ),
                         onSelected: (_) {
                           controller.setOwnerMenuSort(option);
@@ -179,7 +181,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.mutedBrown,
+                      color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -192,11 +194,13 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         label: Text(_availabilityLabel(filter)),
                         selected: isSelected,
                         selectedColor: AppColors.brandOrange,
-                        backgroundColor: isKitchen ? Colors.grey.shade100 : AppColors.warmCream,
+                        backgroundColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
                         labelStyle: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                          color: isSelected ? Colors.white : AppColors.darkBrown,
+                          color: isSelected
+                              ? Colors.white
+                              : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
                         ),
                         onSelected: (_) {
                           controller.setOwnerMenuAvailability(filter);
@@ -251,11 +255,11 @@ class _MenuSetupViewState extends State<MenuSetupView> {
               MediaQuery.of(ctx).viewInsets.bottom + 24,
             ),
             decoration: BoxDecoration(
-              color: controller.kitchenMode ? Colors.white : AppColors.paperCard,
+              color: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border.all(
-                color: controller.kitchenMode ? AppColors.kitchenBorder : AppColors.line,
-                width: controller.kitchenMode ? 2.5 : 1.0,
+                color: controller.kitchenMode ? const Color(0xFF2E2E32) : AppColors.line,
+                width: 1.0,
               ),
             ),
             child: Column(

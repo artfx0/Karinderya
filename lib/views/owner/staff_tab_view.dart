@@ -49,11 +49,11 @@ class _StaffTabViewState extends State<StaffTabView> {
               MediaQuery.of(ctx).viewInsets.bottom + 24,
             ),
             decoration: BoxDecoration(
-              color: controller.kitchenMode ? Colors.white : AppColors.paperCard,
+              color: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border.all(
-                color: controller.kitchenMode ? AppColors.kitchenBorder : AppColors.line,
-                width: controller.kitchenMode ? 2.5 : 1.0,
+                color: controller.kitchenMode ? const Color(0xFF2E2E32) : AppColors.line,
+                width: 1.0,
               ),
             ),
             child: Column(

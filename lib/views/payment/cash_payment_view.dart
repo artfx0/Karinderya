@@ -184,10 +184,10 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                           width: double.infinity,
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                           decoration: BoxDecoration(
-                            color: isKitchen ? Colors.white : AppColors.paperCard,
+                            color: isKitchen ? const Color(0xFF1E1E20) : AppColors.paperCard,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: isKitchen ? AppColors.kitchenBorder : AppColors.primary,
+                              color: isKitchen ? const Color(0xFFD93600) : AppColors.primary,
                               width: 2.0,
                             ),
                           ),
@@ -431,13 +431,15 @@ class _CashPaymentViewState extends State<CashPaymentView> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : (isKitchen ? Colors.white : AppColors.paperCard),
+          color: isSelected
+              ? AppColors.primary
+              : (isKitchen ? const Color(0xFF262628) : AppColors.paperCard),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
                 ? AppColors.primary
-                : (isKitchen ? AppColors.kitchenBorder : AppColors.line),
-            width: isKitchen ? 2 : 1,
+                : (isKitchen ? const Color(0xFF2E2E32) : AppColors.line),
+            width: 1.0,
           ),
         ),
         child: Text(
@@ -463,13 +465,15 @@ class _CashPaymentViewState extends State<CashPaymentView> {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: key == '⌫'
-                      ? (isKitchen ? Colors.grey.shade200 : AppColors.warmCream)
-                      : (isKitchen ? Colors.white : AppColors.paperCard),
-                  foregroundColor: key == '⌫' ? AppColors.chiliRed : AppColors.darkBrown,
+                      ? (isKitchen ? const Color(0xFF382320) : AppColors.warmCream)
+                      : (isKitchen ? const Color(0xFF262628) : AppColors.paperCard),
+                  foregroundColor: key == '⌫'
+                      ? AppColors.chiliRed
+                      : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
                   elevation: 0,
                   side: BorderSide(
-                    color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                    width: isKitchen ? 2 : 1,
+                    color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
+                    width: 1.0,
                   ),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   padding: EdgeInsets.zero,
