@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:karinderya_mobile_application/controllers/karinderya_controller.dart';
 import 'package:karinderya_mobile_application/models/app_state.dart';
 import 'package:karinderya_mobile_application/views/auth/login_view.dart';
-import 'package:karinderya_mobile_application/views/widgets/social_login_buttons.dart';
 
 void main() {
   group('Login View Redesign Tests', () {
@@ -24,34 +23,37 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // 1. Verify "Sign In" heading
-      expect(find.text('Sign In'), findsOneWidget);
+      // 1. Verify Header branding and subtitle
+      expect(find.text('Karinderiya'), findsOneWidget);
+      expect(find.text('Point of sale and order management'), findsOneWidget);
+      expect(find.byIcon(Icons.chevron_left_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
 
-      // 2. Verify Email and Password fields
-      expect(find.widgetWithText(TextField, 'Email'), findsOneWidget);
-      expect(find.widgetWithText(TextField, 'Password'), findsOneWidget);
+      // 2. Verify "Sign in" heading and description
+      expect(find.text('Sign in'), findsWidgets);
+      expect(find.text('Use your staff or owner account.'), findsOneWidget);
 
-      // 3. Verify Suffix Icons (mail and lock)
+      // 3. Verify Email and Password field labels and inputs
+      expect(find.text('Email'), findsOneWidget);
+      expect(find.text('Password'), findsOneWidget);
       expect(find.byIcon(Icons.mail_outline_rounded), findsOneWidget);
       expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
 
-      // 4. Verify "Forgot your Password?" link
-      expect(find.text('Forgot your Password?'), findsOneWidget);
+      // 4. Verify "Remember me" checkbox and "Forgot password?" link
+      expect(find.text('Remember me'), findsOneWidget);
+      expect(find.text('Forgot password?'), findsOneWidget);
 
-      // 5. Verify "Continue" primary button
-      expect(find.widgetWithText(ElevatedButton, 'Continue'), findsOneWidget);
+      // 5. Verify "Sign in →" primary button
+      expect(find.widgetWithText(ElevatedButton, 'Sign in'), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_forward_rounded), findsOneWidget);
 
-      // 6. Verify Terms of Use and Privacy Policy links
+      // 6. Verify "New shop? Create an account" link
+      expect(find.textContaining('New shop?'), findsOneWidget);
+      expect(find.textContaining('Create an account'), findsOneWidget);
+
+      // 7. Verify Terms of Use and Privacy Policy links
       expect(find.text('Terms of Use'), findsOneWidget);
       expect(find.text('Privacy Policy'), findsOneWidget);
-
-      // 7. Verify Social login row (Facebook, Google, Apple)
-      expect(find.byType(SocialLoginRow), findsOneWidget);
-      expect(find.text('f'), findsOneWidget);
-      expect(find.text('G'), findsOneWidget);
-
-      // 8. Verify "Sign Up!" footer link
-      expect(find.text('Sign Up!'), findsOneWidget);
     });
 
     testWidgets('Validation triggers when email or password is empty or invalid', (WidgetTester tester) async {
@@ -77,8 +79,8 @@ void main() {
       await tester.enterText(textFields.at(1), '');
       await tester.pump();
 
-      // Tap "Continue"
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Continue'));
+      // Tap "Sign in"
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pumpAndSettle();
 
       // Verify validation error messages
@@ -103,21 +105,55 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Initial state has lock outline
-      expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
+      // Initial state has visibility outline icon
+      expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
 
       // Tap visibility toggle
       await tester.tap(find.byTooltip('Show password'));
       await tester.pumpAndSettle();
 
-      // State is now revealed with lock open
-      expect(find.byIcon(Icons.lock_open_rounded), findsOneWidget);
+      // State is now revealed with visibility_off icon
+      expect(find.byIcon(Icons.visibility_off_outlined), findsOneWidget);
 
       // Tap again to hide
       await tester.tap(find.byTooltip('Hide password'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
+    });
+
+    testWidgets('Remember me checkbox toggles checked state', (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(412, 915);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final controller = KarinderyaController();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: LoginView(controller: controller),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Initially checked
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+
+      // Tap "Remember me"
+      await tester.tap(find.text('Remember me'));
+      await tester.pumpAndSettle();
+
+      // Now unchecked
+      expect(find.byIcon(Icons.check_rounded), findsNothing);
+
+      // Tap again to re-check
+      await tester.tap(find.text('Remember me'));
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     });
 
     testWidgets('Forgot password opens modal bottom sheet', (WidgetTester tester) async {
@@ -137,7 +173,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final forgotPassFinder = find.text('Forgot your Password?');
+      final forgotPassFinder = find.text('Forgot password?');
       await tester.ensureVisible(forgotPassFinder);
       await tester.tap(forgotPassFinder);
       await tester.pumpAndSettle();
@@ -150,7 +186,7 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('Social login opens demo quick-fill sheet', (WidgetTester tester) async {
+    testWidgets('Create an account opens sign up modal bottom sheet', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(412, 915);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -167,20 +203,17 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Tap Google button
-      await tester.tap(find.text('G'));
+      final createAccountFinder = find.textContaining('Create an account');
+      await tester.ensureVisible(createAccountFinder);
+      await tester.tap(createAccountFinder);
       await tester.pumpAndSettle();
 
-      expect(find.text('Sign In with Google'), findsOneWidget);
-      expect(find.text('Staff Demo'), findsOneWidget);
-      expect(find.text('Owner Demo'), findsOneWidget);
+      expect(find.text('Create an Account'), findsOneWidget);
+      expect(find.text('Understood'), findsOneWidget);
 
-      // Tap Owner Demo
-      await tester.tap(find.text('Owner Demo'));
+      // Dismiss
+      await tester.tap(find.text('Understood'));
       await tester.pumpAndSettle();
-
-      // Modal closed
-      expect(find.text('Sign In with Google'), findsNothing);
     });
 
     testWidgets('Valid credentials login transitions screen state', (WidgetTester tester) async {
@@ -206,7 +239,7 @@ void main() {
       await tester.enterText(textFields.at(1), 'staff');
       await tester.pump();
 
-      await tester.tap(find.widgetWithText(ElevatedButton, 'Continue'));
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Sign in'));
       await tester.pumpAndSettle();
 
       // Controller should now be in staff screen state
