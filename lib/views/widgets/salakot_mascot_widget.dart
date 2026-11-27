@@ -5,39 +5,44 @@ class SalakotMascotWidget extends StatelessWidget {
   final double mascotSize;
   final bool showBrandTitle;
   final double titleFontSize;
+  final bool showCircles;
 
   const SalakotMascotWidget({
     super.key,
     this.mascotSize = 130,
     this.showBrandTitle = true,
     this.titleFontSize = 40,
+    this.showCircles = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    Widget mascot = SizedBox(
+      width: mascotSize,
+      height: mascotSize,
+      child: Image.asset(
+        'assets/salakot_mascot.png',
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
+      ),
+    );
+
+    if (showCircles) {
+      mascot = CustomPaint(
+        painter: _ConcentricRipplePainter(),
+        child: SizedBox(
+          width: mascotSize + 110,
+          height: mascotSize + 70,
+          child: Center(child: mascot),
+        ),
+      );
+    }
+
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Concentric Ripple Ring Container with Mascot Icon
-          CustomPaint(
-            painter: _ConcentricRipplePainter(),
-            child: SizedBox(
-              width: mascotSize + 110,
-              height: mascotSize + 70,
-              child: Center(
-                child: SizedBox(
-                  width: mascotSize,
-                  height: mascotSize,
-                  child: Image.asset(
-                    'assets/salakot_mascot.png',
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.high,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          mascot,
           if (showBrandTitle) ...[
             const SizedBox(height: 4),
             Text(

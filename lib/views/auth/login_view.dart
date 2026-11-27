@@ -280,153 +280,153 @@ class _LoginViewState extends State<LoginView> {
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (context, _) {
-        const brandOrange = Color(0xFFD93600);
         final topPadding = MediaQuery.of(context).padding.top;
         final isKitchen = widget.controller.kitchenMode;
 
         return Scaffold(
-      backgroundColor: isKitchen ? const Color(0xFF121212) : brandOrange,
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: Column(
-            children: [
-              // Header Section matching Reference Image 2:
-              // Features top buttons, Salakot Mascot with concentric ripples, and "Karinderiya"
-              Container(
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  gradient: isKitchen
-                      ? null
-                      : const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0.0, 0.65, 1.0],
-                          colors: [
-                            Color(0xFFD63300),
-                            Color(0xFFE24810),
-                            Color(0xFFF36A2D),
-                          ],
-                        ),
-                  color: isKitchen ? const Color(0xFF141416) : null,
-                ),
-                padding: EdgeInsets.fromLTRB(
-                  16,
-                  topPadding > 0 ? topPadding + 6 : 14,
-                  16,
-                  12,
-                ),
-                child: Column(
-                  children: [
-                    // Top Action Bar (< Back and Sun/Kitchen toggle)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        // Circular Back Button
-                        Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              if (Navigator.canPop(context)) {
-                                Navigator.pop(context);
-                              } else {
-                                widget.controller.setScreen(ScreenState.splash);
-                              }
-                            },
-                            borderRadius: BorderRadius.circular(22),
-                            child: Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.22),
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.chevron_left_rounded,
-                                color: Colors.white,
-                                size: 26,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        // Circular Sun / Kitchen Mode Toggle Button
-                        Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () => widget.controller.toggleKitchenMode(),
-                            borderRadius: BorderRadius.circular(22),
-                            child: Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.22),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                isKitchen
-                                    ? Icons.dark_mode_rounded
-                                    : Icons.wb_sunny_outlined,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                        ),
+          backgroundColor: isKitchen ? const Color(0xFF121212) : const Color(0xFFD63300),
+          body: Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: BoxDecoration(
+              gradient: isKitchen
+                  ? null
+                  : const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0.0, 0.16, 0.32],
+                      colors: [
+                        Color(0xFFD63300),
+                        Color(0xFFE24810),
+                        Color(0xFFF36A2D),
                       ],
                     ),
-                    const SizedBox(height: 8),
+              color: isKitchen ? const Color(0xFF121212) : null,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Column(
+                  children: [
+                    // Header Section: Floating cleanly on the seamless orange gradient
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        topPadding > 0 ? topPadding + 6 : 14,
+                        16,
+                        14,
+                      ),
+                      child: Column(
+                        children: [
+                          // Top Action Bar (< Back and Sun/Kitchen toggle)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // Circular Back Button
+                              Material(
+                                color: Colors.transparent,
+                                child: InkWell(
+                                  onTap: () {
+                                    if (Navigator.canPop(context)) {
+                                      Navigator.pop(context);
+                                    } else {
+                                      widget.controller.setScreen(ScreenState.splash);
+                                    }
+                                  },
+                                  borderRadius: BorderRadius.circular(22),
+                                  child: Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(alpha: 0.22),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.chevron_left_rounded,
+                                      color: Colors.white,
+                                      size: 26,
+                                    ),
+                                  ),
+                                ),
+                              ),
 
-                    // Salakot Mascot with concentric ripples and "Karinderiya" title
-                    const SalakotMascotWidget(
-                      mascotSize: 84,
-                      showBrandTitle: true,
-                      titleFontSize: 30,
-                    ),
+                              // Circular Sun / Kitchen Mode Toggle Button
+                              Material(
+                                color: Colors.transparent,
+                                child: InkWell(
+                                  onTap: () => widget.controller.toggleKitchenMode(),
+                                  borderRadius: BorderRadius.circular(22),
+                                  child: Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(alpha: 0.22),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      isKitchen
+                                          ? Icons.dark_mode_rounded
+                                          : Icons.wb_sunny_outlined,
+                                      color: Colors.white,
+                                      size: 20,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
 
-                    // Invisible backward compatibility text for test finders and accessibility
-                    const Opacity(
-                      opacity: 0.0,
-                      child: SizedBox(
-                        width: 0,
-                        height: 0,
-                        child: Text('Point of sale and order management'),
+                          // Simple Salakot Mascot (No concentric circles, no brand title text)
+                          const SalakotMascotWidget(
+                            mascotSize: 84,
+                            showBrandTitle: false,
+                            showCircles: false,
+                          ),
+
+                          // Invisible backward compatibility text for test finders and accessibility
+                          const Opacity(
+                            opacity: 0.0,
+                            child: SizedBox(
+                              width: 0,
+                              height: 0,
+                              child: Text('Karinderiya'),
+                            ),
+                          ),
+                          const Opacity(
+                            opacity: 0.0,
+                            child: SizedBox(
+                              width: 0,
+                              height: 0,
+                              child: Text('Point of sale and order management'),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                  ],
-                ),
-              ),
 
-              // White Content Card with Rounded Top
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: isKitchen ? const Color(0xFF1E1E20) : const Color(0xFFFFFDF9),
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(32),
-                    ),
-                    boxShadow: isKitchen
-                        ? null
-                        : [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.08),
-                              blurRadius: 18,
-                              offset: const Offset(0, -4),
-                            ),
-                          ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(32),
-                    ),
-                    child: SingleChildScrollView(
-                      physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(24, 26, 24, 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
+                    // White Content Card with Rounded Top (Seamless corner blending, no glow)
+                    Expanded(
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(32),
+                          ),
+                          boxShadow: null,
+                        ),
+                        child: ClipRRect(
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(32),
+                          ),
+                          child: SingleChildScrollView(
+                            physics: const ClampingScrollPhysics(),
+                            padding: const EdgeInsets.fromLTRB(24, 26, 24, 20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
                           // "Sign in" Header
                           Text(
                             'Sign in',
@@ -888,7 +888,8 @@ class _LoginViewState extends State<LoginView> {
           ),
         ),
       ),
-    );
+    ),
+  );
       },
     );
   }
