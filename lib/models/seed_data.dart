@@ -79,6 +79,8 @@ class SeedData {
   // Seed Orders
   static List<Order> get initialOrders {
     final dishes = initialDishes;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
     return [
       Order(
         id: '1040',
@@ -93,7 +95,7 @@ class SeedData {
         payStatus: PaymentStatus.paid,
         paymentMethod: PaymentMethod.cash,
         staffName: 'Ana Reyes',
-        createdAt: DateTime.now().subtract(const Duration(minutes: 18)),
+        createdAt: today.add(const Duration(hours: 11, minutes: 42)),
       ),
       Order(
         id: '1041',
@@ -109,7 +111,7 @@ class SeedData {
         paymentMethod: PaymentMethod.gcash,
         referenceNumber: 'GCASH-9823412',
         staffName: 'Ana Reyes',
-        createdAt: DateTime.now().subtract(const Duration(minutes: 32)),
+        createdAt: today.add(const Duration(hours: 11, minutes: 28)),
       ),
       Order(
         id: '1039',
@@ -125,7 +127,7 @@ class SeedData {
         payStatus: PaymentStatus.paid,
         paymentMethod: PaymentMethod.cash,
         staffName: 'Ana Reyes',
-        createdAt: DateTime.now().subtract(const Duration(hours: 1, minutes: 10)),
+        createdAt: today.add(const Duration(hours: 10, minutes: 50)),
       ),
       Order(
         id: '1038',
@@ -141,7 +143,7 @@ class SeedData {
         paymentMethod: PaymentMethod.utang,
         customerName: 'Mang Kanor',
         staffName: 'Ana Reyes',
-        createdAt: DateTime.now().subtract(const Duration(hours: 2)),
+        createdAt: today.add(const Duration(hours: 10, minutes: 0)),
       ),
       // Historical Orders: Yesterday
       Order(

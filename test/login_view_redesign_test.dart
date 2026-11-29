@@ -24,36 +24,24 @@ void main() {
       await tester.pumpAndSettle();
 
       // 1. Verify Header branding and subtitle
-      expect(find.text('Karinderiya'), findsOneWidget);
-      expect(find.text('Point of sale and order management'), findsOneWidget);
+      expect(find.text('Welcome back'), findsOneWidget);
+      expect(find.text('Sign in to open your store.'), findsOneWidget);
       expect(find.byIcon(Icons.chevron_left_rounded), findsOneWidget);
       expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
 
-      // 2. Verify "Sign in" heading and description
-      expect(find.text('Sign in'), findsWidgets);
-      expect(find.text('Use your staff or owner account.'), findsOneWidget);
-
-      // 3. Verify Email and Password field labels and inputs
-      expect(find.text('Email'), findsOneWidget);
+      // 2. Verify Email or phone and Password field labels
+      expect(find.text('Email or phone'), findsOneWidget);
       expect(find.text('Password'), findsOneWidget);
-      expect(find.byIcon(Icons.mail_outline_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
 
-      // 4. Verify "Remember me" checkbox and "Forgot password?" link
-      expect(find.text('Remember me'), findsOneWidget);
+      // 3. Verify "Forgot password?" link
       expect(find.text('Forgot password?'), findsOneWidget);
 
-      // 5. Verify "Sign in →" primary button
+      // 4. Verify "Sign in" primary button
       expect(find.widgetWithText(ElevatedButton, 'Sign in'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_forward_rounded), findsOneWidget);
 
-      // 6. Verify "New shop? Create an account" link is removed as requested
-      expect(find.textContaining('New shop?'), findsNothing);
-      expect(find.textContaining('Create an account'), findsNothing);
-
-      // 7. Verify Terms of Use and Privacy Policy links
-      expect(find.text('Terms of Use'), findsOneWidget);
-      expect(find.text('Privacy Policy'), findsOneWidget);
+      // 5. Verify "New to Karinderiya? Create an account" link
+      expect(find.textContaining('New to Karinderiya?'), findsOneWidget);
+      expect(find.textContaining('Create an account'), findsOneWidget);
     });
 
     testWidgets('Validation triggers when email or password is empty or invalid', (WidgetTester tester) async {
@@ -122,7 +110,7 @@ void main() {
       expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
     });
 
-    testWidgets('Remember me checkbox toggles checked state', (WidgetTester tester) async {
+    testWidgets('Create an account opens modal bottom sheet', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(412, 915);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -139,21 +127,16 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Initially checked
-      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
-
-      // Tap "Remember me"
-      await tester.tap(find.text('Remember me'));
+      final createAccountFinder = find.textContaining('Create an account');
+      await tester.ensureVisible(createAccountFinder);
+      await tester.tap(createAccountFinder);
       await tester.pumpAndSettle();
 
-      // Now unchecked
-      expect(find.byIcon(Icons.check_rounded), findsNothing);
+      expect(find.text('Need an Account?'), findsOneWidget);
+      expect(find.text('Understood'), findsOneWidget);
 
-      // Tap again to re-check
-      await tester.tap(find.text('Remember me'));
+      await tester.tap(find.text('Understood'));
       await tester.pumpAndSettle();
-
-      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     });
 
     testWidgets('Forgot password opens modal bottom sheet', (WidgetTester tester) async {

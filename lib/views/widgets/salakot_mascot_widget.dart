@@ -6,6 +6,7 @@ class SalakotMascotWidget extends StatelessWidget {
   final bool showBrandTitle;
   final double titleFontSize;
   final bool showCircles;
+  final TextStyle? titleStyle;
 
   const SalakotMascotWidget({
     super.key,
@@ -13,6 +14,7 @@ class SalakotMascotWidget extends StatelessWidget {
     this.showBrandTitle = true,
     this.titleFontSize = 40,
     this.showCircles = true,
+    this.titleStyle,
   });
 
   @override
@@ -44,16 +46,17 @@ class SalakotMascotWidget extends StatelessWidget {
         children: [
           mascot,
           if (showBrandTitle) ...[
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
             Text(
               'Karinderiya',
               textAlign: TextAlign.center,
-              style: GoogleFonts.fredoka(
-                fontSize: titleFontSize,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                letterSpacing: -0.5,
-              ),
+              style: titleStyle ??
+                  GoogleFonts.plusJakartaSans(
+                    fontSize: titleFontSize,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                    letterSpacing: -0.5,
+                  ),
             ),
           ],
         ],

@@ -35,9 +35,9 @@ class SplashView extends StatelessWidget {
               const SizedBox(height: 20),
               Text(
                 'Need an Account?',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w800,
                   color: const Color(0xFF1A1A1A),
                 ),
               ),
@@ -45,8 +45,9 @@ class SplashView extends StatelessWidget {
               Text(
                 'Staff accounts are registered directly by the store owner through the Owner Staff Management dashboard.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
+                  fontWeight: FontWeight.w500,
                   color: const Color(0xFF6E6E73),
                   height: 1.45,
                 ),
@@ -57,19 +58,19 @@ class SplashView extends StatelessWidget {
                 height: 50,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFD93600),
+                    backgroundColor: const Color(0xFFC03200),
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: () => Navigator.pop(context),
                   child: Text(
                     'Understood',
-                    style: GoogleFonts.inter(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
@@ -95,109 +96,133 @@ class SplashView extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            stops: [0.0, 0.40, 0.65, 0.85, 1.0],
+            stops: [0.0, 0.35, 0.55, 0.72, 1.0],
             colors: [
-              Color(0xFFD63300), // Vibrant rich orange at the top
-              Color(0xFFE24810),
-              Color(0xFFFA9056), // Warm peach blend
-              Color(0xFFFDEEE0), // Soft cream transition
-              Color(0xFFFAF6F0), // Clean ivory/cream bottom
+              Color(0xFFDC3800), // Rich brand orange at the top
+              Color(0xFFE3541D),
+              Color(0xFFE97849),
+              Color(0xFFF0B492), // Warm soft peach blend above the card
+              Color(0xFFF5C8AC),
             ],
           ),
         ),
         child: SafeArea(
+          top: false,
+          bottom: false,
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28),
-                child: Column(
-                  children: [
-                    SizedBox(height: topPadding > 0 ? 12 : 24),
-                    const Spacer(flex: 3),
-
-                    // Salakot Mascot & Concentric Ripple Circles & Brand Title
-                    const SalakotMascotWidget(
-                      mascotSize: 130,
-                      showBrandTitle: true,
-                      titleFontSize: 42,
-                    ),
-
-                    const Spacer(flex: 4),
-
-                    // Subtitle: "Orders, payments, and daily sales in one place."
-                    Text(
-                      'Orders, payments, and daily sales in one place.',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFF6E5D50),
-                        letterSpacing: -0.1,
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-
-                    // Primary Button: "Sign in"
-                    SizedBox(
-                      height: 54,
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFD93600),
-                          foregroundColor: Colors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(27),
-                          ),
-                          shadowColor: const Color(0xFFD93600).withValues(alpha: 0.35),
-                        ),
-                        onPressed: () {
-                          controller.setScreen(ScreenState.login);
-                        },
-                        child: Text(
-                          'Sign in',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.2,
+              child: Column(
+                children: [
+                  // Upper Gradient Area: Mascot and Brand Title centered
+                  Expanded(
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: topPadding > 0 ? topPadding : 24),
+                        child: SalakotMascotWidget(
+                          mascotSize: 84,
+                          showBrandTitle: true,
+                          showCircles: false,
+                          titleFontSize: 34,
+                          titleStyle: GoogleFonts.plusJakartaSans(
+                            fontSize: 34,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            letterSpacing: -0.5,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                  ),
 
-                    // Secondary Button: "Create an account"
-                    SizedBox(
-                      height: 54,
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFAF6F0).withValues(alpha: 0.85),
-                          side: const BorderSide(
-                            color: Color(0xFFD93600),
-                            width: 1.4,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(27),
-                          ),
-                        ),
-                        onPressed: () => _showSignUpSheet(context),
-                        child: Text(
-                          'Create an account',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFFD93600),
-                            letterSpacing: 0.2,
-                          ),
-                        ),
+                  // Bottom White Card matching reference image
+                  Container(
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(24),
                       ),
                     ),
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      24,
+                      20,
+                      bottomPadding > 0 ? bottomPadding + 14 : 24,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Subtitle: Medium (500) Plus Jakarta Sans
+                        Text(
+                          'Orders, payments, and daily sales in one place.',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF555555),
+                            letterSpacing: -0.1,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
 
-                    SizedBox(height: bottomPadding > 0 ? bottomPadding + 8 : 28),
-                  ],
-                ),
+                        // Primary Action Button: "Sign in" - Bold (700)
+                        SizedBox(
+                          height: 50,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFC03200),
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            onPressed: () {
+                              controller.setScreen(ScreenState.login);
+                            },
+                            child: Text(
+                              'Sign in',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Secondary Action Button: "Create an account" - Bold (700)
+                        SizedBox(
+                          height: 50,
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              side: const BorderSide(
+                                color: Color(0xFFC03200),
+                                width: 1.3,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            onPressed: () => _showSignUpSheet(context),
+                            child: Text(
+                              'Create an account',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFFC03200),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -206,3 +231,4 @@ class SplashView extends StatelessWidget {
     );
   }
 }
+
