@@ -158,7 +158,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                     // "Salamat po!" in Fredoka
                     Text(
                       'Salamat po!',
-                      style: GoogleFonts.fredoka(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -168,7 +168,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                     Text(
                       'Order #$orderNum ay nai-record na sa kusina.',
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         color: isKitchen ? AppColors.kitchenText : AppColors.mutedBrown,
                       ),
@@ -202,7 +202,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                             children: [
                               Text(
                                 'Paraan ng Bayad:',
-                                style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                                style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                               ),
                               _buildPaymentMethodBadge(method),
                             ],
@@ -217,13 +217,13 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                                 child: Text(
                                   'Kabuuang Halaga:',
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
+                                  style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600),
                                 ),
                               ),
                               const SizedBox(width: 8),
                               Text(
                                 '₱${totalPaid.toStringAsFixed(2)}',
-                                style: GoogleFonts.fredoka(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.darkBrown,
@@ -240,7 +240,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                               children: [
                                 Text(
                                   'Sukli (Change):',
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.leafGreen,
@@ -248,7 +248,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                                 ),
                                 Text(
                                   '₱${change.toStringAsFixed(2)}',
-                                  style: GoogleFonts.fredoka(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 28,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.leafGreen,
@@ -268,7 +268,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                               children: [
                                 Text(
                                   'Reference No:',
-                                  style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                                  style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                                 ),
                                 const SizedBox(width: 8),
                                 Flexible(
@@ -294,11 +294,11 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                               children: [
                                 Text(
                                   'Nailista kay:',
-                                  style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                                  style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                                 ),
                                 Text(
                                   lastOrder!.customerName!,
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.mustard,
@@ -327,7 +327,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                         icon: const Icon(Icons.print_outlined, size: 20),
                         label: Text(
                           'I-print ang Resibo',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                           ),
@@ -350,7 +350,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
                         icon: const Icon(Icons.arrow_forward_rounded, size: 20),
                         label: Text(
                           _secondsLeft > 0 ? 'Bagong Order (${_secondsLeft}s)' : 'Bagong Order',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                           ),
@@ -409,7 +409,7 @@ class _SuccessViewState extends State<SuccessView> with TickerProviderStateMixin
           const SizedBox(width: 5),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 12,
               fontWeight: FontWeight.bold,
               color: color,

@@ -43,6 +43,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
       scaffoldBackgroundColor: bgColor,
       colorScheme: kitchenMode
           ? ColorScheme.dark(
@@ -74,45 +75,45 @@ class AppTheme {
         ),
       ),
       textTheme: TextTheme(
-        displayLarge: GoogleFonts.fredoka(
+        displayLarge: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 16,
           fontWeight: FontWeight.bold,
           color: textColor,
         ),
-        displayMedium: GoogleFonts.fredoka(
+        displayMedium: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 12,
           fontWeight: FontWeight.bold,
           color: textColor,
         ),
-        displaySmall: GoogleFonts.fredoka(
+        displaySmall: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 8,
           fontWeight: FontWeight.bold,
           color: textColor,
         ),
-        headlineMedium: GoogleFonts.fredoka(
+        headlineMedium: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 6,
           fontWeight: FontWeight.w600,
           color: textColor,
         ),
-        titleLarge: GoogleFonts.fredoka(
+        titleLarge: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 4,
           fontWeight: FontWeight.w600,
           color: textColor,
         ),
-        titleMedium: GoogleFonts.inter(
+        titleMedium: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 2,
           fontWeight: FontWeight.w600,
           color: textColor,
         ),
-        bodyLarge: GoogleFonts.inter(
+        bodyLarge: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize + 2,
           color: textColor,
         ),
-        bodyMedium: GoogleFonts.inter(
+        bodyMedium: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize,
           color: textColor,
         ),
-        bodySmall: GoogleFonts.inter(
+        bodySmall: GoogleFonts.plusJakartaSans(
           fontSize: baseFontSize - 2,
           color: kitchenMode ? AppColors.kitchenText : AppColors.mutedBrown,
         ),

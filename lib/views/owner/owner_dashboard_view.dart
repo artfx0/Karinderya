@@ -20,7 +20,7 @@ class OwnerDashboardView extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Mag-log out?',
-          style: GoogleFonts.fredoka(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -28,7 +28,7 @@ class OwnerDashboardView extends StatelessWidget {
         ),
         content: Text(
           'Babalik sa login screen ng Karinderya POS.',
-          style: GoogleFonts.inter(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
           ),
@@ -38,7 +38,7 @@ class OwnerDashboardView extends StatelessWidget {
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w600,
                 color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
               ),
@@ -56,7 +56,7 @@ class OwnerDashboardView extends StatelessWidget {
             },
             child: Text(
               'Oo, mag-log out',
-              style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -93,11 +93,11 @@ class OwnerDashboardView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               decoration: BoxDecoration(
-                color: isKitchen ? AppColors.kitchenSurface : AppColors.paperCard,
+                color: isKitchen ? AppColors.kitchenSurface : Colors.white,
                 border: Border(
                   bottom: BorderSide(
-                    color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                    width: isKitchen ? 2.5 : 1.0,
+                    color: isKitchen ? AppColors.kitchenBorder : const Color(0xFFF1EDE8),
+                    width: 1.0,
                   ),
                 ),
               ),
@@ -115,26 +115,28 @@ class OwnerDashboardView extends StatelessWidget {
                               child: Text(
                                 'Karinderiya',
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.fredoka(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 22,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w800,
+                                  color: const Color(0xFFC03200),
+                                  letterSpacing: -0.3,
                                 ),
                               ),
                             ),
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: AppColors.brandOrange.withValues(alpha: 0.12),
+                                color: const Color(0xFF1E1A17),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
                                 'OWNER',
-                                style: GoogleFonts.inter(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.brandOrange,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: Colors.white,
+                                  letterSpacing: 0.5,
                                 ),
                               ),
                             ),
@@ -142,34 +144,80 @@ class OwnerDashboardView extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          "Aling Nena's - ${_getTimeGreeting()}",
+                          "Aling Nena's · ${_getTimeGreeting()}",
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
-                            fontSize: 13,
-                            color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                            color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF75685E),
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  // Actions: Kitchen Toggle & Logout Button (Strict RBAC: no Staff POS routing)
+                  // Actions: Circular Sun Button & Logout Button with shadows
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(
-                        icon: Icon(
-                          isKitchen ? Icons.dark_mode_rounded : Icons.wb_sunny_outlined,
-                          color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                      Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: isKitchen ? const Color(0xFF262628) : Colors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isKitchen ? const Color(0xFF38383C) : const Color(0xFFE8DFD5),
+                            width: 1.0,
+                          ),
+                          boxShadow: isKitchen
+                              ? null
+                              : [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.04),
+                                    blurRadius: 4,
+                                    offset: const Offset(0, 1),
+                                  ),
+                                ],
                         ),
-                        onPressed: () => controller.toggleKitchenMode(),
-                        tooltip: 'Kitchen Mode',
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          icon: Icon(
+                            isKitchen ? Icons.dark_mode_rounded : Icons.wb_sunny_outlined,
+                            color: isKitchen ? AppColors.kitchenText : const Color(0xFF4A403A),
+                            size: 19,
+                          ),
+                          onPressed: () => controller.toggleKitchenMode(),
+                          tooltip: 'Theme',
+                        ),
                       ),
-                      const SizedBox(width: 4),
-                      IconButton(
-                        icon: const Icon(Icons.logout, color: AppColors.chiliRed),
-                        onPressed: () => _showLogoutConfirmDialog(context),
-                        tooltip: 'Mag-log out',
+                      const SizedBox(width: 8),
+                      Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(
+                          color: isKitchen ? const Color(0xFF262628) : Colors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isKitchen ? const Color(0xFF38383C) : const Color(0xFFE8DFD5),
+                            width: 1.0,
+                          ),
+                          boxShadow: isKitchen
+                              ? null
+                              : [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.04),
+                                    blurRadius: 4,
+                                    offset: const Offset(0, 1),
+                                  ),
+                                ],
+                        ),
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          icon: const Icon(Icons.logout, color: Color(0xFFC03200), size: 19),
+                          onPressed: () => _showLogoutConfirmDialog(context),
+                          tooltip: 'Mag-log out',
+                        ),
                       ),
                     ],
                   ),
@@ -193,7 +241,7 @@ class OwnerDashboardView extends StatelessWidget {
         ),
       ),
 
-      // Truly Floating Pill-Shaped Bottom Navigation Bar (Matching Staff Interface)
+      // Floating Pill-Shaped Bottom Navigation Bar with Shadow
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
@@ -203,71 +251,67 @@ class OwnerDashboardView extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Container(
-                height: 60,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                height: 64,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: isKitchen ? const Color(0xFF1E1E20) : const Color(0xFFFFF3DE),
+                  color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
                   borderRadius: BorderRadius.circular(32),
                   border: Border.all(
-                    color: isKitchen
-                        ? const Color(0xFF2E2E32)
-                        : Colors.white.withValues(alpha: 0.9),
-                    width: 1.5,
+                    color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFEDE4DA),
+                    width: 1.0,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: isKitchen
-                          ? Colors.black.withValues(alpha: 0.35)
-                          : const Color(0xFFD93600).withValues(alpha: 0.16),
-                      blurRadius: isKitchen ? 16 : 22,
-                      spreadRadius: isKitchen ? 1 : 2,
-                      offset: const Offset(0, 6),
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
                     ),
-                    if (!isKitchen)
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      ),
                   ],
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    // 1. Sales Tab
-                    _buildFloatingNavItem(
-                      icon: Icons.query_stats_rounded,
-                      label: 'Sales',
-                      isSelected: currentIndex == 0,
-                      onTap: () => controller.setOwnerTabIndex(0),
-                      isKitchen: isKitchen,
+                    // 1. Dashboard Tab
+                    Expanded(
+                      child: _buildFloatingNavItem(
+                        icon: Icons.bar_chart_rounded,
+                        label: 'Dashboard',
+                        isSelected: currentIndex == 0,
+                        onTap: () => controller.setOwnerTabIndex(0),
+                        isKitchen: isKitchen,
+                      ),
                     ),
 
-                    // 2. Menu Setup Tab
-                    _buildFloatingNavItem(
-                      icon: Icons.restaurant_menu_rounded,
-                      label: 'Menu Setup',
-                      isSelected: currentIndex == 1,
-                      onTap: () => controller.setOwnerTabIndex(1),
-                      isKitchen: isKitchen,
+                    // 2. Menu Tab
+                    Expanded(
+                      child: _buildFloatingNavItem(
+                        icon: Icons.restaurant_rounded,
+                        label: 'Menu',
+                        isSelected: currentIndex == 1,
+                        onTap: () => controller.setOwnerTabIndex(1),
+                        isKitchen: isKitchen,
+                      ),
                     ),
 
                     // 3. Staff Tab
-                    _buildFloatingNavItem(
-                      icon: Icons.badge_outlined,
-                      label: 'Staff',
-                      isSelected: currentIndex == 2,
-                      onTap: () => controller.setOwnerTabIndex(2),
-                      isKitchen: isKitchen,
+                    Expanded(
+                      child: _buildFloatingNavItem(
+                        icon: Icons.badge_outlined,
+                        label: 'Staff',
+                        isSelected: currentIndex == 2,
+                        onTap: () => controller.setOwnerTabIndex(2),
+                        isKitchen: isKitchen,
+                      ),
                     ),
 
                     // 4. Utang Tab
-                    _buildFloatingNavItem(
-                      icon: Icons.menu_book_rounded,
-                      label: 'Utang',
-                      isSelected: currentIndex == 3,
-                      onTap: () => controller.setOwnerTabIndex(3),
-                      isKitchen: isKitchen,
+                    Expanded(
+                      child: _buildFloatingNavItem(
+                        icon: Icons.menu_book_rounded,
+                        label: 'Utang',
+                        isSelected: currentIndex == 3,
+                        onTap: () => controller.setOwnerTabIndex(3),
+                        isKitchen: isKitchen,
+                      ),
                     ),
                   ],
                 ),
@@ -285,66 +329,44 @@ class OwnerDashboardView extends StatelessWidget {
     required bool isSelected,
     required VoidCallback onTap,
     required bool isKitchen,
-    int? badgeCount,
   }) {
-    const activeBg = Color(0xFFD93600);
-    final inactiveIconColor = isKitchen ? const Color(0xFFB0B0B5) : const Color(0xFF2C1E14);
+    final activeTextColor = const Color(0xFFC03200);
+    final inactiveTextColor = isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF75685E);
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(20),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeInOut,
-        width: isSelected ? 56 : 46,
-        height: 48,
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
         decoration: BoxDecoration(
-          color: isSelected ? activeBg : Colors.transparent,
-          borderRadius: BorderRadius.circular(24),
+          color: isSelected
+              ? (isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFFFF0E8))
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
         ),
-        alignment: Alignment.center,
-        child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.center,
-          children: [
-            Icon(
-              icon,
-              color: isSelected ? Colors.white : inactiveIconColor,
-              size: 23,
-            ),
-            if (badgeCount != null)
-              Positioned(
-                right: -7,
-                top: -6,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD32F2F),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.white, width: 1.5),
-                  ),
-                  constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
-                  child: Text(
-                    '$badgeCount',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                color: isSelected ? activeTextColor : inactiveTextColor,
+                size: 21,
+              ),
+              const SizedBox(height: 2),
+              Text(
+                label,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 10.5,
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected ? activeTextColor : inactiveTextColor,
                 ),
               ),
-            // Invisible text node for accessibility & test finders
-            Opacity(
-              opacity: 0.0,
-              child: SizedBox(
-                width: 0,
-                height: 0,
-                child: Text(label),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

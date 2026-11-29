@@ -89,7 +89,7 @@ class CheckoutSheet extends StatelessWidget {
                   child: Text(
                     'Order Summary',
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -121,13 +121,13 @@ class CheckoutSheet extends StatelessWidget {
                         child: Text(
                           'Order #${controller.activeOrderNumber} ($tableTag)',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+                          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Text(
                         '${controller.cartItemCount} piraso',
-                        style: GoogleFonts.inter(color: AppColors.mutedBrown),
+                        style: GoogleFonts.plusJakartaSans(color: AppColors.mutedBrown),
                       ),
                     ],
                   ),
@@ -142,13 +142,13 @@ class CheckoutSheet extends StatelessWidget {
                             child: Text(
                               '${item.quantity}x ${item.dish.name}',
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.inter(fontSize: 13),
+                              style: GoogleFonts.plusJakartaSans(fontSize: 13),
                             ),
                           ),
                           const SizedBox(width: 8),
                           Text(
                             '₱${item.lineTotal.toStringAsFixed(2)}',
-                            style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -162,13 +162,13 @@ class CheckoutSheet extends StatelessWidget {
                         child: Text(
                           'Kabuuang Babayaran:',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.bold),
+                          style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.bold),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Text(
                         '₱${controller.cartTotal.toStringAsFixed(2)}',
-                        style: GoogleFonts.fredoka(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,
@@ -184,7 +184,7 @@ class CheckoutSheet extends StatelessWidget {
             // Payment Methods Section
             Text(
               'PARAAN NG PAGBABAYAD',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
@@ -301,7 +301,7 @@ class CheckoutSheet extends StatelessWidget {
                   Text(
                     title,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: textColor ?? color,
@@ -310,7 +310,7 @@ class CheckoutSheet extends StatelessWidget {
                   Text(
                     subtitle,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       color: AppColors.mutedBrown,
                       fontWeight: FontWeight.w500,

@@ -36,7 +36,7 @@ class StaffUtangTabView extends StatelessWidget {
                     children: [
                       Text(
                         'KABUUANG UTANG (LEDGER)',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.0,
@@ -51,7 +51,7 @@ class StaffUtangTabView extends StatelessWidget {
                         ),
                         child: Text(
                           'Staff Read-Only',
-                          style: GoogleFonts.inter(fontSize: 11, color: Colors.white),
+                          style: GoogleFonts.plusJakartaSans(fontSize: 11, color: Colors.white),
                         ),
                       ),
                     ],
@@ -59,7 +59,7 @@ class StaffUtangTabView extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     '₱${totalOutstanding.toStringAsFixed(0)}',
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
                       color: AppColors.warmCream,
@@ -68,7 +68,7 @@ class StaffUtangTabView extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Paalala: Ang May-ari (Owner) lamang ang maaaring magbawas o mag-record ng bayad sa utang.',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       color: AppColors.warmCream.withValues(alpha: 0.7),
                     ),
@@ -109,7 +109,7 @@ class StaffUtangTabView extends StatelessWidget {
                                 : AppColors.primary.withValues(alpha: 0.15),
                             child: Text(
                               customer.avatarInitials,
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontWeight: FontWeight.bold,
                                 color: isPaid ? AppColors.leafGreen : AppColors.primary,
                               ),
@@ -122,7 +122,7 @@ class StaffUtangTabView extends StatelessWidget {
                               children: [
                                 Text(
                                   customer.name,
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                     color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -130,7 +130,7 @@ class StaffUtangTabView extends StatelessWidget {
                                 ),
                                 Text(
                                   '${customer.openOrders} bukas na order • ${customer.date}',
-                                  style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                                  style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                                 ),
                               ],
                             ),
@@ -140,7 +140,7 @@ class StaffUtangTabView extends StatelessWidget {
                             children: [
                               Text(
                                 isPaid ? 'Bayad na' : '₱${customer.balance.toStringAsFixed(0)}',
-                                style: GoogleFonts.fredoka(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   color: isPaid ? AppColors.leafGreen : AppColors.chiliRed,

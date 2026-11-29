@@ -70,7 +70,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
               Expanded(
                 child: Text(
                   'Order #${widget.order.id} na-void na. Naibalik na sa imbentaryo ang mga ulam.',
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                 ),
               ),
             ],
@@ -128,7 +128,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
           const SizedBox(height: 12),
           Text(
             'Kailangan ng Owner PIN',
-            style: GoogleFonts.fredoka(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -138,7 +138,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
           Text(
             'Ang pag-void ng Order #${widget.order.id} (₱${widget.order.total.toStringAsFixed(2)}) ay nangangailangan ng pahintulot ng may-ari.',
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
           ),
           const SizedBox(height: 16),
 
@@ -147,7 +147,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
             alignment: Alignment.centerLeft,
             child: Text(
               'Dahilan ng Pag-void:',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -177,7 +177,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
                     child: Text(
                       reason,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(fontSize: 13, color: AppColors.darkBrown),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.darkBrown),
                     ),
                   );
                 }).toList(),
@@ -218,7 +218,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
             Text(
               _errorMessage!,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: AppColors.chiliRed,
@@ -235,7 +235,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
             onPressed: () => Navigator.pop(context),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.mutedBrown,
@@ -305,7 +305,7 @@ class _OwnerPinModalState extends State<OwnerPinModal> {
         onPressed: () => _onDigitPressed(digit),
         child: Text(
           digit,
-          style: GoogleFonts.fredoka(fontSize: 20, fontWeight: FontWeight.bold),
+          style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.bold),
         ),
       ),
     );

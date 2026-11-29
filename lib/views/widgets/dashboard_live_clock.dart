@@ -8,8 +8,15 @@ import '../../theme/app_theme.dart';
 /// excluding any date or location text.
 class DashboardLiveClock extends StatefulWidget {
   final bool isKitchen;
+  final bool raw;
+  final TextStyle? style;
 
-  const DashboardLiveClock({super.key, this.isKitchen = false});
+  const DashboardLiveClock({
+    super.key,
+    this.isKitchen = false,
+    this.raw = true,
+    this.style,
+  });
 
   @override
   State<DashboardLiveClock> createState() => _DashboardLiveClockState();
@@ -54,6 +61,19 @@ class _DashboardLiveClockState extends State<DashboardLiveClock> {
     final isKitchen = widget.isKitchen;
     final timeString = _formatHourMinute(_currentPst);
 
+    if (widget.raw) {
+      return Text(
+        timeString,
+        style: widget.style ??
+            GoogleFonts.plusJakartaSans(
+              fontSize: 26,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.5,
+              color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+            ),
+      );
+    }
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -91,7 +111,7 @@ class _DashboardLiveClockState extends State<DashboardLiveClock> {
               const SizedBox(width: 8),
               Text(
                 'LIVE',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.0,
@@ -105,7 +125,7 @@ class _DashboardLiveClockState extends State<DashboardLiveClock> {
               fit: BoxFit.scaleDown,
               child: Text(
                 timeString,
-                style: GoogleFonts.fredoka(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.5,

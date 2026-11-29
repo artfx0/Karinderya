@@ -49,7 +49,7 @@ void main() {
       expect(controller.screen, ScreenState.login);
     });
 
-    testWidgets('Tapping "Create an account" opens modal bottom sheet', (WidgetTester tester) async {
+    testWidgets('Tapping "Create an account" navigates to Register screen', (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: SplashView(controller: controller),
@@ -60,14 +60,7 @@ void main() {
       await tester.tap(find.widgetWithText(OutlinedButton, 'Create an account'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Need an Account?'), findsOneWidget);
-      expect(find.text('Understood'), findsOneWidget);
-
-      // Close modal
-      await tester.tap(find.text('Understood'));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Need an Account?'), findsNothing);
+      expect(controller.screen, ScreenState.register);
     });
   });
 }

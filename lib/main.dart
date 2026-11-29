@@ -3,6 +3,7 @@ import 'controllers/karinderya_controller.dart';
 import 'models/app_state.dart';
 import 'theme/app_theme.dart';
 import 'views/auth/login_view.dart';
+import 'views/auth/register_view.dart';
 import 'views/owner/owner_dashboard_view.dart';
 import 'views/payment/cash_payment_view.dart';
 import 'views/splash/splash_view.dart';
@@ -57,6 +58,8 @@ class _KarinderyaAppState extends State<KarinderyaApp> {
         return SplashView(controller: _controller);
       case ScreenState.login:
         return LoginView(controller: _controller);
+      case ScreenState.register:
+        return RegisterView(controller: _controller);
       case ScreenState.staff:
         return StaffDashboardView(controller: _controller);
       case ScreenState.owner:

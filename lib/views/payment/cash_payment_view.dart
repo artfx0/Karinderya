@@ -98,7 +98,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
           children: [
             Text(
               'Cash Payment',
-              style: GoogleFonts.fredoka(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -106,7 +106,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
             ),
             Text(
               'Order #${widget.controller.activeOrderNumber} - $tableTag',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 color: isKitchen ? AppColors.kitchenText : AppColors.mutedBrown,
               ),
@@ -154,7 +154,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                                 children: [
                                   Text(
                                     'Kabuuang Babayaran',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: isKitchen ? AppColors.kitchenText : AppColors.mutedBrown,
@@ -162,13 +162,13 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                                   ),
                                   Text(
                                     '${widget.controller.cartItemCount} piraso sa order',
-                                    style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                                    style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                                   ),
                                 ],
                               ),
                               Text(
                                 '₱${_totalToPay.toStringAsFixed(0)}',
-                                style: GoogleFonts.fredoka(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 32,
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.primary,
@@ -196,7 +196,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                             children: [
                               Text(
                                 'Bayad na Natanggap (Cash Received):',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.primary,
@@ -208,7 +208,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                                 children: [
                                   Text(
                                     '₱',
-                                    style: GoogleFonts.fredoka(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 34,
                                       fontWeight: FontWeight.bold,
                                       color: AppColors.primary,
@@ -216,7 +216,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                                   ),
                                   Text(
                                     _cashInput.isEmpty ? '0' : _cashInput,
-                                    style: GoogleFonts.fredoka(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 38,
                                       fontWeight: FontWeight.bold,
                                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -309,7 +309,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                                     const SizedBox(width: 8),
                                     Text(
                                       _isEnough ? 'Sukli (Change):' : 'Kulang pa ng:',
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 14,
                                         fontWeight: FontWeight.bold,
                                         color: _isEnough ? AppColors.leafGreen : AppColors.darkBrown,
@@ -319,7 +319,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                                 ),
                                 Text(
                                   '₱${(_isEnough ? _change : -_change).toStringAsFixed(0)}',
-                                  style: GoogleFonts.fredoka(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 22,
                                     fontWeight: FontWeight.bold,
                                     color: _isEnough ? AppColors.leafGreen : AppColors.darkBrown,
@@ -339,7 +339,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                               Expanded(
                                 child: Text(
                                   _errorMessage!,
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.plusJakartaSans(
                                     color: AppColors.chiliRed,
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
@@ -399,7 +399,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                               const SizedBox(width: 8),
                               Text(
                                 'Kumpirmahin ang Bayad',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -444,7 +444,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
         ),
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 13,
             fontWeight: FontWeight.bold,
             color: isSelected ? Colors.white : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
@@ -481,7 +481,7 @@ class _CashPaymentViewState extends State<CashPaymentView> {
                 onPressed: () => _onKeyPress(key),
                 child: Text(
                   key,
-                  style: GoogleFonts.fredoka(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: key == '⌫' ? 20 : 22,
                     fontWeight: FontWeight.bold,
                     color: key == '⌫' ? AppColors.chiliRed : AppColors.darkBrown,

@@ -25,7 +25,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Mag-log out?',
-          style: GoogleFonts.fredoka(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -33,7 +33,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
         ),
         content: Text(
           'Mabubura ang anumang hindi pa nakumpletong order sa cart at babalik sa login screen.',
-          style: GoogleFonts.inter(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             color: widget.controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
           ),
@@ -43,7 +43,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w600,
                 color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
               ),
@@ -61,7 +61,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
             },
             child: Text(
               'Oo, mag-log out',
-              style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -102,7 +102,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                     backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                     child: Text(
                       staffName.isNotEmpty ? staffName[0] : 'S',
-                      style: GoogleFonts.fredoka(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -116,7 +116,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                       children: [
                         Text(
                           staffName,
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -125,7 +125,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                         const SizedBox(height: 2),
                         Text(
                           isOwner ? 'May-ari (Owner Mode Active)' : 'Staff Cashier • Terminal #01',
-                          style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                          style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                         ),
                       ],
                     ),
@@ -138,7 +138,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                     ),
                     child: Text(
                       'STAFF',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -153,7 +153,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
             // Settings Group
             Text(
               'MGA KAGUSTUHAN (PREFERENCES)',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
@@ -177,7 +177,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                   SwitchListTile(
                     title: Text(
                       'Kitchen Mode (Mataas na Contrast)',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -185,7 +185,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                     ),
                     subtitle: Text(
                       'Puting background at makakapal na linya para sa maliwanag na kusina.',
-                      style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                     ),
                     value: isKitchen,
                     activeThumbColor: AppColors.primary,
@@ -197,7 +197,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                   SwitchListTile(
                     title: Text(
                       'Tunog at Haptic Feedback',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -205,7 +205,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                     ),
                     subtitle: Text(
                       'Tumutunog kapag may idinagdag na ulam o nakumpletong bayad.',
-                      style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                     ),
                     value: _soundHapticsEnabled,
                     activeThumbColor: AppColors.primary,
@@ -217,7 +217,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                   ListTile(
                     title: Text(
                       'Lapad ng Thermal Receipt',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -225,7 +225,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                     ),
                     subtitle: Text(
                       'Pumili ayon sa Bluetooth thermal printer na nakakabit.',
-                      style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                     ),
                     trailing: DropdownButton<String>(
                       value: _paperSize,
@@ -263,7 +263,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                       children: [
                         Text(
                           'Protektado ang Karinderya Data',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                             color: const Color(0xFF7A5400),
@@ -272,7 +272,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                         const SizedBox(height: 4),
                         Text(
                           'Ang mga sumusunod ay eksklusibo sa Owner account:\n• Kabuuang Benta, Tubo, at Gastusin\n• Paglikha o Pagbura ng Staff\n• Pag-edit ng Presyo ng Ulam\n• Pag-backup at Pag-restore ng Data\n• Pag-void ng Order (nangangailangan ng PIN ng May-ari)',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 11.5,
                             height: 1.4,
                             color: const Color(0xFF7A5400),
@@ -300,7 +300,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                   icon: const Icon(Icons.dashboard_outlined),
                   label: Text(
                     'Lumipat sa Owner Dashboard',
-                    style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold),
                   ),
                   onPressed: () => controller.setScreen(ScreenState.owner),
                 ),
@@ -321,7 +321,7 @@ class _StaffSettingsViewState extends State<StaffSettingsView> {
                 icon: const Icon(Icons.logout),
                 label: Text(
                   'Mag-log out',
-                  style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
                 onPressed: () => _showLogoutConfirmDialog(context),
               ),

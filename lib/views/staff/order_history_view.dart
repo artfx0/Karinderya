@@ -110,7 +110,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
             const SizedBox(width: 4),
             Text(
               'VOIDED',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
                 color: AppColors.chiliRed,
@@ -162,7 +162,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
           const SizedBox(width: 4),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 11,
               fontWeight: FontWeight.bold,
               color: badgeColor,
@@ -197,7 +197,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                       child: Text(
                         'Kasaysayan ng Order',
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.fredoka(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -207,7 +207,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                     const SizedBox(width: 8),
                     Text(
                       '${filtered.length} Orders',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.mutedBrown,
@@ -220,13 +220,13 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                 // Search Bar
                 TextField(
                   onChanged: (val) => setState(() => _searchFilter = val),
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 13,
                     color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
                   ),
                   decoration: InputDecoration(
                     hintText: 'Maghanap ng Order #, Customer, o Ulam...',
-                    hintStyle: GoogleFonts.inter(
+                    hintStyle: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
                       color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
                     ),
@@ -295,7 +295,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                           const SizedBox(height: 12),
                           Text(
                             'Walang natagpuang order',
-                            style: GoogleFonts.fredoka(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: AppColors.darkBrown,
@@ -305,7 +305,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                           Text(
                             'Subukang palitan ang filter o maghanap ng ibang order number.',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                           ),
                         ],
                       ),
@@ -363,7 +363,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                 child: Text(
                                   'Order #${order.id}',
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.fredoka(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                     color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -374,7 +374,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                               const SizedBox(width: 8),
                               Text(
                                 '₱${order.total.toStringAsFixed(2)}',
-                                style: GoogleFonts.fredoka(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                   color: order.isVoided ? AppColors.chiliRed : AppColors.primary,
@@ -393,7 +393,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                     child: Text(
                                       customerInfo,
                                       overflow: TextOverflow.ellipsis,
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -403,7 +403,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                   const SizedBox(width: 6),
                                   Text(
                                     '• $orderTime',
-                                    style: GoogleFonts.inter(fontSize: 11, color: AppColors.mutedBrown),
+                                    style: GoogleFonts.plusJakartaSans(fontSize: 11, color: AppColors.mutedBrown),
                                   ),
                                 ],
                               ),
@@ -436,7 +436,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                   ),
                                   child: Text(
                                     'Dahilan ng void: ${order.voidReason}',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 11,
                                       fontStyle: FontStyle.italic,
                                       color: AppColors.chiliRed,
@@ -455,7 +455,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                   const Divider(color: AppColors.line),
                                   Text(
                                     'MGA IN-ORDER:',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 0.6,
@@ -471,7 +471,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                         children: [
                                           Text(
                                             '${item.quantity}x ${item.dish.name}',
-                                            style: GoogleFonts.inter(
+                                            style: GoogleFonts.plusJakartaSans(
                                               fontSize: 13,
                                               fontWeight: FontWeight.w500,
                                               color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -479,7 +479,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                           ),
                                           Text(
                                             '₱${item.lineTotal.toStringAsFixed(2)}',
-                                            style: GoogleFonts.inter(
+                                            style: GoogleFonts.plusJakartaSans(
                                               fontSize: 13,
                                               fontWeight: FontWeight.w600,
                                               color: AppColors.darkBrown,
@@ -507,7 +507,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                           icon: const Icon(Icons.print_outlined, size: 18),
                                           label: Text(
                                             'I-print ang Resibo',
-                                            style: GoogleFonts.inter(
+                                            style: GoogleFonts.plusJakartaSans(
                                               fontSize: 12,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -531,7 +531,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
                                             icon: const Icon(Icons.block, size: 18),
                                             label: Text(
                                               'I-void (Owner PIN)',
-                                              style: GoogleFonts.inter(
+                                              style: GoogleFonts.plusJakartaSans(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.bold,
                                               ),
@@ -560,7 +560,7 @@ class _OrderHistoryViewState extends State<OrderHistoryView> {
     return ChoiceChip(
       label: Text(
         label,
-        style: GoogleFonts.inter(
+        style: GoogleFonts.plusJakartaSans(
           fontSize: 12,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
           color: isSelected ? Colors.white : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),

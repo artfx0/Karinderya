@@ -46,7 +46,7 @@ class StaffDashboardView extends StatelessWidget {
               icon: const Icon(Icons.add_shopping_cart, size: 20),
               label: Text(
                 'Bagong Order',
-                style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold),
               ),
             )
           : null,

@@ -40,7 +40,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
               Expanded(
                 child: Text(
                   'Order saved. Utang recorded para kay $customerName!',
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                 ),
               ),
             ],
@@ -108,7 +108,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
             children: [
               Text(
                 'Pumili ng Suki (Utang)',
-                style: GoogleFonts.fredoka(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -147,7 +147,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
             children: [
               Text(
                 'Listahan ng mga Suki',
-                style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
               ),
               TextButton.icon(
                 icon: Icon(_isAddingNew ? Icons.close : Icons.person_add_alt_1, size: 18),
@@ -187,7 +187,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
                     const SizedBox(height: 4),
                     Text(
                       _newCustomerError!,
-                      style: GoogleFonts.inter(color: AppColors.chiliRed, fontSize: 12),
+                      style: GoogleFonts.plusJakartaSans(color: AppColors.chiliRed, fontSize: 12),
                     ),
                   ],
                   const SizedBox(height: 10),
@@ -215,7 +215,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
                 ? Center(
                     child: Text(
                       'Walang suki na tumugma sa pangalan.',
-                      style: GoogleFonts.inter(color: AppColors.mutedBrown),
+                      style: GoogleFonts.plusJakartaSans(color: AppColors.mutedBrown),
                     ),
                   )
                 : ListView.separated(
@@ -228,7 +228,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
                           backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                           child: Text(
                             customer.avatarInitials,
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.bold,
                               color: AppColors.primary,
                             ),
@@ -236,7 +236,7 @@ class _CustomerPickerSheetState extends State<CustomerPickerSheet> {
                         ),
                         title: Text(
                           customer.name,
-                          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+                          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
                         ),
                         subtitle: Text('Kasalukuyang utang: ₱${customer.balance.toStringAsFixed(0)}'),
                         trailing: ElevatedButton(

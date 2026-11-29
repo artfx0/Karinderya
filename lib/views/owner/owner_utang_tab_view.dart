@@ -84,7 +84,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                 const SizedBox(height: 16),
                 Text(
                   'Magdagdag ng Bagong May Utang',
-                  style: GoogleFonts.fredoka(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -130,7 +130,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                 ),
                 if (error != null) ...[
                   const SizedBox(height: 8),
-                  Text(error!, style: GoogleFonts.inter(color: AppColors.chiliRed, fontSize: 12)),
+                  Text(error!, style: GoogleFonts.plusJakartaSans(color: AppColors.chiliRed, fontSize: 12)),
                 ],
                 const SizedBox(height: 18),
 
@@ -195,7 +195,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             title: Text(
               'Mag-record ng Bayad',
-              style: GoogleFonts.fredoka(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
                 color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -207,7 +207,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
               children: [
                 Text(
                   'Suki: ${customer.name}',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -217,7 +217,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                   const SizedBox(height: 2),
                   Text(
                     customer.contactInfo,
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
                     ),
@@ -226,7 +226,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                 const SizedBox(height: 4),
                 Text(
                   'Kasalukuyang Utang: ₱${customer.balance.toStringAsFixed(0)}',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     color: AppColors.chiliRed,
                     fontWeight: FontWeight.w600,
@@ -236,7 +236,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
 
                 Text(
                   'Halaga ng ibabayad ngayon:',
-                  style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                 ),
                 const SizedBox(height: 6),
                 TextField(
@@ -251,7 +251,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                 ),
                 if (error != null) ...[
                   const SizedBox(height: 6),
-                  Text(error!, style: GoogleFonts.inter(color: AppColors.chiliRed, fontSize: 12)),
+                  Text(error!, style: GoogleFonts.plusJakartaSans(color: AppColors.chiliRed, fontSize: 12)),
                 ],
               ],
             ),
@@ -285,7 +285,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                           Expanded(
                             child: Text(
                               'Payment recorded. Salamat po!',
-                              style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                             ),
                           ),
                         ],
@@ -324,7 +324,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
         icon: const Icon(Icons.person_add),
         label: Text(
           'Add Debtor',
-          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
         ),
         onPressed: () => _showAddDebtorSheet(context),
       ),
@@ -350,7 +350,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                         child: Text(
                           'TOTAL OUTSTANDING (UTANG)',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1.0,
@@ -367,7 +367,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                         ),
                         child: Text(
                           'Owner Access',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -379,7 +379,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                   const SizedBox(height: 8),
                   Text(
                     '₱${totalOutstanding.toStringAsFixed(0)}',
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 34,
                       fontWeight: FontWeight.bold,
                       color: AppColors.warmCream,
@@ -388,7 +388,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                   const SizedBox(height: 4),
                   Text(
                     'Pindutin ang sinumang suki upang mag-record ng buo o hulugang bayad.',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       color: AppColors.warmCream.withValues(alpha: 0.7),
                     ),
@@ -460,7 +460,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                 ? 'Walang suking nahanap'
                                 : 'Wala nang utang. Salamat po!',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.fredoka(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                               color: AppColors.darkBrown,
@@ -472,7 +472,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                 ? 'Subukang maglagay ng ibang pangalan sa search bar.'
                                 : 'Lahat ng suki ay nakapagbayad na.',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(color: AppColors.mutedBrown),
+                            style: GoogleFonts.plusJakartaSans(color: AppColors.mutedBrown),
                           ),
                         ],
                       ),
@@ -507,7 +507,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                     backgroundColor: AppColors.chiliRed.withValues(alpha: 0.15),
                                     child: Text(
                                       customer.avatarInitials,
-                                      style: GoogleFonts.inter(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontWeight: FontWeight.bold,
                                         color: AppColors.chiliRed,
                                       ),
@@ -520,7 +520,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                       children: [
                                         Text(
                                           customer.name,
-                                          style: GoogleFonts.inter(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontSize: 16,
                                             fontWeight: FontWeight.bold,
                                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -530,7 +530,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                           Text(
                                             customer.contactInfo,
                                             overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.inter(
+                                            style: GoogleFonts.plusJakartaSans(
                                               fontSize: 12,
                                               fontWeight: FontWeight.w500,
                                               color: AppColors.darkBrown.withValues(alpha: 0.75),
@@ -539,7 +539,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                         Text(
                                           '${customer.openOrders} bukas na order • ${customer.date}',
                                           overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                                          style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                                         ),
                                       ],
                                     ),
@@ -549,7 +549,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                     children: [
                                       Text(
                                         '₱${customer.balance.toStringAsFixed(0)}',
-                                        style: GoogleFonts.fredoka(
+                                        style: GoogleFonts.plusJakartaSans(
                                           fontSize: 20,
                                           fontWeight: FontWeight.bold,
                                           color: AppColors.chiliRed,
@@ -557,7 +557,7 @@ class _OwnerUtangTabViewState extends State<OwnerUtangTabView> {
                                       ),
                                       Text(
                                         'Tap to pay',
-                                        style: GoogleFonts.inter(fontSize: 11, color: AppColors.primary),
+                                        style: GoogleFonts.plusJakartaSans(fontSize: 11, color: AppColors.primary),
                                       ),
                                     ],
                                   ),

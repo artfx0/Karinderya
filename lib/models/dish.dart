@@ -8,6 +8,7 @@ class Dish {
   final int stock;
   final int cap;
   final String image;
+  final String? photoUrl;
   final bool isAvailable;
 
   const Dish({
@@ -18,8 +19,11 @@ class Dish {
     required this.stock,
     required this.cap,
     required this.image,
+    this.photoUrl,
     this.isAvailable = true,
   });
+
+  bool get hasPhoto => (photoUrl != null && photoUrl!.isNotEmpty);
 
   bool get isSoldOut => !isAvailable || stock <= 0;
 
@@ -33,6 +37,7 @@ class Dish {
     int? stock,
     int? cap,
     String? image,
+    String? photoUrl,
     bool? isAvailable,
   }) {
     return Dish(
@@ -43,6 +48,7 @@ class Dish {
       stock: stock ?? this.stock,
       cap: cap ?? this.cap,
       image: image ?? this.image,
+      photoUrl: photoUrl ?? this.photoUrl,
       isAvailable: isAvailable ?? this.isAvailable,
     );
   }

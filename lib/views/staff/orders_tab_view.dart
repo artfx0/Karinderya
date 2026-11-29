@@ -10,25 +10,25 @@ class OrdersTabView extends StatelessWidget {
 
   const OrdersTabView({super.key, required this.controller});
 
-  Color _getStatusColor(OrderStatus status) {
-    switch (status) {
-      case OrderStatus.preparing:
-        return AppColors.mustard;
-      case OrderStatus.ready:
-        return AppColors.leafGreen;
-      case OrderStatus.served:
-        return AppColors.mutedBrown;
+  Color _getPaymentBadgeBg(PaymentStatus payStatus) {
+    switch (payStatus) {
+      case PaymentStatus.paid:
+        return const Color(0xFFE8F5E9);
+      case PaymentStatus.unpaid:
+        return const Color(0xFFFFF8E1);
+      case PaymentStatus.onDebt:
+        return const Color(0xFFFFEBEE);
     }
   }
 
   Color _getPaymentBadgeColor(PaymentStatus payStatus) {
     switch (payStatus) {
       case PaymentStatus.paid:
-        return AppColors.leafGreen;
+        return const Color(0xFF1B7F39);
       case PaymentStatus.unpaid:
-        return AppColors.mustard;
+        return const Color(0xFFB78103);
       case PaymentStatus.onDebt:
-        return AppColors.chiliRed;
+        return const Color(0xFFC03200);
     }
   }
 
@@ -50,19 +50,58 @@ class OrdersTabView extends StatelessWidget {
     final orders = controller.ordersBySelectedStatus;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Segmented Status Bar
+        // Section Header: "Orders" on left, "Today" on right
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                'Orders',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                  letterSpacing: -0.3,
+                ),
+              ),
+              Text(
+                'Today',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500,
+                  color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF75685E),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        // Segmented Status Bar Capsule (Preparing, Ready, Served)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(28),
               border: Border.all(
-                color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
-                width: isKitchen ? 1.5 : 1.0,
+                color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFE8DFD5),
+                width: 1.0,
               ),
+              boxShadow: isKitchen
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1),
+                      ),
+                    ],
             ),
             child: Row(
               children: [
@@ -92,6 +131,8 @@ class OrdersTabView extends StatelessWidget {
           ),
         ),
 
+        const SizedBox(height: 12),
+
         // Orders List or Empty State
         Expanded(
           child: orders.isEmpty
@@ -102,216 +143,274 @@ class OrdersTabView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SizedBox(
-                          width: 100,
-                          height: 100,
+                          width: 80,
+                          height: 80,
                           child: SvgPicture.asset('assets/empty-pot.svg'),
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'Walang order pa. Magluto na!',
-                          style: GoogleFonts.fredoka(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.darkBrown,
+                          'No orders yet',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
                           ),
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Walang order sa kategoryang ito sa ngayon.',
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            color: AppColors.mutedBrown,
+                          'New orders will show up here as they come in.',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w400,
+                            color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF75685E),
                           ),
+                          textAlign: TextAlign.center,
                         ),
                       ],
                     ),
                   ),
                 )
-              : ListView.separated(
+              : ListView.builder(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-                  itemCount: orders.length,
-                  separatorBuilder: (context, _) => const SizedBox(height: 12),
+                  itemCount: orders.length + 1, // +1 for the footer note
                   itemBuilder: (context, index) {
+                    if (index == orders.length) {
+                      // End-of-list footer message
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 8, bottom: 20),
+                        child: Center(
+                          child: Text(
+                            "That's everything for now. New orders will show up here.",
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w400,
+                              color: isKitchen ? const Color(0xFF888888) : const Color(0xFF8C827A),
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
                     final order = orders[index];
-                    final stripeColor = _getStatusColor(order.status);
-                    final payColor = _getPaymentBadgeColor(order.payStatus);
+                    final payBadgeBg = _getPaymentBadgeBg(order.payStatus);
+                    final payBadgeColor = _getPaymentBadgeColor(order.payStatus);
+                    final payBadgeText = _getPaymentBadgeText(order.payStatus);
 
                     return Container(
+                      margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: isKitchen ? AppColors.kitchenSurface : AppColors.paperCard,
+                        color: isKitchen ? AppColors.kitchenSurface : Colors.white,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                          width: isKitchen ? 2.5 : 1.0,
+                          color: isKitchen ? AppColors.kitchenBorder : const Color(0xFFEDE4DA),
+                          width: 1.0,
                         ),
+                        boxShadow: isKitchen
+                            ? null
+                            : [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.03),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
                       ),
-                      clipBehavior: Clip.antiAlias,
-                      child: IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            // Left Status Stripe Color
-                            Container(
-                              width: 8,
-                              color: stripeColor,
-                            ),
-
-                            // Order Content
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Header: Order ID + Table Badge + Payment Badge
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Wrap(
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  spacing: 8,
+                                  runSpacing: 4,
                                   children: [
-                                    // Order Header: Number, Tag, and Payment Badge
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Text(
-                                              'Order #${order.id}',
-                                              style: GoogleFonts.fredoka(
-                                                fontSize: 18,
-                                                fontWeight: FontWeight.bold,
-                                                color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Container(
-                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color: AppColors.primary.withValues(alpha: 0.1),
-                                                borderRadius: BorderRadius.circular(10),
-                                              ),
-                                              child: Text(
-                                                order.kind == OrderKind.takeout
-                                                    ? 'Takeout'
-                                                    : 'Table ${order.tableNum}',
-                                                style: GoogleFonts.inter(
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: AppColors.primary,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        // Payment Badge
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                          decoration: BoxDecoration(
-                                            color: payColor.withValues(alpha: 0.12),
-                                            borderRadius: BorderRadius.circular(10),
-                                            border: Border.all(color: payColor.withValues(alpha: 0.3)),
-                                          ),
-                                          child: Text(
-                                            _getPaymentBadgeText(order.payStatus),
-                                            style: GoogleFonts.inter(
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.bold,
-                                              color: payColor,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 8),
-
-                                    // Items Breakdown
-                                    ...order.items.map(
-                                      (item) => Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 2),
-                                        child: Text(
-                                          '${item.quantity}x ${item.dish.name}',
-                                          style: GoogleFonts.inter(
-                                            fontSize: 14,
-                                            color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                                          ),
-                                        ),
+                                    Text(
+                                      'Order #${order.id}',
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                        color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
                                       ),
                                     ),
-                                    Divider(
-                                      color: isKitchen ? const Color(0xFF2E2E32) : AppColors.line,
-                                      height: 16,
-                                    ),
-
-                                    // Footer: Total & Status Action Button
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              'Total (${order.totalItemCount} piraso):',
-                                              style: GoogleFonts.inter(
-                                                fontSize: 11,
-                                                color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
-                                              ),
-                                            ),
-                                            Text(
-                                              '₱${order.total.toStringAsFixed(0)}',
-                                              style: GoogleFonts.fredoka(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
-                                                color: isKitchen ? AppColors.kitchenText : AppColors.primary,
-                                              ),
-                                            ),
-                                          ],
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFFF0E8),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        order.kind == OrderKind.takeout
+                                            ? 'Takeout'
+                                            : 'Table ${order.tableNum.toString().padLeft(2, '0')}',
+                                        style: GoogleFonts.plusJakartaSans(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: const Color(0xFFC03200),
                                         ),
-
-                                        // 48px Action Button to Advance Status
-                                        if (order.status == OrderStatus.preparing)
-                                          ElevatedButton.icon(
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: AppColors.leafGreen,
-                                              foregroundColor: Colors.white,
-                                              minimumSize: const Size(120, 48),
-                                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                            ),
-                                            icon: const Icon(Icons.check, size: 18),
-                                            label: const Text('Mark Ready'),
-                                            onPressed: () {
-                                              controller.advanceOrderStatus(order.id);
-                                              ScaffoldMessenger.of(context).showSnackBar(
-                                                SnackBar(
-                                                  content: Text('Order #${order.id} is now Ready!'),
-                                                  backgroundColor: AppColors.leafGreen,
-                                                  duration: const Duration(seconds: 1),
-                                                ),
-                                              );
-                                            },
-                                          )
-                                        else if (order.status == OrderStatus.ready)
-                                          ElevatedButton.icon(
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor: AppColors.primary,
-                                              foregroundColor: Colors.white,
-                                              minimumSize: const Size(120, 48),
-                                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                            ),
-                                            icon: const Icon(Icons.done_all, size: 18),
-                                            label: const Text('Mark Served'),
-                                            onPressed: () {
-                                              controller.advanceOrderStatus(order.id);
-                                              ScaffoldMessenger.of(context).showSnackBar(
-                                                SnackBar(
-                                                  content: Text('Order #${order.id} is now Served!'),
-                                                  backgroundColor: AppColors.leafGreen,
-                                                  duration: const Duration(seconds: 1),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                      ],
+                                      ),
                                     ),
                                   ],
                                 ),
                               ),
+                              const SizedBox(width: 6),
+
+                              // Payment Status Badge with dot bullet
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: payBadgeBg,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 5,
+                                      height: 5,
+                                      decoration: BoxDecoration(
+                                        color: payBadgeColor,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      payBadgeText,
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: payBadgeColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 14),
+
+                          // Item list: dish name on left, plain text 'x1' on right (NO background box)
+                          ...order.items.map(
+                            (item) => Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      item.dish.name,
+                                      style: GoogleFonts.plusJakartaSans(
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    'x${item.quantity}',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(0xFFC03200),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 2),
+
+                          // Thin divider
+                          Divider(
+                            color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFEFE8DF),
+                            thickness: 1,
+                            height: 16,
+                          ),
+
+                          const SizedBox(height: 4),
+
+                          // Total row: "Total · 2 items" on left, "₱ 110" on right
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                'Total · ${order.totalItemCount} ${order.totalItemCount == 1 ? 'item' : 'items'}',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF6F6862),
+                                ),
+                              ),
+                              Text(
+                                '₱ ${order.total.toStringAsFixed(0)}',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 17.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          // Action button: solid green "Mark Ready" or orange "Mark Served"
+                          if (order.status == OrderStatus.preparing || order.status == OrderStatus.ready) ...[
+                            const SizedBox(height: 12),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: SizedBox(
+                                height: 38,
+                                child: ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: order.status == OrderStatus.preparing
+                                        ? const Color(0xFF1B7F39)
+                                        : const Color(0xFFC03200),
+                                    foregroundColor: Colors.white,
+                                    elevation: 0,
+                                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  icon: Icon(
+                                    order.status == OrderStatus.preparing
+                                        ? Icons.check_rounded
+                                        : Icons.done_all_rounded,
+                                    size: 17,
+                                  ),
+                                  label: Text(
+                                    order.status == OrderStatus.preparing ? 'Mark Ready' : 'Mark Served',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    final nextStatus =
+                                        order.status == OrderStatus.preparing ? 'Ready' : 'Served';
+                                    controller.advanceOrderStatus(order.id);
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text('Order #${order.id} is now $nextStatus!'),
+                                        backgroundColor: order.status == OrderStatus.preparing
+                                            ? const Color(0xFF1B7F39)
+                                            : const Color(0xFFC03200),
+                                        duration: const Duration(seconds: 1),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
                             ),
                           ],
-                        ),
+                        ],
                       ),
                     );
                   },
@@ -330,46 +429,55 @@ class OrdersTabView extends StatelessWidget {
   }) {
     return Expanded(
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () => controller.setSelectedOrderTab(status),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : Colors.transparent,
-            borderRadius: BorderRadius.circular(20),
+            color: isSelected ? const Color(0xFFC03200) : Colors.transparent,
+            borderRadius: BorderRadius.circular(22),
           ),
           alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                title,
-                style: GoogleFonts.inter(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  color: isSelected ? Colors.white : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
-                ),
-              ),
-              const SizedBox(width: 6),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? Colors.white.withValues(alpha: 0.3)
-                      : (isKitchen ? const Color(0xFF2E2E32) : AppColors.line),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  '$count',
-                  style: GoogleFonts.fredoka(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 12,
+                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                     color: isSelected
                         ? Colors.white
-                        : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
+                        : (isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF4A403A)),
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 5),
+                Container(
+                  width: 19,
+                  height: 19,
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? Colors.white
+                        : (isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFF0E8DF)),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$count',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w800,
+                      color: isSelected
+                          ? const Color(0xFFC03200)
+                          : (isKitchen ? Colors.white70 : const Color(0xFF75685E)),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

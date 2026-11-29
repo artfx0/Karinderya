@@ -90,7 +90,7 @@ class SalesDetailReportView extends StatelessWidget {
         elevation: 0,
         title: Text(
           title,
-          style: GoogleFonts.fredoka(fontSize: 19, fontWeight: FontWeight.bold),
+          style: GoogleFonts.plusJakartaSans(fontSize: 19, fontWeight: FontWeight.bold),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
@@ -115,7 +115,7 @@ class SalesDetailReportView extends StatelessWidget {
               children: [
                 Text(
                   focusMethod == null ? 'KABUUANG BENTA' : 'KABUUANG ${_methodLabel(focusMethod!).toUpperCase()}',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.0,
@@ -125,7 +125,7 @@ class SalesDetailReportView extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   '₱${totalRevenue.toStringAsFixed(2)}',
-                  style: GoogleFonts.fredoka(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 34,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -162,7 +162,7 @@ class SalesDetailReportView extends StatelessWidget {
               children: [
                 Text(
                   'Breakdown ayon sa Paraan ng Bayad',
-                  style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
                 _breakdownRow('Cash Payments', cashTotal, AppColors.leafGreen),
@@ -179,7 +179,7 @@ class SalesDetailReportView extends StatelessWidget {
 
           Text(
             'Mga Transaksyon (${filteredOrders.length})',
-            style: GoogleFonts.fredoka(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -198,7 +198,7 @@ class SalesDetailReportView extends StatelessWidget {
               child: Center(
                 child: Text(
                   'Walang naitalang transaksyon para sa filter na ito.',
-                  style: GoogleFonts.inter(color: AppColors.mutedBrown),
+                  style: GoogleFonts.plusJakartaSans(color: AppColors.mutedBrown),
                 ),
               ),
             )
@@ -218,7 +218,7 @@ class SalesDetailReportView extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.inter(
+        style: GoogleFonts.plusJakartaSans(
           fontSize: 12,
           fontWeight: FontWeight.w600,
           color: Colors.white,
@@ -244,7 +244,7 @@ class SalesDetailReportView extends StatelessWidget {
                 child: Text(
                   label,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(fontSize: 13, color: AppColors.darkBrown),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.darkBrown),
                 ),
               ),
             ],
@@ -252,7 +252,7 @@ class SalesDetailReportView extends StatelessWidget {
         ),
         Text(
           '₱${amount.toStringAsFixed(0)}',
-          style: GoogleFonts.fredoka(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 15,
             fontWeight: FontWeight.bold,
             color: accent,
@@ -288,7 +288,7 @@ class SalesDetailReportView extends StatelessWidget {
                   children: [
                     Text(
                       'Order #${order.id}',
-                      style: GoogleFonts.fredoka(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -303,7 +303,7 @@ class SalesDetailReportView extends StatelessWidget {
                       ),
                       child: Text(
                         _methodLabel(order.paymentMethod),
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           color: badgeColor,
@@ -315,7 +315,7 @@ class SalesDetailReportView extends StatelessWidget {
               ),
               Text(
                 '₱${order.total.toStringAsFixed(0)}',
-                style: GoogleFonts.fredoka(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                   color: AppColors.primary,
@@ -328,7 +328,7 @@ class SalesDetailReportView extends StatelessWidget {
             itemsSummary,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.inter(fontSize: 12, color: AppColors.darkBrown),
+            style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.darkBrown),
           ),
           const SizedBox(height: 4),
           Row(
@@ -338,12 +338,12 @@ class SalesDetailReportView extends StatelessWidget {
                 child: Text(
                   '${order.kind == OrderKind.dineIn ? "Table ${order.tableNum}" : "Takeout"} • ${order.staffName ?? "Staff"}',
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(fontSize: 11, color: AppColors.mutedBrown),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 11, color: AppColors.mutedBrown),
                 ),
               ),
               Text(
                 _formatOrderTime(order.createdAt),
-                style: GoogleFonts.inter(fontSize: 11, color: AppColors.mutedBrown),
+                style: GoogleFonts.plusJakartaSans(fontSize: 11, color: AppColors.mutedBrown),
               ),
             ],
           ),

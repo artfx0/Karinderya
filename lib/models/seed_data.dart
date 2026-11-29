@@ -22,6 +22,7 @@ class SeedData {
           stock: 12,
           cap: 15,
           image: 'assets/adobo.svg',
+          photoUrl: 'assets/adobo.svg',
           isAvailable: true,
         ),
         const Dish(
@@ -32,6 +33,7 @@ class SeedData {
           stock: 8,
           cap: 12,
           image: 'assets/sinigang.svg',
+          photoUrl: 'assets/sinigang.svg',
           isAvailable: true,
         ),
         const Dish(
@@ -42,6 +44,7 @@ class SeedData {
           stock: 5,
           cap: 20,
           image: 'assets/lumpia.svg',
+          photoUrl: 'assets/lumpia.svg',
           isAvailable: true,
         ),
         const Dish(
@@ -52,6 +55,7 @@ class SeedData {
           stock: 20,
           cap: 25,
           image: 'assets/rice.svg',
+          photoUrl: 'assets/rice.svg',
           isAvailable: true,
         ),
         const Dish(
@@ -62,6 +66,7 @@ class SeedData {
           stock: 0,
           cap: 10,
           image: 'assets/adobo.svg',
+          photoUrl: null, // No photo yet - exactly matches reference
           isAvailable: false, // Initial sold-out item to demonstrate ribbons
         ),
         const Dish(
@@ -72,6 +77,7 @@ class SeedData {
           stock: 15,
           cap: 20,
           image: 'assets/rice.svg',
+          photoUrl: 'assets/rice.svg',
           isAvailable: true,
         ),
       ];

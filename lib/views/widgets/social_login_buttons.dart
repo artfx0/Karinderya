@@ -40,7 +40,7 @@ class SocialLoginRow extends StatelessWidget {
           tooltip: 'Continue with Google',
           child: Text(
             'G',
-            style: GoogleFonts.inter(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: Colors.white,

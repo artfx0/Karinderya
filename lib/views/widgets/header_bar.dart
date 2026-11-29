@@ -37,6 +37,13 @@ class _HeaderBarState extends State<HeaderBar> {
 
   DateTime get _philippineTime => DateTime.now().toUtc().add(const Duration(hours: 8));
 
+  String _getGreeting(DateTime dt) {
+    final hour = dt.hour;
+    if (hour < 12) return 'Good morning';
+    if (hour < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+
   String _formatPhilippineClock(DateTime dt) {
     int hour = dt.hour;
     final String period = hour >= 12 ? 'PM' : 'AM';
@@ -105,7 +112,7 @@ class _HeaderBarState extends State<HeaderBar> {
                       const SizedBox(width: 8),
                       Text(
                         'Mga Alerto ($totalAlerts)',
-                        style: GoogleFonts.fredoka(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -134,7 +141,7 @@ class _HeaderBarState extends State<HeaderBar> {
                         const SizedBox(height: 12),
                         Text(
                           'Sapat pa lahat!',
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: AppColors.darkBrown,
@@ -143,7 +150,7 @@ class _HeaderBarState extends State<HeaderBar> {
                         const SizedBox(height: 4),
                         Text(
                           'Walang ulam na paubos at walang nakatenggang order.',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             color: AppColors.mutedBrown,
                           ),
@@ -160,7 +167,7 @@ class _HeaderBarState extends State<HeaderBar> {
                       if (readyOrders.isNotEmpty) ...[
                         Text(
                           'HANDA NANG ISERBE',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.8,
@@ -184,7 +191,7 @@ class _HeaderBarState extends State<HeaderBar> {
                                 Expanded(
                                   child: Text(
                                     'Order #${order.id} (${order.kind == OrderKind.takeout ? "Takeout" : "Table ${order.tableNum}"}) is READY!',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.darkBrown,
@@ -200,7 +207,7 @@ class _HeaderBarState extends State<HeaderBar> {
                       if (lowStock.isNotEmpty) ...[
                         Text(
                           'PAUBOS NA ULAM',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 0.8,
@@ -224,7 +231,7 @@ class _HeaderBarState extends State<HeaderBar> {
                                 Expanded(
                                   child: Text(
                                     '${dish.name} — ${dish.stock} na lang ang natitira!',
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.darkBrown,
@@ -281,17 +288,17 @@ class _HeaderBarState extends State<HeaderBar> {
                 children: [
                   // Circular Avatar with AN initials
                   Container(
-                    width: 44,
-                    height: 44,
+                    width: 42,
+                    height: 42,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFD93600),
+                      color: Color(0xFFC03200),
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
                     child: Text(
                       'AN',
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 15,
                         fontWeight: FontWeight.w800,
                         color: Colors.white,
                       ),
@@ -299,34 +306,34 @@ class _HeaderBarState extends State<HeaderBar> {
                   ),
                   const SizedBox(width: 12),
 
-                  // Store Title & Staff Subtitle
+                  // Greeting & Store Title
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Aling Nena's",
+                          '${_getGreeting(phtNow)}, ${staffName.split(' ').first}',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                            color: isKitchen
-                                ? AppColors.kitchenText
-                                : const Color(0xFF1E1A17),
-                            letterSpacing: -0.2,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '$staffName • Staff',
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
-                            fontSize: 13,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12,
                             fontWeight: FontWeight.w500,
                             color: isKitchen
                                 ? const Color(0xFFA8A29E)
-                                : const Color(0xFF6F6862),
+                                : const Color(0xFF75685E),
+                          ),
+                        ),
+                        const SizedBox(height: 1),
+                        Text(
+                          "Aling Nena's",
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 16.5,
+                            fontWeight: FontWeight.w800,
+                            color: isKitchen
+                                ? AppColors.kitchenText
+                                : const Color(0xFF1E1A17),
+                            letterSpacing: -0.3,
                           ),
                         ),
                       ],
@@ -341,22 +348,32 @@ class _HeaderBarState extends State<HeaderBar> {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Live Clock Pill Badge (e.g. 7:10 PM)
+                // Live Clock Pill Badge (e.g. 11:21 PM)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6.5),
                   decoration: BoxDecoration(
-                    color: isKitchen ? const Color(0xFF262628) : const Color(0xFFEFF2F6),
+                    color: isKitchen ? const Color(0xFF262628) : Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: isKitchen
-                        ? Border.all(color: const Color(0xFF38383C), width: 1.0)
-                        : null,
+                    border: Border.all(
+                      color: isKitchen ? const Color(0xFF38383C) : const Color(0xFFE8DFD5),
+                      width: 1.0,
+                    ),
+                    boxShadow: isKitchen
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.03),
+                              blurRadius: 4,
+                              offset: const Offset(0, 1),
+                            ),
+                          ],
                   ),
                   child: Text(
                     formattedTime,
-                    style: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: isKitchen ? const Color(0xFFF5F5F5) : const Color(0xFF1E293B),
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: isKitchen ? const Color(0xFFF5F5F5) : const Color(0xFF1E1A17),
                     ),
                   ),
                 ),
@@ -367,24 +384,34 @@ class _HeaderBarState extends State<HeaderBar> {
                   clipBehavior: Clip.none,
                   children: [
                     Container(
-                      width: 40,
-                      height: 40,
+                      width: 38,
+                      height: 38,
                       decoration: BoxDecoration(
-                        color: isKitchen ? const Color(0xFF262628) : const Color(0xFFEFF2F6),
+                        color: isKitchen ? const Color(0xFF262628) : Colors.white,
                         shape: BoxShape.circle,
-                        border: isKitchen
-                            ? Border.all(color: const Color(0xFF38383C), width: 1.0)
-                            : null,
+                        border: Border.all(
+                          color: isKitchen ? const Color(0xFF38383C) : const Color(0xFFE8DFD5),
+                          width: 1.0,
+                        ),
+                        boxShadow: isKitchen
+                            ? null
+                            : [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.03),
+                                  blurRadius: 4,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ],
                       ),
                       child: IconButton(
                         padding: EdgeInsets.zero,
                         onPressed: () => _showNotificationsSheet(context),
                         icon: Icon(
                           Icons.notifications_none_rounded,
-                          color: isKitchen ? const Color(0xFFF5F5F5) : const Color(0xFF1E293B),
-                          size: 21,
+                          color: isKitchen ? const Color(0xFFF5F5F5) : const Color(0xFF1E1A17),
+                          size: 20,
                         ),
-                        tooltip: 'Mga Alerto',
+                        tooltip: 'Alerts',
                       ),
                     ),
                     Positioned(
@@ -426,6 +453,7 @@ class _HeaderBarState extends State<HeaderBar> {
                       children: [
                         const Text('Karinderya'),
                         Text(' • $formattedDate PST'),
+                        Text(staffName),
                       ],
                     ),
                   ),

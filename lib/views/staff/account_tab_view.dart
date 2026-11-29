@@ -17,7 +17,7 @@ class AccountTabView extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Mag-log out?',
-          style: GoogleFonts.fredoka(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -25,7 +25,7 @@ class AccountTabView extends StatelessWidget {
         ),
         content: Text(
           'Mabubura ang anumang hindi pa nakumpletong order sa cart at babalik sa login screen.',
-          style: GoogleFonts.inter(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
           ),
@@ -35,7 +35,7 @@ class AccountTabView extends StatelessWidget {
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w600,
                 color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
               ),
@@ -53,7 +53,7 @@ class AccountTabView extends StatelessWidget {
             },
             child: Text(
               'Oo, mag-log out',
-              style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -93,7 +93,7 @@ class AccountTabView extends StatelessWidget {
                     backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                     child: Text(
                       isOwner ? 'AN' : 'AR',
-                      style: GoogleFonts.fredoka(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -103,7 +103,7 @@ class AccountTabView extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     name,
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -118,7 +118,7 @@ class AccountTabView extends StatelessWidget {
                     ),
                     child: Text(
                       roleTag,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -146,7 +146,7 @@ class AccountTabView extends StatelessWidget {
                   SwitchListTile(
                     title: Text(
                       'Kitchen Mode (Mataas na Contrast)',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -154,7 +154,7 @@ class AccountTabView extends StatelessWidget {
                     ),
                     subtitle: Text(
                       'Puting background, mas makakapal na borders para sa maliwanag na sikat ng araw at masebong mga daliri.',
-                      style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                     ),
                     value: isKitchen,
                     activeThumbColor: AppColors.primary,
@@ -168,14 +168,14 @@ class AccountTabView extends StatelessWidget {
                       leading: const Icon(Icons.dashboard_outlined, color: AppColors.primary),
                       title: Text(
                         'Lumipat sa Owner Dashboard',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,
                         ),
                       ),
                       subtitle: Text(
                         'Tingnan ang Sales, Menu Setup, at Utang Settlement.',
-                        style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
+                        style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown),
                       ),
                       trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
                       onTap: () => controller.setScreen(ScreenState.owner),
@@ -199,7 +199,7 @@ class AccountTabView extends StatelessWidget {
                 icon: const Icon(Icons.logout),
                 label: Text(
                   'Mag-log out',
-                  style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 onPressed: () => _showLogoutConfirmDialog(context),
               ),

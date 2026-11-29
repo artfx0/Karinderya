@@ -5,6 +5,7 @@ import '../../controllers/karinderya_controller.dart';
 import '../../models/app_state.dart';
 import '../../models/dish.dart';
 import '../../theme/app_theme.dart';
+import 'dish_camera_view.dart';
 
 class MenuSetupView extends StatefulWidget {
   final KarinderyaController controller;
@@ -72,6 +73,18 @@ class _MenuSetupViewState extends State<MenuSetupView> {
     }
   }
 
+  void _openCamera(BuildContext context, Dish dish) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DishCameraView(
+          dish: dish,
+          controller: widget.controller,
+        ),
+      ),
+    );
+  }
+
   void _showFilterSortSheet(BuildContext context) {
     final controller = widget.controller;
     final isKitchen = controller.kitchenMode;
@@ -85,11 +98,11 @@ class _MenuSetupViewState extends State<MenuSetupView> {
           return Container(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
             decoration: BoxDecoration(
-              color: isKitchen ? const Color(0xFF1E1E20) : AppColors.paperCard,
+              color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border.all(
-                color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                width: isKitchen ? 1.5 : 1.0,
+                color: isKitchen ? AppColors.kitchenBorder : const Color(0xFFEDE4DA),
+                width: 1.0,
               ),
             ),
             child: SafeArea(
@@ -103,7 +116,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                       width: 44,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: AppColors.line,
+                        color: const Color(0xFFEDE4DA),
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
@@ -116,10 +129,10 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         child: Text(
                           'Ayusin at Salain (Sort & Filter)',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.fredoka(
-                            fontSize: 19,
-                            fontWeight: FontWeight.bold,
-                            color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
                           ),
                         ),
                       ),
@@ -131,9 +144,9 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                           },
                           child: Text(
                             'I-reset',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
+                              color: const Color(0xFFC23500),
                             ),
                           ),
                         ),
@@ -143,10 +156,10 @@ class _MenuSetupViewState extends State<MenuSetupView> {
 
                   Text(
                     'Ayos ng Listahan (Sort By)',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.mutedBrown,
+                      color: const Color(0xFF75685E),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -158,14 +171,12 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                       return ChoiceChip(
                         label: Text(_sortLabel(option)),
                         selected: isSelected,
-                        selectedColor: AppColors.primary,
-                        backgroundColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
-                        labelStyle: GoogleFonts.inter(
+                        selectedColor: const Color(0xFFC23500),
+                        backgroundColor: isKitchen ? const Color(0xFF262628) : const Color(0xFFFAF5EE),
+                        labelStyle: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                          color: isSelected
-                              ? Colors.white
-                              : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
+                          color: isSelected ? Colors.white : const Color(0xFF1E1A17),
                         ),
                         onSelected: (_) {
                           controller.setOwnerMenuSort(option);
@@ -178,10 +189,10 @@ class _MenuSetupViewState extends State<MenuSetupView> {
 
                   Text(
                     'Katayuan (Availability)',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
+                      color: const Color(0xFF75685E),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -193,14 +204,12 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                       return ChoiceChip(
                         label: Text(_availabilityLabel(filter)),
                         selected: isSelected,
-                        selectedColor: AppColors.brandOrange,
-                        backgroundColor: isKitchen ? const Color(0xFF262628) : AppColors.warmCream,
-                        labelStyle: GoogleFonts.inter(
+                        selectedColor: const Color(0xFFC23500),
+                        backgroundColor: isKitchen ? const Color(0xFF262628) : const Color(0xFFFAF5EE),
+                        labelStyle: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                          color: isSelected
-                              ? Colors.white
-                              : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
+                          color: isSelected ? Colors.white : const Color(0xFF1E1A17),
                         ),
                         onSelected: (_) {
                           controller.setOwnerMenuAvailability(filter);
@@ -216,7 +225,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                     height: 48,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.darkBrown,
+                        backgroundColor: const Color(0xFF1E1A17),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
@@ -255,10 +264,10 @@ class _MenuSetupViewState extends State<MenuSetupView> {
               MediaQuery.of(ctx).viewInsets.bottom + 24,
             ),
             decoration: BoxDecoration(
-              color: controller.kitchenMode ? const Color(0xFF1E1E20) : AppColors.paperCard,
+              color: controller.kitchenMode ? const Color(0xFF1E1E20) : Colors.white,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               border: Border.all(
-                color: controller.kitchenMode ? const Color(0xFF2E2E32) : AppColors.line,
+                color: controller.kitchenMode ? const Color(0xFF2E2E32) : const Color(0xFFEDE4DA),
                 width: 1.0,
               ),
             ),
@@ -271,7 +280,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                     width: 44,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.line,
+                      color: const Color(0xFFEDE4DA),
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
@@ -279,7 +288,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                 const SizedBox(height: 16),
                 Text(
                   'Magdagdag ng Bagong Ulam / Produkto',
-                  style: GoogleFonts.fredoka(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 14),
 
@@ -288,7 +297,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                   decoration: InputDecoration(
                     labelText: 'Pangalan ng Ulam (Dish Name)',
                     filled: true,
-                    fillColor: AppColors.warmCream,
+                    fillColor: const Color(0xFFFAF5EE),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                 ),
@@ -303,7 +312,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         decoration: InputDecoration(
                           labelText: 'Presyo (₱)',
                           filled: true,
-                          fillColor: AppColors.warmCream,
+                          fillColor: const Color(0xFFFAF5EE),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                         ),
                       ),
@@ -316,7 +325,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         decoration: InputDecoration(
                           labelText: 'Cooked Today (Cap)',
                           filled: true,
-                          fillColor: AppColors.warmCream,
+                          fillColor: const Color(0xFFFAF5EE),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                         ),
                       ),
@@ -330,7 +339,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                   decoration: InputDecoration(
                     labelText: 'Kategorya (Category)',
                     filled: true,
-                    fillColor: AppColors.warmCream,
+                    fillColor: const Color(0xFFFAF5EE),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                   ),
                   items: _categories.map((entry) {
@@ -347,18 +356,18 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                 ),
                 if (error != null) ...[
                   const SizedBox(height: 8),
-                  Text(error!, style: GoogleFonts.inter(color: AppColors.chiliRed, fontSize: 12)),
+                  Text(error!, style: GoogleFonts.plusJakartaSans(color: AppColors.chiliRed, fontSize: 12)),
                 ],
                 const SizedBox(height: 16),
 
                 SizedBox(
                   width: double.infinity,
-                  height: 52,
+                  height: 50,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: const Color(0xFFC23500),
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                     ),
                     onPressed: () {
                       final name = nameController.text.trim();
@@ -381,6 +390,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                           stock: cap,
                           cap: cap,
                           image: 'assets/adobo.svg',
+                          photoUrl: 'assets/adobo.svg',
                           isAvailable: true,
                         ),
                       );
@@ -390,7 +400,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('$name idinagdag sa ${_categoryLabel(selectedCategory)}!'),
-                          backgroundColor: AppColors.leafGreen,
+                          backgroundColor: const Color(0xFF1B7F39),
                         ),
                       );
                     },
@@ -401,6 +411,343 @@ class _MenuSetupViewState extends State<MenuSetupView> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildStepperButton({
+    required IconData icon,
+    required VoidCallback onPressed,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white,
+            border: Border.all(
+              color: const Color(0xFFEDE4DA),
+              width: 1.0,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.03),
+                blurRadius: 4,
+                offset: const Offset(0, 1),
+              ),
+            ],
+          ),
+          alignment: Alignment.center,
+          child: Icon(
+            icon,
+            size: 16,
+            color: const Color(0xFFC23500),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Color _getDishRimColor(String name) {
+    if (name.contains('Adobo')) return const Color(0xFF388E3C);
+    if (name.contains('Lumpia')) return const Color(0xFFE64A19);
+    if (name.contains('Rice')) return const Color(0xFF00796B);
+    if (name.contains('Sinigang')) return const Color(0xFFF57C00);
+    return const Color(0xFFD87D4A);
+  }
+
+  Widget _buildDishCard(Dish dish, bool isKitchen) {
+    final controller = widget.controller;
+    final rimColor = _getDishRimColor(dish.name);
+    final hasPhoto = dish.hasPhoto;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isKitchen ? AppColors.kitchenSurface : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: isKitchen ? AppColors.kitchenBorder : const Color(0xFFEDE4DA),
+          width: 1.0,
+        ),
+        boxShadow: isKitchen
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Top Row: Avatar with Camera Badge, Name, Price, Category, and Switch
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Photo Avatar (Owner can tap to take/change photo)
+              GestureDetector(
+                onTap: () => _openCamera(context, dish),
+                child: SizedBox(
+                  width: 58,
+                  height: 58,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      if (hasPhoto)
+                        Container(
+                          width: 54,
+                          height: 54,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFFFAF5EE),
+                            border: Border.all(
+                              color: rimColor.withValues(alpha: 0.8),
+                              width: 3.0,
+                            ),
+                          ),
+                          padding: const EdgeInsets.all(7),
+                          child: (dish.photoUrl ?? dish.image).endsWith('.svg')
+                              ? SvgPicture.asset(
+                                  dish.photoUrl ?? dish.image,
+                                  fit: BoxFit.contain,
+                                )
+                              : Image.asset(
+                                  dish.photoUrl ?? dish.image,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (context, error, stackTrace) => SvgPicture.asset(
+                                    'assets/adobo.svg',
+                                    fit: BoxFit.contain,
+                                  ),
+                                ),
+                        )
+                      else
+                        // No photo state: circular dashed/ring frame with camera icon
+                        Container(
+                          width: 54,
+                          height: 54,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFFFFF7F2),
+                            border: Border.all(
+                              color: const Color(0xFFE2B5A0),
+                              width: 1.5,
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: const Icon(
+                            Icons.camera_alt_outlined,
+                            color: Color(0xFFC23500),
+                            size: 22,
+                          ),
+                        ),
+
+                      // Camera Badge on Photo (Owner Only)
+                      if (hasPhoto)
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Container(
+                            width: 22,
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFC23500),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 2.0,
+                              ),
+                            ),
+                            alignment: Alignment.center,
+                            child: const Icon(
+                              Icons.camera_alt_rounded,
+                              color: Colors.white,
+                              size: 11,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+
+              // Dish Name & Info
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      dish.name,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w800,
+                        color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '₱ ${dish.price.toStringAsFixed(0)} · ${_categoryLabel(dish.category)}',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFF6F6862),
+                      ),
+                    ),
+                    if (!hasPhoto) ...[
+                      const SizedBox(height: 2),
+                      GestureDetector(
+                        onTap: () => _openCamera(context, dish),
+                        child: Text(
+                          'Kunan ng litrato',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFFC23500),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+
+              // Availability Switch
+              Switch(
+                value: dish.isAvailable,
+                activeTrackColor: const Color(0xFFC23500),
+                activeThumbColor: Colors.white,
+                inactiveThumbColor: Colors.white,
+                inactiveTrackColor: const Color(0xFFDED6CE),
+                onChanged: (_) => controller.toggleDishAvailability(dish.id),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+
+          // Dashed Divider
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const dashWidth = 4.0;
+              const dashSpace = 4.0;
+              final dashCount = (constraints.constrainWidth() / (dashWidth + dashSpace)).floor();
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(dashCount, (_) {
+                  return SizedBox(
+                    width: dashWidth,
+                    height: 1.0,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: isKitchen ? const Color(0xFF38383C) : const Color(0xFFEDE4DA),
+                      ),
+                    ),
+                  );
+                }),
+              );
+            },
+          ),
+          const SizedBox(height: 14),
+
+          // Bottom Steppers: Stock and Cap
+          Row(
+            children: [
+              // Stock Stepper
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Stock',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF6F6862),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      _buildStepperButton(
+                        icon: Icons.remove,
+                        onPressed: () => controller.updateDishStock(dish.id, dish.stock - 1),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Text(
+                          '${dish.stock}',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: dish.stock == 0
+                                ? const Color(0xFFC23500)
+                                : (isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17)),
+                          ),
+                        ),
+                      ),
+                      _buildStepperButton(
+                        icon: Icons.add,
+                        onPressed: () => controller.updateDishStock(dish.id, dish.stock + 1),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+
+              // Cap Stepper
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        'Cap',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF6F6862),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      _buildStepperButton(
+                        icon: Icons.remove,
+                        onPressed: () => controller.updateDishCap(dish.id, dish.cap - 1),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Text(
+                          '${dish.cap}',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                          ),
+                        ),
+                      ),
+                      _buildStepperButton(
+                        icon: Icons.add,
+                        onPressed: () => controller.updateDishCap(dish.id, dish.cap + 1),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -418,162 +765,252 @@ class _MenuSetupViewState extends State<MenuSetupView> {
       backgroundColor: Colors.transparent,
       body: Column(
         children: [
-          // Top Action Bar
+          // Title Row: Menu Setup, Items Count, and + Magdagdag Button
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  child: Text(
-                    'Menu Setup (${allDishes.length} items)',
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.fredoka(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Menu Setup',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                          letterSpacing: -0.4,
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        '${allDishes.length} items',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFF75685E),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                const SizedBox(width: 12),
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () => _showAddDishDialog(context),
+                    borderRadius: BorderRadius.circular(22),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFC23500),
+                        borderRadius: BorderRadius.circular(22),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFFC23500).withValues(alpha: 0.32),
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.add, color: Colors.white, size: 18),
+                          const SizedBox(width: 4),
+                          Text(
+                            'Magdagdag',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                  icon: const Icon(Icons.add, size: 18),
-                  label: const Text('Magdagdag'),
-                  onPressed: () => _showAddDishDialog(context),
                 ),
               ],
             ),
           ),
 
-          // Persistent Search Bar + Filter Icon above Menu Categories
+          // Search Bar + Filter Button
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
             child: Row(
               children: [
+                // Rounded Search Capsule
                 Expanded(
-                  child: TextField(
-                    controller: _searchController,
-                    onChanged: controller.setOwnerMenuSearchQuery,
-                    decoration: InputDecoration(
-                      hintText: 'Maghanap ng ulam, kanin, sabaw, o inumin...',
-                      prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.mutedBrown),
-                      suffixIcon: controller.ownerMenuSearchQuery.isNotEmpty
-                          ? IconButton(
-                              icon: const Icon(Icons.clear, size: 18),
-                              onPressed: () {
-                                _searchController.clear();
-                                controller.setOwnerMenuSearchQuery('');
-                              },
-                            )
-                          : null,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      filled: true,
-                      fillColor: isKitchen ? AppColors.kitchenSurface : AppColors.paperCard,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(
-                          color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                        ),
+                  child: Container(
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: isKitchen ? AppColors.kitchenSurface : Colors.white,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(
+                        color: isKitchen ? AppColors.kitchenBorder : const Color(0xFFEDE4DA),
+                        width: 1.0,
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(
-                          color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                          width: isKitchen ? 2 : 1,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.04),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
                         ),
+                      ],
+                    ),
+                    child: TextField(
+                      controller: _searchController,
+                      onChanged: controller.setOwnerMenuSearchQuery,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 13.5,
+                        color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
+                      ),
+                      decoration: InputDecoration(
+                        hintText: 'Maghanap ng ulam, kanin, inumin',
+                        hintStyle: GoogleFonts.plusJakartaSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w400,
+                          color: const Color(0xFF8C827A),
+                        ),
+                        prefixIcon: const Icon(Icons.search, size: 20, color: Color(0xFF75685E)),
+                        suffixIcon: controller.ownerMenuSearchQuery.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.clear, size: 18, color: Color(0xFF75685E)),
+                                onPressed: () {
+                                  _searchController.clear();
+                                  controller.setOwnerMenuSearchQuery('');
+                                },
+                              )
+                            : null,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        border: InputBorder.none,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Material(
-                      color: hasActiveFilter
-                          ? AppColors.primary.withValues(alpha: 0.14)
-                          : (isKitchen ? AppColors.kitchenSurface : AppColors.paperCard),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        side: BorderSide(
+                const SizedBox(width: 10),
+
+                // Filter Button with tune icon
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () => _showFilterSortSheet(context),
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(
+                        color: hasActiveFilter
+                            ? const Color(0xFFC23500).withValues(alpha: 0.12)
+                            : (isKitchen ? AppColors.kitchenSurface : Colors.white),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
                           color: hasActiveFilter
-                              ? AppColors.primary
-                              : (isKitchen ? AppColors.kitchenBorder : AppColors.line),
-                          width: isKitchen ? 2 : 1,
+                              ? const Color(0xFFC23500)
+                              : (isKitchen ? AppColors.kitchenBorder : const Color(0xFFEDE4DA)),
+                          width: 1.0,
                         ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.04),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
-                      child: IconButton(
-                        icon: Icon(
-                          Icons.tune,
-                          color: hasActiveFilter ? AppColors.primary : AppColors.darkBrown,
-                        ),
-                        tooltip: 'Sort & Filter Menu',
-                        onPressed: () => _showFilterSortSheet(context),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.tune,
+                        color: hasActiveFilter ? const Color(0xFFC23500) : const Color(0xFF1E1A17),
+                        size: 20,
                       ),
                     ),
-                    if (hasActiveFilter)
-                      Positioned(
-                        right: 6,
-                        top: 6,
-                        child: Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.primary,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
               ],
             ),
           ),
 
-          // Strictly Categorized Tab / Segmented Layout: Ulams, Rice & Sides, Soup, Drinks
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: _categories.map((entry) {
-                  final isSelected = activeCategory == entry.category;
-                  final count = controller.getOwnerDishCountForCategory(entry.category);
+          // Category Chips: All in one single row at the same height, scrollable sideways
+          SizedBox(
+            height: 38,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  for (int index = 0; index < _categories.length; index++) ...[
+                    if (index > 0) const SizedBox(width: 8),
+                    Builder(
+                      builder: (context) {
+                        final entry = _categories[index];
+                        final isSelected = activeCategory == entry.category;
+                        final count = controller.getOwnerDishCountForCategory(entry.category);
 
-                  return ChoiceChip(
-                    label: Text('${entry.label} ($count)'),
-                    selected: isSelected,
-                    selectedColor: AppColors.primary,
-                    backgroundColor: isKitchen ? AppColors.kitchenSurface : AppColors.paperCard,
-                    side: BorderSide(
-                      color: isSelected
-                          ? AppColors.primary
-                          : (isKitchen ? AppColors.kitchenBorder : AppColors.line),
-                      width: isKitchen ? 2 : 1,
+                        return Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () => controller.setOwnerMenuCategory(entry.category),
+                            borderRadius: BorderRadius.circular(20),
+                            child: Container(
+                              height: 38,
+                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? const Color(0xFFC23500)
+                                    : (isKitchen ? const Color(0xFF262628) : Colors.white),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: isSelected
+                                      ? const Color(0xFFC23500)
+                                      : (isKitchen ? AppColors.kitchenBorder : const Color(0xFFEDE4DA)),
+                                  width: 1.0,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.03),
+                                    blurRadius: 4,
+                                    offset: const Offset(0, 1),
+                                  ),
+                                ],
+                              ),
+                              alignment: Alignment.center,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (isSelected) ...[
+                                    const Icon(Icons.check, size: 15, color: Colors.white),
+                                    const SizedBox(width: 5),
+                                  ],
+                                  Text(
+                                    '${entry.label} ($count)',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontSize: 13,
+                                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                                      color: isSelected
+                                          ? Colors.white
+                                          : (isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17)),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                    labelStyle: GoogleFonts.inter(
-                      fontSize: 13,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                      color: isSelected
-                          ? Colors.white
-                          : (isKitchen ? AppColors.kitchenText : AppColors.darkBrown),
-                    ),
-                    onSelected: (_) => controller.setOwnerMenuCategory(entry.category),
-                  );
-                }).toList(),
+                  ],
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
 
-          // Dish Configuration List for Selected Category
+          // Dish Cards List
           Expanded(
             child: visibleDishes.isEmpty
                 ? Center(
@@ -583,159 +1020,39 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           SizedBox(
-                            width: 90,
-                            height: 90,
+                            width: 80,
+                            height: 80,
                             child: SvgPicture.asset('assets/rice-cooker.svg'),
                           ),
                           const SizedBox(height: 12),
                           Text(
                             'Walang nahanap sa ${_categoryLabel(activeCategory)}',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.fredoka(
-                              fontSize: 19,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
+                              color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 4),
                           Text(
                             controller.ownerMenuSearchQuery.isNotEmpty || hasActiveFilter
                                 ? 'Subukang baguhin ang search o filter sa itaas.'
-                                : 'Pindutin ang "Magdagdag" para maglagay ng item sa kategoryang ito.',
+                                : 'Pindutin ang "Magdagdag" para maglagay ng item.',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF75685E)),
                           ),
                         ],
                       ),
                     ),
                   )
                 : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
                     itemCount: visibleDishes.length,
-                    separatorBuilder: (context, _) => const SizedBox(height: 12),
+                    separatorBuilder: (context, _) => const SizedBox(height: 14),
                     itemBuilder: (context, index) {
                       final dish = visibleDishes[index];
-
-                      return Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: isKitchen ? AppColors.kitchenSurface : AppColors.paperCard,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: isKitchen ? AppColors.kitchenBorder : AppColors.line,
-                            width: isKitchen ? 2 : 1,
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  width: 44,
-                                  height: 44,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: AppColors.warmCream,
-                                    border: Border.all(color: AppColors.line),
-                                  ),
-                                  padding: const EdgeInsets.all(4),
-                                  child: SvgPicture.asset(dish.image),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        dish.name,
-                                        style: GoogleFonts.inter(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.bold,
-                                          color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
-                                        ),
-                                      ),
-                                      Text(
-                                        '₱${dish.price.toStringAsFixed(0)} • ${_categoryLabel(dish.category)}',
-                                        style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                // Available / Sold Out Toggle
-                                Switch(
-                                  value: dish.isAvailable,
-                                  activeTrackColor: AppColors.primary,
-                                  onChanged: (_) => controller.toggleDishAvailability(dish.id),
-                                ),
-                              ],
-                            ),
-                            const Divider(color: AppColors.line, height: 20),
-
-                            // Servings Steppers Row
-                            Wrap(
-                              alignment: WrapAlignment.spaceBetween,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              spacing: 8,
-                              runSpacing: 4,
-                              children: [
-                                // Servings Left Stepper
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'Stock: ',
-                                      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
-                                    ),
-                                    IconButton(
-                                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                                      padding: EdgeInsets.zero,
-                                      icon: const Icon(Icons.remove_circle_outline, size: 20),
-                                      onPressed: () => controller.updateDishStock(dish.id, dish.stock - 1),
-                                    ),
-                                    Text(
-                                      '${dish.stock}',
-                                      style: GoogleFonts.fredoka(fontSize: 16, fontWeight: FontWeight.bold),
-                                    ),
-                                    IconButton(
-                                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                                      padding: EdgeInsets.zero,
-                                      icon: const Icon(Icons.add_circle_outline, size: 20),
-                                      onPressed: () => controller.updateDishStock(dish.id, dish.stock + 1),
-                                    ),
-                                  ],
-                                ),
-
-                                // Cooked Today (Cap) Stepper
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      'Cap: ',
-                                      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
-                                    ),
-                                    IconButton(
-                                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                                      padding: EdgeInsets.zero,
-                                      icon: const Icon(Icons.remove_circle_outline, size: 20),
-                                      onPressed: () => controller.updateDishCap(dish.id, dish.cap - 1),
-                                    ),
-                                    Text(
-                                      '${dish.cap}',
-                                      style: GoogleFonts.fredoka(fontSize: 16, fontWeight: FontWeight.bold),
-                                    ),
-                                    IconButton(
-                                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                                      padding: EdgeInsets.zero,
-                                      icon: const Icon(Icons.add_circle_outline, size: 20),
-                                      onPressed: () => controller.updateDishCap(dish.id, dish.cap + 1),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      );
+                      return _buildDishCard(dish, isKitchen);
                     },
                   ),
           ),

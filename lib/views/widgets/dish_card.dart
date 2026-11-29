@@ -29,7 +29,7 @@ class DishCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 '${dish.name} idinagdag sa order!',
-                style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -50,7 +50,7 @@ class DishCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 'Ubos na po ang ${dish.name}.',
-                style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -89,7 +89,7 @@ class DishCard extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 dish.name,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: isKitchen ? Colors.white : const Color(0xFF1E1A17),
@@ -105,7 +105,7 @@ class DishCard extends StatelessWidget {
                   ),
                   title: Text(
                     dish.isSoldOut ? 'I-marka bilang Available' : 'I-marka bilang Sold Out',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.w600,
                       color: isKitchen ? Colors.white : null,
                     ),
@@ -179,7 +179,7 @@ class DishCard extends StatelessWidget {
                     ),
                     child: Text(
                       '$cartQuantity×',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: Colors.white,
@@ -218,14 +218,32 @@ class DishCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
 
-            // Centered Dish SVG Illustration (Preserved unchanged)
+            // Centered Dish Photo / SVG Illustration (View-only for staff)
             Expanded(
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: SvgPicture.asset(
-                    dish.image,
-                    fit: BoxFit.contain,
+                  child: Builder(
+                    builder: (context) {
+                      final imagePath = dish.photoUrl ?? dish.image;
+                      if (imagePath.endsWith('.svg')) {
+                        return SvgPicture.asset(
+                          imagePath,
+                          fit: BoxFit.contain,
+                        );
+                      }
+                      return ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          imagePath,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) => SvgPicture.asset(
+                            dish.image.endsWith('.svg') ? dish.image : 'assets/adobo.svg',
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
@@ -237,7 +255,7 @@ class DishCard extends StatelessWidget {
               dish.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
@@ -254,7 +272,7 @@ class DishCard extends StatelessWidget {
                   child: isSoldOut
                       ? Text(
                           'Sold out',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: const Color(0xFFDC2626),
@@ -274,7 +292,7 @@ class DishCard extends StatelessWidget {
                                   child: Text(
                                     '${dish.stock} / ${dish.cap} left',
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.inter(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,
                                       color: isKitchen ? const Color(0xFFFBBF24) : const Color(0xFF92400E),
@@ -286,7 +304,7 @@ class DishCard extends StatelessWidget {
                           : Text(
                               '${dish.stock} / ${dish.cap} left',
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
@@ -298,7 +316,7 @@ class DishCard extends StatelessWidget {
                 // Right: Percentage
                 Text(
                   '${(ratio * 100).round()}%',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: progressColor,
@@ -327,7 +345,7 @@ class DishCard extends StatelessWidget {
               children: [
                 Text(
                   '₱${dish.price.toStringAsFixed(0)}',
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
                     color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),

@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../controllers/karinderya_controller.dart';
 import '../../models/app_state.dart';
 import '../../models/staff_member.dart';
+import '../../services/smtp_service.dart';
 import '../../theme/app_theme.dart';
 
 class StaffTabView extends StatefulWidget {
@@ -73,7 +74,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                 const SizedBox(height: 16),
                 Text(
                   'Magdagdag ng Kawani (Add Staff)',
-                  style: GoogleFonts.fredoka(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 14),
 
@@ -108,7 +109,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                 ),
                 if (error != null) ...[
                   const SizedBox(height: 8),
-                  Text(error!, style: GoogleFonts.inter(color: AppColors.chiliRed, fontSize: 12)),
+                  Text(error!, style: GoogleFonts.plusJakartaSans(color: AppColors.chiliRed, fontSize: 12)),
                 ],
                 const SizedBox(height: 18),
 
@@ -161,6 +162,7 @@ class _StaffTabViewState extends State<StaffTabView> {
     final controller = widget.controller;
     final isKitchen = controller.kitchenMode;
     final staffList = controller.filteredStaff;
+    final pendingList = controller.pendingRegistrations;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -176,7 +178,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                   child: Text(
                     'Mga Kawani (${staffList.length})',
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -236,6 +238,231 @@ class _StaffTabViewState extends State<StaffTabView> {
             ),
           ),
 
+          // Staff Registrations Section (Pending Approvals & SMTP Confirmation)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: pendingList.isNotEmpty
+                    ? (isKitchen ? const Color(0xFF261D1A) : const Color(0xFFFFF1EB))
+                    : (isKitchen ? AppColors.kitchenSurface : Colors.white),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: pendingList.isNotEmpty
+                      ? const Color(0xFFC03200).withValues(alpha: 0.35)
+                      : const Color(0xFFEDE4DA),
+                  width: 1.0,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.04),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: pendingList.isNotEmpty
+                                    ? const Color(0xFFC03200)
+                                    : const Color(0xFF1B7F39),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                '${pendingList.length}',
+                                style: GoogleFonts.plusJakartaSans(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                pendingList.isNotEmpty
+                                    ? 'Pending Staff Approvals'
+                                    : 'Staff Registrations',
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: pendingList.isNotEmpty
+                                      ? (isKitchen ? Colors.white : const Color(0xFF902600))
+                                      : (isKitchen ? Colors.white : const Color(0xFF1E1A17)),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFF0E8),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.mark_email_read_outlined, size: 14, color: Color(0xFFC03200)),
+                            const SizedBox(width: 4),
+                            Text(
+                              'SMTP Active',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: const Color(0xFFC03200),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (pendingList.isEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      'Lahat ng rehistro ng kawani ay beripikado. Ang mga bagong aplikasyon mula sa Create Account ay lalabas dito upang kumpirmahin bago sila makapag-login gamit ang SMTP notification.',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        color: const Color(0xFF75685E),
+                      ),
+                    ),
+                  ] else ...[
+                    const SizedBox(height: 12),
+                    ...pendingList.map((reg) {
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isKitchen ? const Color(0xFF333336) : const Color(0xFFF0E0D6),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 18,
+                                  backgroundColor: const Color(0xFFC03200).withValues(alpha: 0.15),
+                                  child: Text(
+                                    reg.firstName.isNotEmpty ? reg.firstName[0].toUpperCase() : 'S',
+                                    style: GoogleFonts.plusJakartaSans(
+                                      color: const Color(0xFFC03200),
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        reg.fullName,
+                                        style: GoogleFonts.plusJakartaSans(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 14.5,
+                                        ),
+                                      ),
+                                      Text(
+                                        '${reg.gender} • ${reg.email}',
+                                        style: GoogleFonts.plusJakartaSans(
+                                          fontSize: 12,
+                                          color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF75685E),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton(
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: AppColors.chiliRed,
+                                      side: const BorderSide(color: AppColors.chiliRed),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                                    ),
+                                    onPressed: () {
+                                      controller.rejectStaffRegistration(reg.id);
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text('Tinanggihan ang aplikasyon ni ${reg.fullName}.'),
+                                          backgroundColor: AppColors.chiliRed,
+                                        ),
+                                      );
+                                    },
+                                    child: const Text('Decline'),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: ElevatedButton.icon(
+                                    icon: const Icon(Icons.check_circle_rounded, size: 16),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color(0xFF1B7F39),
+                                      foregroundColor: Colors.white,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                                    ),
+                                    onPressed: () async {
+                                      await controller.approveStaffRegistration(reg.id);
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Naaprubahan si ${reg.fullName}! Naipadala ang SMTP confirmation email kay ${reg.email}.',
+                                              style: GoogleFonts.plusJakartaSans(fontSize: 12.5),
+                                            ),
+                                            backgroundColor: const Color(0xFF1B7F39),
+                                            duration: const Duration(seconds: 4),
+                                            action: SnackBarAction(
+                                              label: 'Open Gmail',
+                                              textColor: Colors.white,
+                                              onPressed: () => SmtpService.instance.openGmailInbox(),
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                    },
+                                    label: const Text('Confirm'),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
           // Staff Cards List
           Expanded(
             child: staffList.isEmpty
@@ -249,7 +476,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                           const SizedBox(height: 10),
                           Text(
                             'Walang kawaning nahanap',
-                            style: GoogleFonts.fredoka(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -259,7 +486,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                           Text(
                             'Subukang maglagay ng ibang pangalan sa search bar.',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+                            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
                           ),
                         ],
                       ),
@@ -291,7 +518,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                             : AppColors.primary.withValues(alpha: 0.15),
                         child: Text(
                           member.avatarInitials,
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: member.role == UserRole.owner ? AppColors.brandOrange : AppColors.primary,
@@ -305,7 +532,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                           children: [
                             Text(
                               member.name,
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -322,7 +549,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                               ),
                               child: Text(
                                 member.role == UserRole.owner ? 'MAY-ARI (OWNER)' : 'STAFF CASHIER',
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                   color: member.role == UserRole.owner ? AppColors.brandOrange : AppColors.primary,
@@ -345,7 +572,7 @@ class _StaffTabViewState extends State<StaffTabView> {
                             ),
                             child: Text(
                               member.onShift ? 'On shift' : 'Off shift',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                                 color: member.onShift ? AppColors.leafGreen : Colors.grey.shade600,

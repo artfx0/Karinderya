@@ -103,7 +103,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
                       children: [
                         Text(
                           '$brandName QR Payment',
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -111,7 +111,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
                         ),
                         Text(
                           'Aling Nena • $merchantNum',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             color: AppColors.mutedBrown,
                             fontWeight: FontWeight.w500,
@@ -144,7 +144,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
                 children: [
                   Text(
                     'HALAGANG DAPAT MATANGGAP',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.8,
@@ -154,7 +154,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
                   const SizedBox(height: 2),
                   Text(
                     '₱${total.toStringAsFixed(2)}',
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -222,7 +222,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
                   Text(
                     'I-scan ng customer ang QR code sa counter standee',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(fontSize: 11, color: AppColors.mutedBrown),
+                    style: GoogleFonts.plusJakartaSans(fontSize: 11, color: AppColors.mutedBrown),
                   ),
                 ],
               ),
@@ -234,7 +234,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Reference / Transaction No. mula sa SMS o App:',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -253,7 +253,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
               ),
               decoration: InputDecoration(
                 hintText: 'Halimbawa: 1024 8829 3910',
-                hintStyle: GoogleFonts.inter(
+                hintStyle: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   color: isKitchen ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
                 ),
@@ -281,7 +281,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
               Text(
                 _errorMessage!,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: AppColors.chiliRed,
@@ -305,7 +305,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
                 icon: const Icon(Icons.check_circle_outline, size: 20),
                 label: Text(
                   'Kumpirmahin ang Bayad ($brandName)',
-                  style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -314,7 +314,7 @@ class _DigitalPaymentModalState extends State<DigitalPaymentModal> {
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'Kanselahin',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.mutedBrown,

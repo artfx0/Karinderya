@@ -1,6 +1,7 @@
 enum ScreenState {
   splash,
   login,
+  register,
   staff,
   owner,
   cashPayment,

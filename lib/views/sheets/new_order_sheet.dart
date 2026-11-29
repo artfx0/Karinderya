@@ -75,7 +75,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
             Text(
               'Itapon ang kasalukuyang order?',
               textAlign: TextAlign.center,
-              style: GoogleFonts.fredoka(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
                 color: AppColors.darkBrown,
@@ -85,7 +85,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
             Text(
               'Mayroong ${widget.controller.cartItemCount} piraso sa kasalukuyang order (₱${widget.controller.cartTotal.toStringAsFixed(0)}). Nais mo bang burahin ito at magsimula ng bagong order?',
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 color: AppColors.mutedBrown,
                 height: 1.4,
@@ -104,7 +104,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
                     onPressed: () => Navigator.pop(context),
                     child: Text(
                       'Huwag itapon',
-                      style: GoogleFonts.inter(fontWeight: FontWeight.w600, color: AppColors.darkBrown),
+                      style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600, color: AppColors.darkBrown),
                     ),
                   ),
                 ),
@@ -124,7 +124,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
                     },
                     child: Text(
                       'Oo, itapon',
-                      style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+                      style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -168,7 +168,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
             children: [
               Text(
                 'Magsimula ng Bagong Order',
-                style: GoogleFonts.fredoka(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -185,7 +185,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
           // Order Kind Toggle
           Text(
             'Uri ng Order:',
-            style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           Row(
@@ -217,7 +217,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
           if (_selectedKind == OrderKind.dineIn) ...[
             Text(
               'Numero ng Lamesa (Table #):',
-              style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
             TextField(
@@ -249,7 +249,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
               onPressed: _handleStartOrder,
               child: Text(
                 'Simulan ang Order',
-                style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ),
@@ -284,7 +284,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
             const SizedBox(height: 6),
             Text(
               title,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 15,
                 fontWeight: FontWeight.bold,
                 color: isSelected ? AppColors.primary : AppColors.darkBrown,
@@ -292,7 +292,7 @@ class _NewOrderSheetState extends State<NewOrderSheet> {
             ),
             Text(
               subtitle,
-              style: GoogleFonts.inter(fontSize: 11, color: AppColors.mutedBrown),
+              style: GoogleFonts.plusJakartaSans(fontSize: 11, color: AppColors.mutedBrown),
             ),
           ],
         ),

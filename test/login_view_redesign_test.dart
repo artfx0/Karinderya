@@ -110,7 +110,7 @@ void main() {
       expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
     });
 
-    testWidgets('Create an account opens modal bottom sheet', (WidgetTester tester) async {
+    testWidgets('Create an account navigates to Register screen', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(412, 915);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -132,11 +132,7 @@ void main() {
       await tester.tap(createAccountFinder);
       await tester.pumpAndSettle();
 
-      expect(find.text('Need an Account?'), findsOneWidget);
-      expect(find.text('Understood'), findsOneWidget);
-
-      await tester.tap(find.text('Understood'));
-      await tester.pumpAndSettle();
+      expect(controller.screen, ScreenState.register);
     });
 
     testWidgets('Forgot password opens modal bottom sheet', (WidgetTester tester) async {

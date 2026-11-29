@@ -54,7 +54,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'I-end ang kasalukuyang shift?',
-          style: GoogleFonts.fredoka(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -62,7 +62,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
         ),
         content: Text(
           'Mase-save ang reconciliation ng iyong cash drawer para sa araw na ito at mai-print ang Z-read report.',
-          style: GoogleFonts.inter(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             color: widget.controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
           ),
@@ -72,7 +72,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Kanselahin',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w600,
                 color: widget.controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
               ),
@@ -91,7 +91,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                 SnackBar(
                   content: Text(
                     'Matagumpay na natapos ang shift ni ${widget.controller.currentStaffName}!',
-                    style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                    style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                   ),
                   backgroundColor: AppColors.leafGreen,
                 ),
@@ -99,7 +99,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
             },
             child: Text(
               'Oo, I-end ang Shift',
-              style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -116,7 +116,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
             const SizedBox(width: 8),
             Text(
               'Nagpi-print ng Shift Summary slip...',
-              style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
             ),
           ],
         ),
@@ -138,7 +138,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
         body: Center(
           child: Text(
             'Walang aktibong shift sa kasalukuyan.',
-            style: GoogleFonts.inter(fontSize: 16, color: AppColors.mutedBrown),
+            style: GoogleFonts.plusJakartaSans(fontSize: 16, color: AppColors.mutedBrown),
           ),
         ),
       );
@@ -182,7 +182,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                     backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                     child: Text(
                       shift.cashierName.isNotEmpty ? shift.cashierName[0] : 'S',
-                      style: GoogleFonts.fredoka(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -196,7 +196,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                       children: [
                         Text(
                           shift.cashierName,
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -218,7 +218,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                               child: Text(
                                 shift.isActive ? 'Aktibo • Mula $startTimeStr' : 'Tapos na ang shift',
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.inter(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                   color: AppColors.mutedBrown,
@@ -238,7 +238,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                     ),
                     child: Text(
                       'Staff Drawer',
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: AppColors.leafGreen,
@@ -253,7 +253,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
             // Mandatory Shift Metrics Grid
             Text(
               'BUOD NG AKING SHIFT',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.8,
@@ -342,7 +342,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                       Expanded(
                         child: Text(
                           'Reconciliation ng Cash Drawer',
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -366,7 +366,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                       Expanded(
                         child: Text(
                           'Inaasahang Pera sa Drawer:',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -376,7 +376,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                       const SizedBox(width: 8),
                       Text(
                         '₱${shift.expectedCashInDrawer.toStringAsFixed(2)}',
-                        style: GoogleFonts.fredoka(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,
@@ -389,7 +389,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                   // Actual Counted Cash Input
                   Text(
                     'Aktwal na Binilang sa Drawer:',
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -400,14 +400,14 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                     controller: _countedCashController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     onChanged: _onCountedCashChanged,
-                    style: GoogleFonts.fredoka(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
                     ),
                     decoration: InputDecoration(
                       prefixText: '₱ ',
-                      prefixStyle: GoogleFonts.fredoka(
+                      prefixStyle: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -464,7 +464,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                                   : (variance > 0
                                       ? '+₱${variance.toStringAsFixed(2)} Sobra sa Drawer (Over)'
                                       : '-₱${variance.abs().toStringAsFixed(2)} Kulang ang Drawer (Short)'),
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 color: variance == 0
@@ -497,7 +497,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                     icon: const Icon(Icons.print_outlined, size: 20),
                     label: Text(
                       'I-print ang Buod',
-                      style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -515,7 +515,7 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
                     icon: const Icon(Icons.done_all, size: 20),
                     label: Text(
                       'I-end ang Shift',
-                      style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
@@ -556,12 +556,12 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
           const SizedBox(height: 10),
           Text(
             label,
-            style: GoogleFonts.inter(fontSize: 12, color: AppColors.mutedBrown, fontWeight: FontWeight.w500),
+            style: GoogleFonts.plusJakartaSans(fontSize: 12, color: AppColors.mutedBrown, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 2),
           Text(
             value,
-            style: GoogleFonts.fredoka(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -581,13 +581,13 @@ class _ShiftSummaryViewState extends State<ShiftSummaryView> {
           Expanded(
             child: Text(
               label,
-              style: GoogleFonts.inter(fontSize: 13, color: AppColors.mutedBrown),
+              style: GoogleFonts.plusJakartaSans(fontSize: 13, color: AppColors.mutedBrown),
             ),
           ),
           const SizedBox(width: 8),
           Text(
             value,
-            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.darkBrown),
+            style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.darkBrown),
           ),
         ],
       ),

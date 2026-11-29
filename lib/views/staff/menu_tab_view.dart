@@ -75,14 +75,14 @@ class _MenuTabViewState extends State<MenuTabView> {
                   TextField(
                     controller: _searchController,
                     onChanged: (val) => controller.setSearchQuery(val),
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 15,
                       fontWeight: FontWeight.w500,
                       color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
                     ),
                     decoration: InputDecoration(
                       hintText: 'Search ulam, kanin, or inumin...',
-                      hintStyle: GoogleFonts.inter(
+                      hintStyle: GoogleFonts.plusJakartaSans(
                         fontSize: 14.5,
                         color: isKitchen ? const Color(0xFF757575) : const Color(0xFF94A3B8),
                         fontWeight: FontWeight.w400,
@@ -152,7 +152,7 @@ class _MenuTabViewState extends State<MenuTabView> {
                             backgroundColor: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
                             selectedColor: const Color(0xFFD93600),
                             labelPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                            labelStyle: GoogleFonts.inter(
+                            labelStyle: GoogleFonts.plusJakartaSans(
                               fontSize: 13.5,
                               fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                               color: isSelected
@@ -182,7 +182,7 @@ class _MenuTabViewState extends State<MenuTabView> {
                     children: [
                       Text(
                         "Today's Menu",
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17),
@@ -191,7 +191,7 @@ class _MenuTabViewState extends State<MenuTabView> {
                       ),
                       Text(
                         '${dishes.length} ${dishes.length == 1 ? "dish" : "dishes"}',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF64748B),
@@ -226,7 +226,7 @@ class _MenuTabViewState extends State<MenuTabView> {
                         controller.searchQuery.isNotEmpty
                             ? 'Wala po kaming nahanap.'
                             : 'Wala pang menu ngayon.',
-                        style: GoogleFonts.fredoka(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: AppColors.darkBrown,
@@ -237,7 +237,7 @@ class _MenuTabViewState extends State<MenuTabView> {
                         controller.searchQuery.isNotEmpty
                             ? 'Subukang mag-search ng ibang pangalan ng ulam.'
                             : 'Magdagdag ng mga ulam mula sa Menu Setup.',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           color: AppColors.mutedBrown,
                         ),

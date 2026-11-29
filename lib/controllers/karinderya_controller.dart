@@ -7,6 +7,8 @@ import '../models/order.dart';
 import '../models/seed_data.dart';
 import '../models/shift_record.dart';
 import '../models/staff_member.dart';
+import '../models/staff_registration.dart';
+import '../services/smtp_service.dart';
 
 class KarinderyaController extends ChangeNotifier {
   // Screen & Navigation
@@ -27,6 +29,10 @@ class KarinderyaController extends ChangeNotifier {
   String _currentStaffName = 'Ana Reyes';
   String _currentStaffId = 'staff-2';
   ShiftRecord? _currentShift;
+
+  // Staff Registrations & Pending Approvals
+  List<StaffRegistration> _staffRegistrations = [];
+  String? _lastLoginError;
 
   // Owner Analytics & Filter State
   DateTime _selectedSalesDate = DateTime(
@@ -61,6 +67,7 @@ class KarinderyaController extends ChangeNotifier {
   static const String ownerPin = '1234';
 
   KarinderyaController() {
+    _staffRegistrations = [];
     _dishes = List.from(SeedData.initialDishes);
     _orders = List.from(SeedData.initialOrders);
     _customers = List.from(SeedData.initialCustomers);
@@ -97,6 +104,37 @@ class KarinderyaController extends ChangeNotifier {
   List<Order> get orders => List.unmodifiable(_orders);
   List<Customer> get customers => List.unmodifiable(_customers);
   List<StaffMember> get staff => List.unmodifiable(_staff);
+  List<StaffRegistration> get pendingRegistrations {
+    try {
+      final list = (_staffRegistrations as dynamic);
+      if (list == null) {
+        _staffRegistrations = [];
+        return [];
+      }
+      return _staffRegistrations.where((r) => !r.isApproved).toList();
+    } catch (_) {
+      _staffRegistrations = [];
+      return [];
+    }
+  }
+
+  List<StaffRegistration> get allRegistrations {
+    try {
+      final list = (_staffRegistrations as dynamic);
+      if (list == null) {
+        _staffRegistrations = [];
+        return [];
+      }
+      return List.unmodifiable(_staffRegistrations);
+    } catch (_) {
+      _staffRegistrations = [];
+      return [];
+    }
+  }
+  String? get lastLoginError => _lastLoginError;
+  void clearLoginError() {
+    _lastLoginError = null;
+  }
 
   String get activeTableNum => _activeTableNum;
   OrderKind get activeOrderKind => _activeOrderKind;
@@ -307,9 +345,18 @@ class KarinderyaController extends ChangeNotifier {
   }
 
   List<StaffMember> get filteredStaff {
-    final query = _ownerStaffSearchQuery.trim().toLowerCase();
-    if (query.isEmpty) return List.unmodifiable(_staff);
-    return _staff.where((s) => s.name.toLowerCase().contains(query)).toList();
+    try {
+      final list = (_staff as dynamic);
+      if (list == null) {
+        _staff = List.from(SeedData.initialStaff);
+      }
+      final query = (_ownerStaffSearchQuery as dynamic)?.toString().trim().toLowerCase() ?? '';
+      if (query.isEmpty) return List.unmodifiable(_staff);
+      return _staff.where((s) => s.name.toLowerCase().contains(query)).toList();
+    } catch (_) {
+      _staff = List.from(SeedData.initialStaff);
+      return List.unmodifiable(_staff);
+    }
   }
 
   // Owner Utang Ledger: Search & Auto-Clear Settled Debts (balance > 0)
@@ -321,13 +368,22 @@ class KarinderyaController extends ChangeNotifier {
   }
 
   List<Customer> get activeDebtors {
-    final query = _ownerUtangSearchQuery.trim().toLowerCase();
-    return _customers.where((c) {
-      if (c.balance <= 0) return false;
-      if (query.isEmpty) return true;
-      return c.name.toLowerCase().contains(query) ||
-          c.contactInfo.toLowerCase().contains(query);
-    }).toList();
+    try {
+      final list = (_customers as dynamic);
+      if (list == null) {
+        _customers = List.from(SeedData.initialCustomers);
+      }
+      final query = (_ownerUtangSearchQuery as dynamic)?.toString().trim().toLowerCase() ?? '';
+      return _customers.where((c) {
+        if (c.balance <= 0) return false;
+        if (query.isEmpty) return true;
+        return c.name.toLowerCase().contains(query) ||
+            c.contactInfo.toLowerCase().contains(query);
+      }).toList();
+    } catch (_) {
+      _customers = List.from(SeedData.initialCustomers);
+      return [];
+    }
   }
 
   // State Transition Handlers
@@ -373,6 +429,7 @@ class KarinderyaController extends ChangeNotifier {
 
   // Backend-Determined Authentication (No Demo Toggles)
   bool loginWithCredentials(String email, String password) {
+    _lastLoginError = null;
     final cleanEmail = email.trim().toLowerCase();
     final cleanPassword = password.trim();
 
@@ -399,6 +456,35 @@ class KarinderyaController extends ChangeNotifier {
       return true;
     }
 
+    // Check registered staff accounts (Pending vs Approved check)
+    try {
+      final list = (_staffRegistrations as dynamic);
+      if (list != null) {
+        final regMatch = _staffRegistrations.where(
+          (r) => r.email.toLowerCase() == cleanEmail,
+        );
+        if (regMatch.isNotEmpty) {
+          final reg = regMatch.first;
+          if (reg.password == cleanPassword) {
+            if (!reg.isApproved) {
+              _lastLoginError =
+                  'Your account has been submitted but is still pending approval from store owner Aling Nena.';
+              notifyListeners();
+              return false;
+            } else {
+              _role = UserRole.staff;
+              _currentStaffName = reg.fullName;
+              _currentStaffId = reg.id;
+              _startShiftForCurrentStaff();
+              _screen = ScreenState.staff;
+              notifyListeners();
+              return true;
+            }
+          }
+        }
+      }
+    } catch (_) {}
+
     // Check custom staff members
     final staffMatch = _staff.where((s) => s.name.toLowerCase() == cleanEmail || cleanEmail.startsWith(s.name.split(' ')[0].toLowerCase()));
     if (staffMatch.isNotEmpty && cleanPassword.isNotEmpty) {
@@ -416,7 +502,127 @@ class KarinderyaController extends ChangeNotifier {
       return true;
     }
 
+    _lastLoginError = 'Invalid email or password. Please try again.';
+    notifyListeners();
     return false;
+  }
+
+  // Staff Account Registration via Create Account View
+  Future<({bool success, String message})> registerStaff({
+    required String firstName,
+    required String lastName,
+    required String gender,
+    required String email,
+    required String password,
+  }) async {
+    final cleanFirst = firstName.trim();
+    final cleanLast = lastName.trim();
+    final cleanGender = gender.trim();
+    final cleanEmail = email.trim().toLowerCase();
+    final cleanPass = password.trim();
+
+    if (cleanFirst.isEmpty || cleanLast.isEmpty) {
+      return (success: false, message: 'Please provide both first and last name.');
+    }
+    if (cleanGender.isEmpty) {
+      return (success: false, message: 'Please select your gender.');
+    }
+    if (cleanEmail.isEmpty || !cleanEmail.contains('@')) {
+      return (success: false, message: 'Please provide a valid email address.');
+    }
+    if (cleanPass.length < 8) {
+      return (success: false, message: 'Password must be at least 8 characters long.');
+    }
+
+    // Check for duplicate registrations
+    if (_staffRegistrations.any((r) => r.email.toLowerCase() == cleanEmail)) {
+      return (success: false, message: 'An account with this email is already registered.');
+    }
+    if (cleanEmail == SeedData.demoStaffEmail || cleanEmail == SeedData.demoOwnerEmail) {
+      return (success: false, message: 'This email is already associated with an account.');
+    }
+
+    final newReg = StaffRegistration(
+      id: 'staff-reg-${DateTime.now().millisecondsSinceEpoch}',
+      firstName: cleanFirst,
+      lastName: cleanLast,
+      gender: cleanGender,
+      email: cleanEmail,
+      password: cleanPass,
+      isApproved: false,
+      createdAt: DateTime.now(),
+    );
+
+    _staffRegistrations.insert(0, newReg);
+    notifyListeners();
+
+    // Functional SMTP Email Dispatch to Store Owner
+    final smtpResult = await SmtpService.instance.sendStaffApprovalRequest(
+      registration: newReg,
+    );
+
+    return (
+      success: true,
+      message: smtpResult.message,
+    );
+  }
+
+  Future<SmtpResult> approveStaffRegistration(String registrationId) async {
+    final index = _staffRegistrations.indexWhere((r) => r.id == registrationId);
+    if (index < 0) {
+      return const SmtpResult(success: false, message: 'Registration not found.');
+    }
+
+    final reg = _staffRegistrations[index];
+    _staffRegistrations[index] = reg.copyWith(
+      isApproved: true,
+      approvedAt: DateTime.now(),
+    );
+
+    // Auto-enroll into the active staff directory
+    final existingStaffIndex = _staff.indexWhere(
+      (s) => s.id == reg.id || s.name.toLowerCase() == reg.fullName.toLowerCase(),
+    );
+    if (existingStaffIndex < 0) {
+      _staff.add(
+        StaffMember(
+          id: reg.id,
+          name: reg.fullName,
+          role: UserRole.staff,
+          onShift: true,
+        ),
+      );
+    }
+
+    notifyListeners();
+
+    // Functional SMTP Email Dispatch to the newly confirmed staff member
+    final smtpResult = await SmtpService.instance.sendStaffAccountApprovedNotification(
+      registration: reg,
+    );
+
+    return smtpResult;
+  }
+
+  Future<SmtpResult> rejectStaffRegistration(String registrationId, {String? reason}) async {
+    final index = _staffRegistrations.indexWhere((r) => r.id == registrationId);
+    if (index < 0) {
+      return const SmtpResult(success: false, message: 'Registration not found.');
+    }
+
+    final reg = _staffRegistrations[index];
+    _staffRegistrations[index] = reg.copyWith(
+      isApproved: false,
+      rejectionReason: reason ?? 'Declined by owner',
+    );
+    notifyListeners();
+
+    final smtpResult = await SmtpService.instance.sendStaffAccountRejectedNotification(
+      registration: reg,
+      reason: reason,
+    );
+
+    return smtpResult;
   }
 
   void _startShiftForCurrentStaff() {
@@ -873,6 +1079,17 @@ class KarinderyaController extends ChangeNotifier {
   void addDish(Dish dish) {
     _dishes.add(dish);
     notifyListeners();
+  }
+
+  void updateDishPhoto(String dishId, String photoUrl) {
+    final index = _dishes.indexWhere((d) => d.id == dishId);
+    if (index >= 0) {
+      _dishes[index] = _dishes[index].copyWith(
+        photoUrl: photoUrl,
+        image: photoUrl,
+      );
+      notifyListeners();
+    }
   }
 
   void toggleStaffShift(String staffId) {

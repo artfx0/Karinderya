@@ -101,7 +101,7 @@ class _FloatingCartBarState extends State<FloatingCartBar> with SingleTickerProv
                             const SizedBox(width: 4),
                             Text(
                               '${controller.cartItemCount}',
-                              style: GoogleFonts.fredoka(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.primary,
@@ -120,7 +120,7 @@ class _FloatingCartBarState extends State<FloatingCartBar> with SingleTickerProv
                           children: [
                             Text(
                               'View active order',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
@@ -128,7 +128,7 @@ class _FloatingCartBarState extends State<FloatingCartBar> with SingleTickerProv
                             ),
                             Text(
                               '$tableTag • #${controller.activeOrderNumber}',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12,
                                 color: Colors.white.withValues(alpha: 0.85),
                               ),
@@ -140,7 +140,7 @@ class _FloatingCartBarState extends State<FloatingCartBar> with SingleTickerProv
                       // Big Total Price
                       Text(
                         '₱${controller.cartTotal.toStringAsFixed(0)}',
-                        style: GoogleFonts.fredoka(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                           color: Colors.white,

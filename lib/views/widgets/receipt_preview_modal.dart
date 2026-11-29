@@ -66,7 +66,7 @@ class ReceiptPreviewModal extends StatelessWidget {
                         child: Text(
                           'Preview ng Resibo',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -280,7 +280,7 @@ class ReceiptPreviewModal extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             'Resibo para sa Order #${order.id} naiprint na!',
-                            style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -292,7 +292,7 @@ class ReceiptPreviewModal extends StatelessWidget {
                 icon: const Icon(Icons.print, size: 20),
                 label: Text(
                   'I-print sa Thermal Printer',
-                  style: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
               ),
             ),

@@ -19,7 +19,7 @@ class CartSheet extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           'Itapon ang kasalukuyang order?',
-          style: GoogleFonts.fredoka(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
@@ -27,7 +27,7 @@ class CartSheet extends StatelessWidget {
         ),
         content: Text(
           'Mawawala ang lahat ng nilagay na pagkain sa order na ito.',
-          style: GoogleFonts.inter(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             color: controller.kitchenMode ? const Color(0xFFA8A29E) : AppColors.mutedBrown,
           ),
@@ -37,7 +37,7 @@ class CartSheet extends StatelessWidget {
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
               'Huwag itapon',
-              style: GoogleFonts.inter(
+              style: GoogleFonts.plusJakartaSans(
                 fontWeight: FontWeight.w600,
                 color: controller.kitchenMode ? AppColors.kitchenText : AppColors.darkBrown,
               ),
@@ -56,7 +56,7 @@ class CartSheet extends StatelessWidget {
             },
             child: Text(
               'Oo, itapon',
-              style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -121,7 +121,7 @@ class CartSheet extends StatelessWidget {
                   children: [
                     Text(
                       'Order #${controller.activeOrderNumber}',
-                      style: GoogleFonts.fredoka(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -129,7 +129,7 @@ class CartSheet extends StatelessWidget {
                     ),
                     Text(
                       tableTag,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.primary,
@@ -164,7 +164,7 @@ class CartSheet extends StatelessWidget {
                           const SizedBox(height: 16),
                           Text(
                             'Walang order pa. Magluto na!',
-                            style: GoogleFonts.fredoka(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                               color: AppColors.darkBrown,
@@ -173,7 +173,7 @@ class CartSheet extends StatelessWidget {
                           const SizedBox(height: 6),
                           Text(
                             'Pumili ng mga masasarap na ulam sa menu.',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 14,
                               color: AppColors.mutedBrown,
                             ),
@@ -213,7 +213,7 @@ class CartSheet extends StatelessWidget {
                               children: [
                                 Text(
                                   dish.name,
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
                                     color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -221,7 +221,7 @@ class CartSheet extends StatelessWidget {
                                 ),
                                 Text(
                                   '₱${dish.price.toStringAsFixed(0)} bawat isa',
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 12,
                                     color: AppColors.mutedBrown,
                                   ),
@@ -253,7 +253,7 @@ class CartSheet extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(horizontal: 6),
                                   child: Text(
                                     '${item.quantity}',
-                                    style: GoogleFonts.fredoka(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                       color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -279,7 +279,7 @@ class CartSheet extends StatelessWidget {
                             child: Text(
                               '₱${item.lineTotal.toStringAsFixed(0)}',
                               textAlign: TextAlign.right,
-                              style: GoogleFonts.fredoka(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: isKitchen ? AppColors.kitchenText : AppColors.primary,
@@ -321,7 +321,7 @@ class CartSheet extends StatelessWidget {
                       children: [
                         Text(
                           'Kabuuan (${controller.cartItemCount} piraso):',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: isKitchen ? AppColors.kitchenText : AppColors.darkBrown,
@@ -329,7 +329,7 @@ class CartSheet extends StatelessWidget {
                         ),
                         Text(
                           '₱${controller.cartTotal.toStringAsFixed(0)}',
-                          style: GoogleFonts.fredoka(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 26,
                             fontWeight: FontWeight.bold,
                             color: AppColors.primary,
@@ -353,7 +353,7 @@ class CartSheet extends StatelessWidget {
                         onPressed: () => _openCheckoutSheet(context),
                         child: Text(
                           'Magpatuloy sa Checkout',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
@@ -367,7 +367,7 @@ class CartSheet extends StatelessWidget {
                       onPressed: () => _showCancelOrderDialog(context),
                       child: Text(
                         'Kanselahin ang order',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: AppColors.chiliRed,
