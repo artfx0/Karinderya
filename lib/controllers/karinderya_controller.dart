@@ -3,6 +3,7 @@ import '../models/app_state.dart';
 import '../models/cart_item.dart';
 import '../models/customer.dart';
 import '../models/dish.dart';
+import '../models/food_category.dart';
 import '../models/order.dart';
 import '../models/seed_data.dart';
 import '../models/shift_record.dart';
@@ -20,6 +21,7 @@ class KarinderyaController extends ChangeNotifier {
 
   // Core Data
   late List<Dish> _dishes;
+  final List<FoodCategoryItem> _foodCategories = List.from(FoodCategoryItem.defaults);
   late List<Order> _orders;
   late List<Customer> _customers;
   late List<StaffMember> _staff;
@@ -41,6 +43,7 @@ class KarinderyaController extends ChangeNotifier {
     DateTime.now().day,
   );
   DishCategory _ownerMenuCategory = DishCategory.ulam;
+  String _ownerMenuCategoryId = 'ulam';
   String _ownerMenuSearchQuery = '';
   OwnerMenuSortOption _ownerMenuSort = OwnerMenuSortOption.defaultOrder;
   OwnerMenuAvailabilityFilter _ownerMenuAvailability = OwnerMenuAvailabilityFilter.all;
@@ -53,6 +56,7 @@ class KarinderyaController extends ChangeNotifier {
   int _orderCounter = 1043;
   double _dailyGoal = 5000.0;
   DishCategory _selectedCategory = DishCategory.all;
+  String _selectedCategoryId = 'all';
   String _searchQuery = '';
   OrderStatus _selectedOrderTab = OrderStatus.preparing;
 
@@ -141,6 +145,8 @@ class KarinderyaController extends ChangeNotifier {
   String get activeOrderNumber => _orderCounter.toString();
   double get dailyGoal => _dailyGoal;
   DishCategory get selectedCategory => _selectedCategory;
+  String get selectedCategoryId => _selectedCategoryId;
+  List<FoodCategoryItem> get foodCategories => List.unmodifiable(_foodCategories);
   String get searchQuery => _searchQuery;
   OrderStatus get selectedOrderTab => _selectedOrderTab;
 
@@ -166,7 +172,8 @@ class KarinderyaController extends ChangeNotifier {
   // Filtered Dishes
   List<Dish> get filteredDishes {
     return _dishes.where((dish) {
-      final matchesCategory = _selectedCategory == DishCategory.all || dish.category == _selectedCategory;
+      final matchesCategory =
+          _selectedCategoryId == 'all' || dish.resolvedCategoryId == _selectedCategoryId;
       final matchesSearch = _searchQuery.isEmpty || dish.name.toLowerCase().contains(_searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     }).toList();
@@ -254,6 +261,7 @@ class KarinderyaController extends ChangeNotifier {
 
   // Owner Menu Setup: Strictly Categorized + Search & Sort State
   DishCategory get ownerMenuCategory => _ownerMenuCategory;
+  String get ownerMenuCategoryId => _ownerMenuCategoryId;
   String get ownerMenuSearchQuery => _ownerMenuSearchQuery;
   OwnerMenuSortOption get ownerMenuSort => _ownerMenuSort;
   OwnerMenuAvailabilityFilter get ownerMenuAvailability => _ownerMenuAvailability;
@@ -265,7 +273,109 @@ class KarinderyaController extends ChangeNotifier {
   void setOwnerMenuCategory(DishCategory category) {
     if (category == DishCategory.all) return;
     _ownerMenuCategory = category;
+    _ownerMenuCategoryId = category.name;
     notifyListeners();
+  }
+
+  void setOwnerMenuCategoryId(String categoryId) {
+    if (categoryId == 'all') return;
+    _ownerMenuCategoryId = categoryId;
+    final match = _foodCategories.where((c) => c.id == categoryId).firstOrNull;
+    if (match?.legacyCategory != null) {
+      _ownerMenuCategory = match!.legacyCategory!;
+    }
+    notifyListeners();
+  }
+
+  String getCategoryLabel(String categoryId) {
+    final match = _foodCategories.where((c) => c.id == categoryId).firstOrNull;
+    return match?.name ?? categoryId;
+  }
+
+  int getTotalDishCountForCategoryId(String categoryId) {
+    return _dishes.where((dish) => dish.resolvedCategoryId == categoryId).length;
+  }
+
+  /// Adds a new custom food category. Returns an error message or null on success.
+  String? addFoodCategory(String name) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      return 'Ilagay ang pangalan ng food type.';
+    }
+    final duplicate = _foodCategories.any(
+      (c) => c.name.toLowerCase() == trimmed.toLowerCase(),
+    );
+    if (duplicate) {
+      return 'May "$trimmed" na sa listahan.';
+    }
+
+    var baseSlug = trimmed
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+        .replaceAll(RegExp(r'^_+|_+$'), '');
+    if (baseSlug.isEmpty) baseSlug = 'type';
+    var id = baseSlug;
+    var suffix = 2;
+    while (_foodCategories.any((c) => c.id == id)) {
+      id = '${baseSlug}_$suffix';
+      suffix++;
+    }
+
+    _foodCategories.add(FoodCategoryItem(id: id, name: trimmed, isDefault: false));
+    notifyListeners();
+    return null;
+  }
+
+  /// Renames an existing food category. Returns an error message or null on success.
+  String? renameFoodCategory(String id, String newName) {
+    final trimmed = newName.trim();
+    if (trimmed.isEmpty) {
+      return 'Ilagay ang pangalan ng food type.';
+    }
+    final index = _foodCategories.indexWhere((c) => c.id == id);
+    if (index < 0) return 'Hindi nahanap ang food type.';
+
+    final duplicate = _foodCategories.any(
+      (c) => c.id != id && c.name.toLowerCase() == trimmed.toLowerCase(),
+    );
+    if (duplicate) {
+      return 'May "$trimmed" na sa listahan.';
+    }
+
+    _foodCategories[index] = _foodCategories[index].copyWith(name: trimmed);
+    notifyListeners();
+    return null;
+  }
+
+  /// Deletes a custom food category if no dishes use it. Returns an error message or null.
+  String? deleteFoodCategory(String id) {
+    final index = _foodCategories.indexWhere((c) => c.id == id);
+    if (index < 0) return 'Hindi nahanap ang food type.';
+    if (_foodCategories[index].isDefault) {
+      return 'Hindi maaaring burahin ang default food type.';
+    }
+    if (_foodCategories.length <= 1) {
+      return 'Kailangan may kahit isang food type.';
+    }
+    final hasDishes = _dishes.any((d) => d.resolvedCategoryId == id);
+    if (hasDishes) {
+      return 'May mga ulam pa sa kategoryang ito.';
+    }
+
+    _foodCategories.removeAt(index);
+    if (_ownerMenuCategoryId == id) {
+      final fallback = _foodCategories.first;
+      _ownerMenuCategoryId = fallback.id;
+      if (fallback.legacyCategory != null) {
+        _ownerMenuCategory = fallback.legacyCategory!;
+      }
+    }
+    if (_selectedCategoryId == id) {
+      _selectedCategory = DishCategory.all;
+      _selectedCategoryId = 'all';
+    }
+    notifyListeners();
+    return null;
   }
 
   void setOwnerMenuSearchQuery(String query) {
@@ -290,9 +400,13 @@ class KarinderyaController extends ChangeNotifier {
   }
 
   int getOwnerDishCountForCategory(DishCategory category) {
+    return getOwnerDishCountForCategoryId(category.name);
+  }
+
+  int getOwnerDishCountForCategoryId(String categoryId) {
     final query = _ownerMenuSearchQuery.trim().toLowerCase();
     return _dishes.where((dish) {
-      if (dish.category != category) return false;
+      if (dish.resolvedCategoryId != categoryId) return false;
       if (query.isNotEmpty && !dish.name.toLowerCase().contains(query)) return false;
       if (_ownerMenuAvailability == OwnerMenuAvailabilityFilter.availableOnly && dish.isSoldOut) {
         return false;
@@ -307,7 +421,7 @@ class KarinderyaController extends ChangeNotifier {
   List<Dish> get filteredOwnerDishes {
     final query = _ownerMenuSearchQuery.trim().toLowerCase();
     final filtered = _dishes.where((dish) {
-      if (dish.category != _ownerMenuCategory) return false;
+      if (dish.resolvedCategoryId != _ownerMenuCategoryId) return false;
       if (query.isNotEmpty && !dish.name.toLowerCase().contains(query)) return false;
       if (_ownerMenuAvailability == OwnerMenuAvailabilityFilter.availableOnly && dish.isSoldOut) {
         return false;
@@ -414,6 +528,20 @@ class KarinderyaController extends ChangeNotifier {
 
   void setSelectedCategory(DishCategory category) {
     _selectedCategory = category;
+    _selectedCategoryId = category.name;
+    notifyListeners();
+  }
+
+  void setSelectedCategoryId(String categoryId) {
+    _selectedCategoryId = categoryId;
+    if (categoryId == 'all') {
+      _selectedCategory = DishCategory.all;
+    } else {
+      final match = _foodCategories.where((c) => c.id == categoryId).firstOrNull;
+      if (match?.legacyCategory != null) {
+        _selectedCategory = match!.legacyCategory!;
+      }
+    }
     notifyListeners();
   }
 
@@ -641,6 +769,9 @@ class KarinderyaController extends ChangeNotifier {
     _ownerTabIndex = 0;
     _selectedSalesDate = _dateOnly(DateTime.now());
     _ownerMenuCategory = DishCategory.ulam;
+    _ownerMenuCategoryId = 'ulam';
+    _selectedCategory = DishCategory.all;
+    _selectedCategoryId = 'all';
     _ownerMenuSearchQuery = '';
     _ownerMenuSort = OwnerMenuSortOption.defaultOrder;
     _ownerMenuAvailability = OwnerMenuAvailabilityFilter.all;

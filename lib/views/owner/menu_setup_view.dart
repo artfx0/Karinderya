@@ -19,13 +19,6 @@ class MenuSetupView extends StatefulWidget {
 class _MenuSetupViewState extends State<MenuSetupView> {
   final TextEditingController _searchController = TextEditingController();
 
-  static const List<({DishCategory category, String label})> _categories = [
-    (category: DishCategory.ulam, label: 'Ulams'),
-    (category: DishCategory.rice, label: 'Rice & Sides'),
-    (category: DishCategory.soup, label: 'Soup'),
-    (category: DishCategory.drinks, label: 'Drinks'),
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -36,13 +29,6 @@ class _MenuSetupViewState extends State<MenuSetupView> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
-  }
-
-  String _categoryLabel(DishCategory cat) {
-    for (final entry in _categories) {
-      if (entry.category == cat) return entry.label;
-    }
-    return cat.name.toUpperCase();
   }
 
   String _sortLabel(OwnerMenuSortOption option) {
@@ -247,7 +233,10 @@ class _MenuSetupViewState extends State<MenuSetupView> {
     final nameController = TextEditingController();
     final priceController = TextEditingController();
     final capController = TextEditingController(text: '15');
-    DishCategory selectedCategory = controller.ownerMenuCategory;
+    final categories = controller.foodCategories;
+    String selectedCategoryId = categories.any((c) => c.id == controller.ownerMenuCategoryId)
+        ? controller.ownerMenuCategoryId
+        : categories.first.id;
     String? error;
 
     showModalBottomSheet(
@@ -334,23 +323,23 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                 ),
                 const SizedBox(height: 12),
 
-                DropdownButtonFormField<DishCategory>(
-                  initialValue: selectedCategory,
+                DropdownButtonFormField<String>(
+                  initialValue: selectedCategoryId,
                   decoration: InputDecoration(
                     labelText: 'Kategorya (Category)',
                     filled: true,
                     fillColor: const Color(0xFFFAF5EE),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                   ),
-                  items: _categories.map((entry) {
+                  items: categories.map((cat) {
                     return DropdownMenuItem(
-                      value: entry.category,
-                      child: Text(entry.label),
+                      value: cat.id,
+                      child: Text(cat.name),
                     );
                   }).toList(),
                   onChanged: (val) {
                     if (val != null) {
-                      setSheetState(() => selectedCategory = val);
+                      setSheetState(() => selectedCategoryId = val);
                     }
                   },
                 ),
@@ -381,12 +370,15 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                         return;
                       }
 
+                      final chosenCategory =
+                          categories.where((c) => c.id == selectedCategoryId).firstOrNull;
                       controller.addDish(
                         Dish(
                           id: 'dish-${DateTime.now().millisecondsSinceEpoch}',
                           name: name,
                           price: price,
-                          category: selectedCategory,
+                          category: chosenCategory?.legacyCategory ?? DishCategory.ulam,
+                          categoryId: selectedCategoryId,
                           stock: cap,
                           cap: cap,
                           image: 'assets/adobo.svg',
@@ -394,12 +386,14 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                           isAvailable: true,
                         ),
                       );
-                      controller.setOwnerMenuCategory(selectedCategory);
+                      controller.setOwnerMenuCategoryId(selectedCategoryId);
 
                       Navigator.pop(ctx);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text('$name idinagdag sa ${_categoryLabel(selectedCategory)}!'),
+                          content: Text(
+                            '$name idinagdag sa ${controller.getCategoryLabel(selectedCategoryId)}!',
+                          ),
                           backgroundColor: const Color(0xFF1B7F39),
                         ),
                       );
@@ -595,7 +589,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '₱ ${dish.price.toStringAsFixed(0)} · ${_categoryLabel(dish.category)}',
+                      '₱ ${dish.price.toStringAsFixed(0)} · ${controller.getCategoryLabel(dish.resolvedCategoryId)}',
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w500,
@@ -758,7 +752,8 @@ class _MenuSetupViewState extends State<MenuSetupView> {
     final isKitchen = controller.kitchenMode;
     final allDishes = controller.dishes;
     final visibleDishes = controller.filteredOwnerDishes;
-    final activeCategory = controller.ownerMenuCategory;
+    final categories = controller.foodCategories;
+    final activeCategoryId = controller.ownerMenuCategoryId;
     final hasActiveFilter = controller.hasActiveOwnerMenuFilter;
 
     return Scaffold(
@@ -943,18 +938,18 @@ class _MenuSetupViewState extends State<MenuSetupView> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
-                  for (int index = 0; index < _categories.length; index++) ...[
+                  for (int index = 0; index < categories.length; index++) ...[
                     if (index > 0) const SizedBox(width: 8),
                     Builder(
                       builder: (context) {
-                        final entry = _categories[index];
-                        final isSelected = activeCategory == entry.category;
-                        final count = controller.getOwnerDishCountForCategory(entry.category);
+                        final cat = categories[index];
+                        final isSelected = activeCategoryId == cat.id;
+                        final count = controller.getOwnerDishCountForCategoryId(cat.id);
 
                         return Material(
                           color: Colors.transparent,
                           child: InkWell(
-                            onTap: () => controller.setOwnerMenuCategory(entry.category),
+                            onTap: () => controller.setOwnerMenuCategoryId(cat.id),
                             borderRadius: BorderRadius.circular(20),
                             child: Container(
                               height: 38,
@@ -987,7 +982,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                                     const SizedBox(width: 5),
                                   ],
                                   Text(
-                                    '${entry.label} ($count)',
+                                    '${cat.name} ($count)',
                                     style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
@@ -1026,7 +1021,7 @@ class _MenuSetupViewState extends State<MenuSetupView> {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            'Walang nahanap sa ${_categoryLabel(activeCategory)}',
+                            'Walang nahanap sa ${controller.getCategoryLabel(activeCategoryId)}',
                             textAlign: TextAlign.center,
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,

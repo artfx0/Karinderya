@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../controllers/karinderya_controller.dart';
 import '../../theme/app_theme.dart';
+import '../widgets/floating_pill_nav_bar.dart';
 import 'menu_setup_view.dart';
+import 'owner_settings_view.dart';
 import 'owner_utang_tab_view.dart';
 import 'sales_tab_view.dart';
 import 'staff_tab_view.dart';
@@ -234,6 +236,7 @@ class OwnerDashboardView extends StatelessWidget {
                   MenuSetupView(controller: controller),
                   StaffTabView(controller: controller),
                   OwnerUtangTabView(controller: controller),
+                  OwnerSettingsView(controller: controller),
                 ],
               ),
             ),
@@ -241,133 +244,18 @@ class OwnerDashboardView extends StatelessWidget {
         ),
       ),
 
-      // Floating Pill-Shaped Bottom Navigation Bar with Shadow
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-          child: Center(
-            heightFactor: 1.0,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Container(
-                height: 64,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
-                  borderRadius: BorderRadius.circular(32),
-                  border: Border.all(
-                    color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFEDE4DA),
-                    width: 1.0,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.06),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    // 1. Dashboard Tab
-                    Expanded(
-                      child: _buildFloatingNavItem(
-                        icon: Icons.bar_chart_rounded,
-                        label: 'Dashboard',
-                        isSelected: currentIndex == 0,
-                        onTap: () => controller.setOwnerTabIndex(0),
-                        isKitchen: isKitchen,
-                      ),
-                    ),
-
-                    // 2. Menu Tab
-                    Expanded(
-                      child: _buildFloatingNavItem(
-                        icon: Icons.restaurant_rounded,
-                        label: 'Menu',
-                        isSelected: currentIndex == 1,
-                        onTap: () => controller.setOwnerTabIndex(1),
-                        isKitchen: isKitchen,
-                      ),
-                    ),
-
-                    // 3. Staff Tab
-                    Expanded(
-                      child: _buildFloatingNavItem(
-                        icon: Icons.badge_outlined,
-                        label: 'Staff',
-                        isSelected: currentIndex == 2,
-                        onTap: () => controller.setOwnerTabIndex(2),
-                        isKitchen: isKitchen,
-                      ),
-                    ),
-
-                    // 4. Utang Tab
-                    Expanded(
-                      child: _buildFloatingNavItem(
-                        icon: Icons.menu_book_rounded,
-                        label: 'Utang',
-                        isSelected: currentIndex == 3,
-                        onTap: () => controller.setOwnerTabIndex(3),
-                        isKitchen: isKitchen,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFloatingNavItem({
-    required IconData icon,
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-    required bool isKitchen,
-  }) {
-    final activeTextColor = const Color(0xFFC03200);
-    final inactiveTextColor = isKitchen ? const Color(0xFFA8A29E) : const Color(0xFF75685E);
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? (isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFFFF0E8))
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                icon,
-                color: isSelected ? activeTextColor : inactiveTextColor,
-                size: 21,
-              ),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 10.5,
-                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                  color: isSelected ? activeTextColor : inactiveTextColor,
-                ),
-              ),
-            ],
-          ),
-        ),
+      // Floating Pill-Shaped Bottom Navigation Bar
+      bottomNavigationBar: FloatingPillNavBar(
+        currentIndex: currentIndex,
+        isKitchen: isKitchen,
+        onTap: controller.setOwnerTabIndex,
+        items: const [
+          FloatingNavItemData(icon: Icons.bar_chart_rounded, label: 'Dashboard'),
+          FloatingNavItemData(icon: Icons.restaurant_rounded, label: 'Menu'),
+          FloatingNavItemData(icon: Icons.badge_outlined, label: 'Staff'),
+          FloatingNavItemData(icon: Icons.menu_book_rounded, label: 'Utang'),
+          FloatingNavItemData(icon: Icons.settings_outlined, label: 'Settings'),
+        ],
       ),
     );
   }

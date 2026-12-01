@@ -140,37 +140,42 @@ class _MenuTabViewState extends State<MenuTabView> {
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
-                      children: DishCategory.values.map((cat) {
-                        final isSelected = controller.selectedCategory == cat;
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: FilterChip(
-                            label: Text(_getCategoryTitle(cat)),
-                            showCheckmark: false,
-                            selected: isSelected,
-                            onSelected: (_) => controller.setSelectedCategory(cat),
-                            backgroundColor: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
-                            selectedColor: const Color(0xFFD93600),
-                            labelPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                            labelStyle: GoogleFonts.plusJakartaSans(
-                              fontSize: 13.5,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                              color: isSelected
-                                  ? Colors.white
-                                  : (isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17)),
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(22),
-                              side: isSelected
-                                  ? BorderSide.none
-                                  : BorderSide(
-                                      color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFE2E8F0),
-                                      width: 1.2,
-                                    ),
+                      children: [
+                        for (final catEntry in [
+                          (id: 'all', label: _getCategoryTitle(DishCategory.all)),
+                          for (final c in controller.foodCategories) (id: c.id, label: c.name),
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: FilterChip(
+                              label: Text(catEntry.label),
+                              showCheckmark: false,
+                              selected: controller.selectedCategoryId == catEntry.id,
+                              onSelected: (_) => controller.setSelectedCategoryId(catEntry.id),
+                              backgroundColor: isKitchen ? const Color(0xFF1E1E20) : Colors.white,
+                              selectedColor: const Color(0xFFD93600),
+                              labelPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                              labelStyle: GoogleFonts.plusJakartaSans(
+                                fontSize: 13.5,
+                                fontWeight: controller.selectedCategoryId == catEntry.id
+                                    ? FontWeight.bold
+                                    : FontWeight.w600,
+                                color: controller.selectedCategoryId == catEntry.id
+                                    ? Colors.white
+                                    : (isKitchen ? AppColors.kitchenText : const Color(0xFF1E1A17)),
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(22),
+                                side: controller.selectedCategoryId == catEntry.id
+                                    ? BorderSide.none
+                                    : BorderSide(
+                                        color: isKitchen ? const Color(0xFF2E2E32) : const Color(0xFFE2E8F0),
+                                        width: 1.2,
+                                      ),
+                              ),
                             ),
                           ),
-                        );
-                      }).toList(),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 16),
